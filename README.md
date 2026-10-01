@@ -71,17 +71,42 @@ panel mirrors the real shop card and PDP price/stats as you type.
   `sha256(text)` — e.g. in a browser console:
   `crypto.subtle.digest('SHA-256', new TextEncoder().encode('new password')).then(b=>console.log([...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')))`
   — and replacing `PW_HASH` near the top of `admin.html`'s script).
-- **How publishing works**: this is a static site with no backend, so the
-  admin panel can't write back to the live site by itself. Edits autosave
-  to a local draft in your browser (shown in the top bar, restorable if you
-  navigate away and come back) and update the live preview instantly, but
-  only *your* browser sees them. When you're ready to go live, click
-  **Export JSON** (downloads `products.json`) or **Copy JSON**, then send
-  that to whoever maintains the code (Claude, in this session) to commit
-  and push — it replaces `data/products.json` and the live site picks it up
-  on the next page load, no redeploy needed beyond the git push. **Reset to
+- **How publishing works**: edits autosave to a local draft in your browser
+  (shown in the top bar, restorable if you navigate away and come back) and
+  update the live preview instantly. Click **Publish ↑** to make them live
+  immediately for every visitor — see "Auto-publish setup" below for the
+  one-time configuration this needs. Until that's configured, Publish will
+  tell you so and you can fall back to **Export JSON** / **Copy JSON** and
+  send the result to whoever maintains the code to commit. **Reset to
   published** discards your local draft and reloads whatever is currently
   live.
 - The admin panel intentionally can't add/remove flavours or change which
   product photo a flavour uses — those are tied to the actual uploaded pack
   photography in `img/`. Send new pack photos to add a flavour.
+
+### Auto-publish setup (one-time)
+
+Publish works via `api/publish.js`, a Vercel serverless function that
+commits the edited `data/products.json` straight to this GitHub repo (which
+then triggers Vercel's normal auto-deploy — live in well under a minute).
+It needs five environment variables set in **Vercel → your project →
+Settings → Environment Variables** (apply to Production, and Preview if you
+want Publish to work there too):
+
+| Variable | Value |
+| --- | --- |
+| `GITHUB_TOKEN` | A GitHub token with write access to this repo (see below) |
+| `GITHUB_OWNER` | `TOC-Site` |
+| `GITHUB_REPO` | `FullyDosedWeb` |
+| `GITHUB_BRANCH` | The branch Vercel deploys from (`claude/tender-hawking-70oqz8`, unless you've since merged to another branch — check Vercel → Settings → Git → Production Branch) |
+| `ADMIN_PASSWORD_HASH` | `db8d17f263166f1293e8942d29a41a4bc159a633d9c52b4066f97fbdacf130c8` (matches the admin panel's current password — if you change the password in `admin.html`, update this to the new hash too) |
+
+**Creating the GitHub token** (either works):
+- **Fine-grained** (more secure, scoped to just this repo): [github.com/settings/tokens?type=beta](https://github.com/settings/tokens?type=beta) → Generate new token → Repository access → Only select repositories → `TOC-Site/FullyDosedWeb` → Permissions → Repository permissions → **Contents: Read and write** → Generate. If this repo is under an organization with restricted token policies, a fine-grained token may need an org admin to approve it.
+- **Classic** (simpler, broader access): [github.com/settings/tokens/new](https://github.com/settings/tokens/new) → check the **repo** scope → Generate.
+
+Paste the generated token as `GITHUB_TOKEN`. After adding all five variables,
+redeploy once (Vercel usually prompts you to; otherwise trigger it manually
+from the Deployments tab) so the function picks them up. Until this is done,
+clicking Publish in the admin panel fails with a clear "isn't configured
+yet" message rather than silently doing nothing.

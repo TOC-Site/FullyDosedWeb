@@ -157,7 +157,8 @@ legend{padding:0;margin:0 0 4px;font-family:var(--display);font-weight:700;font-
     <span class="save-status" id="saveStatus"></span>
     <button class="btn btn-ghost" id="resetBtn" type="button">Reset to published</button>
     <button class="btn btn-s" id="copyBtn" type="button">Copy JSON</button>
-    <button class="btn btn-p" id="exportBtn" type="button">Export JSON ↓</button>
+    <button class="btn btn-s" id="exportBtn" type="button">Export JSON ↓</button>
+    <button class="btn btn-p" id="publishBtn" type="button">Publish ↑</button>
   </header>
 
   <div id="draftBanner" class="banner" hidden style="margin:16px 20px 0">
@@ -219,11 +220,11 @@ legend{padding:0;margin:0 0 4px;font-family:var(--display);font-weight:700;font-
             <p class="hint" style="font-size:14px;color:var(--muted)">This admin panel edits a local draft of <code>data/products.json</code> right here in your browser — nothing you type here is visible on the live site until it's published.</p>
             <ol style="margin:0;padding-left:18px;color:var(--muted);font-size:14px;display:grid;gap:8px">
               <li>Edit any field. Changes save to this browser automatically (see the status in the top bar) and update the live preview on the right.</li>
-              <li>When you're happy with the changes, click <b style="color:var(--ink)">Export JSON</b> to download the updated file, or <b style="color:var(--ink)">Copy JSON</b> to copy it to your clipboard.</li>
-              <li>Send that file or text to Claude (or whoever maintains the site's code) and ask them to publish it — it replaces <code>data/products.json</code> in the repo.</li>
+              <li>When you're happy with the changes, click <b style="color:var(--ink)">Publish ↑</b> to make them live immediately — it commits the change and the site updates within seconds, no one else involved.</li>
+              <li>If Publish isn't set up yet (it needs a one-time server configuration — see the README), it'll tell you so. Fall back to <b style="color:var(--ink)">Export JSON</b> or <b style="color:var(--ink)">Copy JSON</b> and send that to whoever maintains the site's code instead.</li>
               <li><b style="color:var(--ink)">Reset to published</b> discards your local draft and reloads the currently-live data.</li>
             </ol>
-            <p class="hint">Your draft is stored only in this browser's local storage — it will not appear on another device, and clearing browsing data will erase it. Export often.</p>
+            <p class="hint">Your draft is stored only in this browser's local storage — it will not appear on another device, and clearing browsing data will erase it. Publish (or export) once you're happy with a change rather than leaving it as a draft.</p>
           </fieldset>
         </section>
       </main>
@@ -241,6 +242,7 @@ legend{padding:0;margin:0 0 4px;font-family:var(--display);font-weight:700;font-
 var PW_HASH = "db8d17f263166f1293e8942d29a41a4bc159a633d9c52b4066f97fbdacf130c8";
 var DRAFT_KEY = "fd_admin_draft";
 var AUTH_KEY = "fd_admin_auth";
+var AUTH_PW_KEY = "fd_admin_pw";
 
 var STATE = null, PUBLISHED = null, activeTab = "site", previewSize = "2lb";
 
@@ -255,7 +257,7 @@ document.getElementById("gateForm").addEventListener("submit", function(e){
   e.preventDefault();
   var pw = document.getElementById("gatePw").value;
   sha256(pw).then(function(h){
-    if(h===PW_HASH){ try{sessionStorage.setItem(AUTH_KEY,"1")}catch(err){} unlock(); }
+    if(h===PW_HASH){ try{sessionStorage.setItem(AUTH_KEY,"1");sessionStorage.setItem(AUTH_PW_KEY,pw)}catch(err){} unlock(); }
     else document.getElementById("gateErr").textContent = "Incorrect password.";
   });
 });
@@ -505,6 +507,34 @@ document.getElementById("copyBtn").addEventListener("click", function(){
   if(navigator.clipboard && navigator.clipboard.writeText){
     navigator.clipboard.writeText(text).then(function(){toast("Copied JSON to clipboard")}, function(){toast("Could not copy — try Export instead")});
   } else { toast("Clipboard unavailable — use Export instead"); }
+});
+document.getElementById("publishBtn").addEventListener("click", function(){
+  var btn = this;
+  var pw = null; try{ pw = sessionStorage.getItem(AUTH_PW_KEY); }catch(e){}
+  if(!pw){ toast("Your session lost the password — reload and log in again."); return; }
+  if(!confirm("Publish these changes live now? This updates the site for every visitor.")) return;
+  btn.disabled = true; var prevLabel = btn.textContent; btn.textContent = "Publishing…";
+  fetch("/api/publish", {
+    method: "POST",
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify({password:pw, data:STATE})
+  }).then(function(r){ return r.json().then(function(j){ return {ok:r.ok, body:j}; }); })
+    .then(function(res){
+      btn.disabled = false; btn.textContent = prevLabel;
+      if(res.ok && res.body.ok){
+        PUBLISHED = clone(STATE);
+        try{ localStorage.removeItem(DRAFT_KEY); }catch(e){}
+        document.getElementById("draftBanner").hidden = true;
+        updateSaveStatus();
+        toast("Published — live in a few seconds.");
+      } else {
+        toast("Publish failed: " + (res.body && res.body.error ? res.body.error : "unknown error"));
+      }
+    })
+    .catch(function(){
+      btn.disabled = false; btn.textContent = prevLabel;
+      toast("Publish failed: network error");
+    });
 });
 var toastTimer;
 function toast(msg){
