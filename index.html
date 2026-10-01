@@ -1,29 +1,1117 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fully Dosed — Science + Integrity = Results</title>
-<meta name="description" content="Science-driven performance nutrition from Fully Dosed. Built for those who refuse to stay average.">
-<meta property="og:title" content="Fully Dosed">
-<meta property="og:description" content="Science-driven performance nutrition. Built for those who refuse to stay average.">
-<meta property="og:image" content="assets/logos/fully-dosed-mark.png">
-<link rel="icon" href="assets/logos/fully-dosed-mark.png">
-<link rel="preload" href="assets/fonts/BarlowCondensed-900.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/Barlow-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/tokens.css">
-<link rel="stylesheet" href="css/bundle.css">
-<link rel="stylesheet" href="css/site.css">
-</head>
-<body data-theme="night">
-<a class="skip-link" href="#main">Skip to content</a>
-<div id="app"></div>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Fully Dosed</title>
+<meta name="description" content="Fully Dosed: science-driven performance nutrition from South Africa. Meet ISO HYDRO and PURE WHEY.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;0,900;1,800;1,900&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  color-scheme:dark;
+  --volt:#fff100; --volt-deep:#e0d200; --on-volt:#0d0d0d;
+  --n0:#050505; --n1:#0d0d0d; --n2:#171717; --n3:#262626; --n4:#707070;
+  --b0:#faf8f3; --b1:#f2eee6; --b2:#e4ded2; --b4:#766f64;
+  --s5:#a6a29a; --s7:#5a554c;
+  --ink:#f2eee6; --muted:#a6a29a; --line:#262626; --line2:#707070; --bg:#0d0d0d; --raised:#171717;
+  --display:"Barlow Condensed","Arial Narrow",sans-serif;
+  --sans:Barlow,"Helvetica Neue",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --gut:48px; --ease:cubic-bezier(.16,1,.3,1); --ease2:cubic-bezier(.65,0,.35,1);
+}
+@media (max-width:1023px){:root{--gut:32px}}
+@media (max-width:767px){:root{--gut:16px}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--n1);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--volt);outline-offset:3px}
+.day :focus-visible{outline-color:#0d0d0d}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:fixed;left:16px;top:-60px;z-index:200;background:var(--volt);color:var(--on-volt);padding:10px 16px;font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.08em;text-decoration:none}
+.skip:focus{top:16px}
 
-<script src="js/vendor/react.production.min.js"></script>
-<script src="js/vendor/react-dom.production.min.js"></script>
-<script src="js/bundle.js"></script>
-<script src="js/products-data.js"></script>
-<script src="js/site.js"></script>
-<script src="js/home.js"></script>
-</body>
-</html>
+/* sections & themes */
+.sec{position:relative;padding:160px var(--gut)}
+.night{background:var(--n1);color:var(--b1);--ink:#f2eee6;--muted:#a6a29a;--line:#262626;--line2:#707070;--raised:#171717;--bg:#0d0d0d}
+.deep{background:var(--n0)}
+.day{background:var(--b1);color:var(--n1);--ink:#0d0d0d;--muted:#5a554c;--line:#e4ded2;--line2:#766f64;--raised:#faf8f3;--bg:#f2eee6}
+.wrap{max-width:1440px;margin:0 auto}
+@media (max-width:767px){.sec{padding-block:96px}}
+
+/* type */
+.d{font-family:var(--display);text-transform:uppercase;font-weight:800;margin:0;text-wrap:balance}
+.d-mega{font-size:clamp(60px,17vw,248px);line-height:.82;font-weight:900;letter-spacing:-.02em}
+.d-xl{font-size:clamp(64px,11vw,160px);line-height:.84;font-weight:900;letter-spacing:-.015em}
+.d-l{font-size:clamp(52px,7.6vw,112px);line-height:.86;letter-spacing:-.01em}
+.d-m{font-size:clamp(40px,5vw,72px);line-height:.9}
+.d-s{font-size:clamp(30px,3vw,44px);line-height:.95}
+.d-h{font-size:28px;line-height:1.05;font-weight:700;letter-spacing:.01em}
+.slant{font-style:italic}
+.line{display:block;overflow:hidden;padding-bottom:.04em}
+.line>span{display:inline-block}
+.hl>span{background:var(--volt);color:var(--on-volt);padding:0 .08em}
+.eyebrow{display:flex;gap:12px;align-items:center;font-family:var(--sans);font-weight:500;font-size:13px;line-height:16px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 16px}
+.eyebrow b{font-family:var(--mono);font-weight:500;letter-spacing:.04em;color:var(--ink)}
+.lead{font-size:clamp(19px,1.6vw,22px);line-height:1.45;max-width:44ch;margin:0;color:var(--ink)}
+.body{max-width:64ch;color:var(--muted);margin:0}
+.body strong{color:var(--ink);font-weight:600}
+.mono{font-family:var(--mono)}
+.meta{font-family:var(--mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+
+/* buttons */
+.btn{position:relative;display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 24px;font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border:1px solid transparent;border-radius:0;cursor:pointer;overflow:hidden;isolation:isolate;transition:color .16s var(--ease),border-color .16s;background:none;white-space:nowrap}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;transform:scaleY(0);transform-origin:bottom;transition:transform .32s var(--ease)}
+.btn:hover::before{transform:scaleY(1)}
+.btn .ar{display:inline-block;transition:transform .16s var(--ease)}
+.btn:hover .ar{transform:translateX(4px)}
+.btn-p{background:var(--volt);color:var(--on-volt)}
+.btn-p::before{background:var(--ink)}
+.night .btn-p:hover{color:var(--n1)}
+.day .btn-p{border-color:var(--n1)}
+.day .btn-p:hover{color:var(--b1)}
+.btn-s{color:var(--ink);border-color:var(--line2)}
+.btn-s::before{background:var(--ink)}
+.btn-s:hover{color:var(--bg);border-color:var(--ink)}
+.btn-g{padding:0;min-height:44px;color:var(--ink)}
+.btn-g::before{top:auto;height:1px;background:var(--ink);transform:scaleX(.3);transform-origin:left}
+.btn-g:hover::before{transform:scaleX(1)}
+.btn-lg{min-height:64px;padding:0 32px;font-size:17px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center}
+.tag{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:2px;font-weight:500;font-size:12px;line-height:16px;letter-spacing:.16em;text-transform:uppercase}
+.tag-v{background:var(--volt);color:var(--on-volt)}
+.tag-o{border:1px solid var(--line2);color:var(--ink)}
+.tag-d{background:var(--n0);color:var(--b1)}
+.tag .dot{width:6px;height:6px;background:currentColor}
+
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:40px;height:88px;padding:env(safe-area-inset-top,0px) var(--gut) 0;color:#f2eee6;transition:height .48s var(--ease),background-color .48s,transform .48s var(--ease),border-color .48s;border-bottom:1px solid transparent}
+.nav.solid{height:64px;background:rgba(13,13,13,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:#262626}
+.nav.hide{transform:translateY(-100%)}
+.nav-logo img{height:34px;width:auto;transition:height .48s var(--ease)}
+.nav.solid .nav-logo img{height:26px}
+.nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;flex:1}
+.nav ul a{position:relative;text-decoration:none;font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;padding:8px 0}
+.nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.nav ul a:hover::after,.nav ul a[aria-current="page"]::after{transform:scaleX(1)}
+.nav .new::before{content:"";position:absolute;top:4px;right:-10px;width:6px;height:6px;background:var(--volt)}
+.tools{display:flex;gap:8px;align-items:center;margin-left:auto}
+.ib{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;background:none;border:0;cursor:pointer;position:relative;color:inherit;text-decoration:none}
+.ib svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:square}
+.count{position:absolute;top:5px;right:2px;min-width:18px;height:18px;padding:0 4px;background:var(--volt);color:var(--on-volt);font-family:var(--mono);font-size:11px;line-height:18px;text-align:center}
+.progress{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--volt);transform-origin:left;transform:scaleX(0)}
+.menu-btn{display:none}
+@media (max-width:1100px){.nav ul{gap:20px}.nav{gap:24px}}
+@media (max-width:960px){.nav ul,.hide-sm{display:none}.menu-btn{display:inline-flex}}
+
+.mmenu{position:fixed;inset:0;z-index:80;background:var(--n0);color:var(--b1);display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 96px) var(--gut) calc(env(safe-area-inset-bottom,0px) + 32px);clip-path:inset(0 0 100% 0);transition:clip-path .6s var(--ease);visibility:hidden}
+.mmenu.open{clip-path:inset(0 0 0 0);visibility:visible}
+.mmenu ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.mmenu ol a{display:flex;gap:16px;align-items:baseline;text-decoration:none;font-family:var(--display);font-weight:800;font-size:clamp(44px,12vw,72px);line-height:1;text-transform:uppercase}
+.mmenu ol a small{font-family:var(--mono);font-size:12px;font-weight:400;color:var(--s5)}
+.mmenu li{transform:translateY(24px);opacity:0;transition:transform .6s var(--ease),opacity .6s}
+.mmenu.open li{transform:none;opacity:1}
+.mmenu.open li:nth-child(2){transition-delay:.05s}.mmenu.open li:nth-child(3){transition-delay:.1s}.mmenu.open li:nth-child(4){transition-delay:.15s}.mmenu.open li:nth-child(5){transition-delay:.2s}.mmenu.open li:nth-child(6){transition-delay:.25s}
+.mmenu .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:end;gap:16px}
+.mmenu .foot img{width:72px;opacity:.9}
+.mclose{position:absolute;top:calc(env(safe-area-inset-top,0px) + 22px);right:var(--gut)}
+
+/* grain */
+.grain{position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,3%)}80%{transform:translate(3%,1%)}100%{transform:translate(0,0)}}
+
+/* views */
+.view{display:none}
+.view.on{display:block}
+
+/* hero */
+.hero{min-height:max(720px,100svh);padding:140px var(--gut) 56px;display:grid;grid-template-columns:1fr;align-content:end;overflow:hidden;background:var(--n0)}
+.hero-bg{position:absolute;inset:0;pointer-events:none;background:
+  radial-gradient(60% 45% at 72% 58%,rgba(255,241,0,.10),transparent 70%),
+  linear-gradient(180deg,#050505 0%,#050505 48%,#120d07 72%,#2a1a0a 86%,#4a2c0e 94%,#050505 100%);opacity:0;animation:fade 1.6s .9s var(--ease) forwards}
+.hero-bg::after{content:"";position:absolute;left:0;right:0;top:78%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,200,120,.45) 30%,rgba(255,241,0,.5) 55%,transparent)}
+.hero-mark{position:absolute;left:50%;top:50%;width:120px;transform:translate(-50%,-50%);opacity:0;animation:markin 1.1s .1s var(--ease) forwards}
+@keyframes markin{0%{opacity:0;transform:translate(-50%,-50%) scale(.9)}45%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-90%) scale(1)}}
+.hero-title{position:relative;z-index:3}
+.hero-title .line>span{transform:translateY(105%);animation:up 1.1s var(--ease) forwards}
+.hero-title .line:nth-child(1)>span{animation-delay:.75s}
+.hero-title .line:nth-child(2)>span{animation-delay:.83s}
+@keyframes up{to{transform:none}}
+@keyframes fade{to{opacity:1}}
+.hero-prod{position:absolute;right:max(var(--gut),6vw);bottom:12vh;width:min(32vw,460px,calc(62svh*.85));z-index:1;perspective:1200px;opacity:0;animation:emerge 1.4s 1.2s var(--ease) forwards}
+@keyframes emerge{from{opacity:0;transform:translateY(48px) scale(.94)}to{opacity:1;transform:none}}
+.tilt{transform-style:preserve-3d;transition:transform .6s var(--ease);position:relative}
+.tilt img{filter:drop-shadow(0 40px 60px rgba(0,0,0,.7))}
+.sweep{position:absolute;inset:0;pointer-events:none;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 45%,transparent 60%);background-size:300% 100%;background-position:120% 0;mix-blend-mode:overlay;animation:sweep 1.2s 1.9s var(--ease2) forwards}
+@keyframes sweep{to{background-position:-40% 0}}
+.hero-foot{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end;margin-top:40px;opacity:0;animation:fade .9s 2.3s var(--ease) forwards}
+.hero-foot .lead{color:#f2eee6}
+.scroll-ind{display:flex;align-items:center;gap:12px}
+.scroll-ind span{width:2px;height:48px;background:#262626;position:relative;overflow:hidden;border-radius:999px}
+.scroll-ind span::after{content:"";position:absolute;left:0;right:0;top:-40%;height:40%;background:var(--volt);animation:scrolly 1.6s 2.8s var(--ease2) infinite}
+@keyframes scrolly{to{top:100%}}
+.coords{position:absolute;top:120px;right:var(--gut);z-index:2;text-align:right;opacity:0;animation:fade 1s 2.4s forwards}
+@media (max-width:900px){
+  .hero{align-content:start;padding-top:120px}
+  .hero-prod{position:relative;right:auto;bottom:auto;width:min(62vw,340px,calc(48svh*.85));margin:24px auto 0}
+  .hero-foot{grid-template-columns:1fr}
+  .coords{display:none}
+}
+
+/* launch (home act 2) */
+.launch{background:var(--n1);padding:0}
+.launch-head{padding:160px var(--gut) 48px}
+.stage{position:relative;height:100svh;min-height:680px;overflow:hidden}
+.slide{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr) minmax(0,4fr);gap:32px;align-items:center;padding:96px var(--gut) 64px}
+.slide .pimg{position:relative;justify-self:center;width:min(100%,520px)}
+.slide .pimg::before{content:"";position:absolute;inset:8% -10% -4%;background:radial-gradient(closest-side,var(--glow,rgba(255,241,0,.18)),transparent);z-index:-1}
+.slide .pimg img{filter:drop-shadow(0 50px 70px rgba(0,0,0,.75))}
+.slide .num{font-family:var(--display);font-weight:900;font-size:clamp(120px,16vw,240px);line-height:.8;color:transparent;-webkit-text-stroke:1px #3a3a3a;position:absolute;top:96px;left:var(--gut);z-index:0}
+.slide .info{position:relative;z-index:1;display:grid;gap:24px;align-content:center}
+.slide .stats{display:grid;gap:0;border-top:1px solid var(--line)}
+.stat{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.stat dt{font-size:14px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:500}
+.stat dd{margin:0;font-family:var(--mono);font-weight:500;font-size:28px;letter-spacing:-.02em;color:var(--ink)}
+.stat dd small{font-size:14px;color:var(--muted);margin-left:2px}
+.launch.static .stage{height:auto;min-height:0;overflow:visible}
+.launch.static .slide{position:relative;inset:auto;padding-block:48px 96px}
+@media (max-width:900px){
+  .slide{grid-template-columns:1fr;gap:24px}
+  .slide .num{top:24px}
+  .slide .pimg{width:min(80vw,380px)}
+}
+
+/* manifesto */
+.manifesto .words{display:grid;gap:0}
+.manifesto .w{display:flex;align-items:baseline;gap:24px;border-bottom:1px solid var(--line);padding:8px 0}
+.manifesto .w .meta{min-width:48px}
+.manifesto-copy{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;margin-top:64px}
+.manifesto-copy .lead{grid-column:1/7}
+.manifesto-copy .body{grid-column:8/13}
+@media (max-width:900px){.manifesto-copy .lead,.manifesto-copy .body{grid-column:1/-1}}
+
+/* founder */
+.spread{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px 48px;align-items:end}
+.spread .portrait{grid-column:1/8}
+.spread .text{grid-column:8/13;display:grid;gap:24px}
+.spread.flip .portrait{grid-column:6/13;order:2}
+.spread.flip .text{grid-column:1/6}
+.quote{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(28px,2.6vw,40px);line-height:1;margin:0;position:relative;padding-top:32px}
+.quote::before{content:"\201C";position:absolute;top:-8px;left:0;font-size:72px;line-height:1;color:var(--ink)}
+.night .quote::before{color:var(--volt)}
+.quote cite{display:block;margin-top:16px;font-family:var(--mono);font-style:normal;font-size:12px;font-weight:400;letter-spacing:.04em;color:var(--muted)}
+@media (max-width:900px){.spread .portrait,.spread .text,.spread.flip .portrait,.spread.flip .text{grid-column:1/-1;order:0}}
+
+/* placeholder */
+.ph{display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding:24px;border:1.5px dashed var(--ph,#b3261e);background:repeating-linear-gradient(135deg,transparent 0 12px,rgba(128,128,128,.07) 12px 13px);color:var(--ink)}
+.night .ph{--ph:#ff7a52}
+.ph .f{font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:.04em;color:var(--ph,#b3261e);text-transform:uppercase}
+.night .ph .f{color:#ff7a52}
+.ph p{margin:0;font-size:14px;line-height:22px;color:var(--muted)}
+.ph-portrait{aspect-ratio:4/5;max-height:760px;width:100%}
+.ph-inline{padding:10px 14px;display:inline-flex;flex-direction:row;align-items:center}
+
+/* route */
+.route{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:center}
+.route .copy{grid-column:1/6;display:grid;gap:24px}
+.route .map{grid-column:6/13}
+.route svg{width:100%;height:auto;overflow:visible}
+.route .path{fill:none;stroke:var(--volt);stroke-width:2}
+.route .ghost{fill:none;stroke:#262626;stroke-width:1;stroke-dasharray:2 6}
+.route .city{fill:var(--volt)}
+.route .ring{fill:none;stroke:var(--volt);stroke-width:1;opacity:.5;transform-box:fill-box;transform-origin:center;animation:ring 2.4s var(--ease) infinite}
+@keyframes ring{from{transform:scale(1);opacity:.6}to{transform:scale(3.5);opacity:0}}
+.route text{font-family:var(--mono);font-size:13px;fill:#a6a29a;letter-spacing:.04em}
+.route text.big{font-family:var(--display);font-weight:800;font-size:44px;fill:#f2eee6;letter-spacing:0}
+@media (max-width:900px){.route .copy,.route .map{grid-column:1/-1}}
+
+/* science */
+.sci{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px 48px}
+.sci-head{grid-column:1/-1;display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap;margin-bottom:48px}
+.sci-list{grid-column:1/8;border-top:1px solid var(--line)}
+.sci-vis{grid-column:8/13;position:sticky;top:96px;align-self:start;display:grid;gap:16px;justify-items:center}
+.sci-vis img{width:min(100%,420px);transition:transform .9s var(--ease)}
+.sci-item{border-bottom:1px solid var(--line)}
+.sci-item button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:56px 1fr auto;gap:16px;align-items:center;width:100%;padding:24px 0}
+.sci-item button:focus-visible{outline:2px solid #0d0d0d;outline-offset:2px}
+.sci-item .pm{width:28px;height:28px;position:relative}
+.sci-item .pm::before,.sci-item .pm::after{content:"";position:absolute;left:4px;right:4px;top:13px;height:2px;background:var(--ink);transition:transform .4s var(--ease)}
+.sci-item .pm::after{transform:rotate(90deg)}
+.sci-item[aria-expanded="true"] .pm::after,.sci-item.open .pm::after{transform:rotate(0)}
+.sci-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
+.sci-item.open .sci-panel{grid-template-rows:1fr}
+.sci-panel>div{overflow:hidden}
+.sci-panel .inner{padding:0 0 32px 72px;display:grid;gap:16px}
+.bigdose{font-family:var(--mono);font-weight:500;font-size:64px;line-height:1;letter-spacing:-.03em}
+.bigdose small{font-size:20px;color:var(--muted);letter-spacing:0}
+@media (max-width:900px){.sci-list,.sci-vis{grid-column:1/-1}.sci-vis{position:relative;top:0;order:-1}.sci-panel .inner{padding-left:0}}
+
+/* performance */
+.perf{padding:0;background:var(--n0)}
+.perf-track{display:flex}
+.pf{position:relative;flex:0 0 100vw;height:100svh;min-height:600px;display:flex;flex-direction:column;justify-content:space-between;padding:120px var(--gut) 56px;overflow:hidden}
+.pf .sky{position:absolute;inset:0;z-index:0}
+.pf>*:not(.sky){position:relative;z-index:1}
+.pf .d-mega{font-size:clamp(96px,20vw,300px)}
+.pf .cap{display:flex;justify-content:space-between;gap:24px;align-items:end;flex-wrap:wrap}
+.pf-1 .sky{background:linear-gradient(180deg,#050505 0%,#0b0a09 55%,#3b230c 78%,#8a5a1c 90%,#050505 100%)}
+.pf-2 .sky{background:linear-gradient(180deg,#0a1016 0%,#0d0d0d 50%,#1a2630 80%,#050505 100%)}
+.pf-3 .sky{background:radial-gradient(80% 60% at 30% 100%,rgba(255,241,0,.22),transparent 60%),#050505}
+.pf-4 .sky{background:linear-gradient(0deg,#050505 0%,#171717 60%,#050505 100%)}
+.pf .ridge{position:absolute;left:0;right:0;bottom:0;height:34%;z-index:0}
+.perf.static .perf-track{flex-direction:column}
+.perf.static .pf{flex-basis:auto;height:auto;min-height:72svh}
+
+/* system / range */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:40px 0 32px}
+.tabs button{border:1px solid var(--line2);background:none;color:var(--ink);padding:10px 18px;min-height:44px;font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+@media (max-width:1100px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:767px){.grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*var(--gut));padding-inline:var(--gut);scrollbar-width:none}.grid>*{flex:0 0 78%;scroll-snap-align:start}}
+.pc{position:relative;display:flex;flex-direction:column;background:var(--raised);border:1px solid var(--line);text-decoration:none;color:var(--ink);overflow:hidden}
+.pc-stage{position:relative;aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;background:var(--n0);overflow:hidden;transition:background-color .6s var(--ease)}
+.pc:hover .pc-stage{background:var(--tint,#171717)}
+.pc-stage::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.1) 50%,transparent 65%);transform:translateX(-100%);transition:transform .9s var(--ease)}
+.pc:hover .pc-stage::after{transform:translateX(100%)}
+.pc-stage img{width:auto;max-width:78%;max-height:88%;transition:transform .9s var(--ease);filter:drop-shadow(0 24px 30px rgba(0,0,0,.6))}
+.pc:hover .pc-stage img{transform:rotate(-6deg) scale(1.06)}
+.pc-type{font-family:var(--display);font-weight:900;font-size:clamp(44px,4.4vw,64px);line-height:.86;text-transform:uppercase;color:#f2eee6;padding:24px;align-self:stretch;display:flex;align-items:flex-end;width:100%}
+.pc .tagpos{position:absolute;top:16px;left:16px;z-index:1}
+.pc .dose{position:absolute;right:16px;bottom:16px;z-index:1;padding:8px 12px;background:var(--volt);color:var(--on-volt);font-family:var(--mono);font-size:13px;font-weight:500;opacity:0;transform:translateY(8px);transition:opacity .32s,transform .32s var(--ease)}
+.pc:hover .dose,.pc:focus-visible .dose{opacity:1;transform:none}
+.pc-body{display:flex;flex-direction:column;gap:8px;padding:24px;flex:1}
+.pc-body h3{margin:0}
+.pc-row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:8px;font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.08em;text-transform:uppercase}
+
+/* statement */
+.statement .d-l{max-width:14ch}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:80px;border-top:1px solid var(--line)}
+.facts>div{padding-top:24px;display:grid;gap:8px}
+.facts .n{font-family:var(--mono);font-weight:500;font-size:clamp(40px,4vw,56px);line-height:1;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}
+@media (max-width:767px){.facts{grid-template-columns:1fr}}
+
+/* community */
+.comm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(220px,auto);gap:16px;margin-top:56px}
+.ct{position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:20px;text-decoration:none;color:#f2eee6;min-height:220px}
+.ct img{position:absolute;inset:8% 10% auto;width:80%;margin:auto;transition:transform .9s var(--ease)}
+.ct:hover img{transform:translateY(-6px) rotate(-3deg)}
+.ct.big{grid-row:span 2;grid-column:span 2}
+.ct.big img{inset:6% 16% auto;width:68%}
+.ct .cap{position:relative;z-index:1;font-family:var(--mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase;background:rgba(5,5,5,.72);padding:6px 10px}
+.ct.type{background:var(--n2);align-items:stretch;flex-direction:column;justify-content:space-between}
+.ct.volt{background:var(--volt);color:var(--on-volt)}
+@media (max-width:900px){.comm{grid-template-columns:repeat(2,minmax(0,1fr))}.ct.big{grid-column:span 2}}
+
+/* final cta */
+.final{min-height:100svh;display:grid;align-content:center;overflow:hidden;background:var(--n0)}
+.final .glow{position:absolute;inset:0;background:radial-gradient(50% 40% at 70% 70%,rgba(255,241,0,.12),transparent 70%);animation:drift 12s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(-6%,-4%) scale(1.1)}}
+.final .wm{position:absolute;right:-6vw;bottom:-10vw;width:48vw;opacity:.06}
+
+/* footer */
+.foot{background:var(--n0);color:var(--b1);padding:96px var(--gut) calc(env(safe-area-inset-bottom,0px) + 32px);border-top:1px solid #171717}
+.foot .big{font-size:clamp(64px,14vw,220px)}
+.fcols{display:grid;grid-template-columns:2fr repeat(4,minmax(0,1fr));gap:32px;margin:64px 0;padding-top:48px;border-top:1px solid #262626}
+.fcols h4{margin:0 0 16px;font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.08em;text-transform:uppercase}
+.fcols ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px}
+.fcols a{text-decoration:none;color:#a6a29a}
+.fcols a:hover{color:#f2eee6}
+.news{display:flex;border-bottom:1px solid #707070;max-width:420px}
+.news input{flex:1;min-width:0;background:none;border:0;color:#f2eee6;font:inherit;padding:14px 0;outline:none}
+.news input::placeholder{color:#8a867f}
+.news button{background:none;border:0;color:#fff100;cursor:pointer;width:48px;font-size:22px}
+.news:focus-within{border-color:#fff100}
+.legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;color:#8a867f}
+@media (max-width:900px){.fcols{grid-template-columns:repeat(2,minmax(0,1fr))}.fcols>div:first-child{grid-column:1/-1}}
+
+/* PDP */
+.pdp{padding:120px var(--gut) 0;background:var(--n1)}
+.crumbs{font-family:var(--mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#a6a29a;margin-bottom:32px}
+.crumbs a{text-decoration:none}
+.crumbs a:hover{color:#f2eee6}
+.pdp-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:start}
+.gallery{position:relative;background:var(--n0);display:grid;place-items:center;aspect-ratio:1/1;overflow:hidden}
+.gallery::before{content:"";position:absolute;inset:0;background:radial-gradient(45% 45% at 50% 55%,var(--tint,rgba(255,241,0,.15)),transparent 72%);opacity:.55;transition:background .6s}
+.gallery img{position:relative;width:auto;max-width:72%;max-height:86%;filter:drop-shadow(0 40px 60px rgba(0,0,0,.7));transition:opacity .35s,transform .6s var(--ease)}
+.gallery .gtag{position:absolute;top:24px;left:24px}
+.thumbs{display:flex;gap:12px;margin-top:12px;flex-wrap:wrap}
+.thumbs button{width:84px;height:84px;background:var(--n0);border:1px solid #262626;padding:6px;cursor:pointer}
+.thumbs button[aria-pressed="true"]{border-color:#fff100}
+.thumbs img{width:100%;height:100%;object-fit:contain}
+.buy{position:sticky;top:88px;background:var(--n2);padding:32px;display:grid;gap:24px}
+.opt-label{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#a6a29a;margin-bottom:12px}
+.opt-label b{color:#f2eee6;font-weight:500}
+.sw{display:flex;gap:10px;flex-wrap:wrap}
+.sw button{width:44px;height:44px;border-radius:999px;border:2px solid transparent;outline:1px solid #707070;outline-offset:2px;cursor:pointer;background:var(--c)}
+.sw button[aria-pressed="true"]{outline:2px solid #fff100}
+.sw button:focus-visible{outline:2px solid #fff100;outline-offset:4px}
+.sizes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sizes button{border:1px solid #707070;background:none;color:#f2eee6;padding:12px;text-align:left;cursor:pointer;display:grid;gap:2px;min-height:44px}
+.sizes button span{font-family:var(--mono);font-size:12px;color:#a6a29a}
+.sizes button[aria-pressed="true"]{border-color:#fff100;box-shadow:inset 0 0 0 1px #fff100}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #262626;border-bottom:1px solid #262626}
+.mini>div{padding:14px 0;display:grid;gap:2px}
+.mini>div+div{border-left:1px solid #262626;padding-left:14px}
+.mini b{font-family:var(--mono);font-weight:500;font-size:24px;letter-spacing:-.02em}
+.mini span{font-size:12px;color:#a6a29a;text-transform:uppercase;letter-spacing:.08em}
+.status{display:flex;gap:8px;align-items:center;font-size:14px;color:#7ad0ff}
+.buy .ctas{display:grid;gap:10px}
+.buy .ctas .btn{justify-content:center;width:100%}
+.notify{display:none;gap:8px}
+.notify.on{display:grid}
+.notify .news{max-width:none}
+.note{font-size:13px;color:#8a867f;margin:0}
+.sticky-bar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;align-items:center;justify-content:space-between;gap:16px;padding:12px var(--gut) calc(env(safe-area-inset-bottom,0px) + 12px);background:#171717;border-top:1px solid #262626;box-shadow:0 -24px 48px -12px rgba(0,0,0,.7);transform:translateY(110%);transition:transform .48s var(--ease)}
+.sticky-bar.on{transform:none}
+@media (max-width:900px){.pdp-grid{grid-template-columns:1fr}.buy{position:relative;top:0;padding:24px}.sticky-bar{display:flex}}
+.story-list{display:grid;gap:0;border-top:1px solid var(--line)}
+.story-row{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px 48px;padding:48px 0;border-bottom:1px solid var(--line)}
+@media (max-width:900px){.story-row{grid-template-columns:1fr}}
+.dt{width:100%;border-collapse:collapse}
+.dt caption{text-align:left;padding-bottom:12px;font-weight:500;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.dt th,.dt td{padding:14px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:baseline}
+.dt thead th{font-family:var(--mono);font-weight:400;font-size:12px;letter-spacing:.04em;color:var(--muted);text-transform:uppercase;border-bottom-color:var(--line2)}
+.dt tbody th{font-weight:500;font-size:17px}
+.dt tbody th small{display:block;font-size:14px;font-weight:400;color:var(--muted)}
+.dt td{font-family:var(--mono);font-weight:500;text-align:right;white-space:nowrap}
+.dt .r{text-align:right}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.steps li{border-top:1px solid var(--line);padding-top:16px;display:grid;gap:8px}
+@media (max-width:767px){.steps{grid-template-columns:1fr}}
+.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.compare>div{background:var(--n2);padding:32px;display:grid;gap:20px;align-content:start}
+.compare img{width:min(60%,260px);justify-self:center}
+@media (max-width:767px){.compare{grid-template-columns:1fr}}
+.owners{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px}
+.owners>div{display:grid;gap:12px}
+@media (max-width:767px){.owners{grid-template-columns:1fr}}
+.values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.values>div{border-top:2px solid var(--volt);padding-top:24px;display:grid;gap:12px}
+@media (max-width:900px){.values{grid-template-columns:1fr}}
+.cart{position:fixed;top:0;right:0;bottom:0;z-index:85;width:min(440px,100%);background:#171717;color:#f2eee6;padding:calc(env(safe-area-inset-top,0px) + 32px) 32px 32px;display:flex;flex-direction:column;gap:24px;transform:translateX(100%);transition:transform .48s var(--ease);box-shadow:0 24px 48px -12px rgba(0,0,0,.7)}
+.cart.open{transform:none}
+.scrim{position:fixed;inset:0;z-index:84;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .4s}
+.scrim.on{opacity:1;pointer-events:auto}
+
+/* reveal */
+.m .rv{opacity:0;transform:translateY(32px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.m .rv.in{opacity:1;transform:none}
+.m .rvl .line>span{transform:translateY(105%);transition:transform 1.1s var(--ease)}
+.m .rvl.in .line>span{transform:none}
+.m .rvl.in .line:nth-child(2)>span{transition-delay:.08s}
+.m .rvl.in .line:nth-child(3)>span{transition-delay:.16s}
+.m .rvl.in .line:nth-child(4)>span{transition-delay:.24s}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.2s!important}
+  .grain{animation:none}
+  html{scroll-behavior:auto}
+}
+</style>
+<a class="skip" href="#main">Skip to content</a>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <a class="nav-logo" href="#home" aria-label="Fully Dosed, home"><img src="img/fully-dosed-logo-on-dark.webp" alt="Fully Dosed" width="176" height="59"></a>
+  <nav aria-label="Primary" style="flex:1">
+    <ul>
+      <li><a href="#shop" data-nav="shop">Shop</a></li>
+      <li><a href="#new" data-nav="new" class="new">New</a></li>
+      <li><a href="#performance" data-nav="performance">Performance</a></li>
+      <li><a href="#story" data-nav="story">Our Story</a></li>
+      <li><a href="#science" data-nav="science">Science</a></li>
+      <li><a href="#community" data-nav="community">Community</a></li>
+    </ul>
+  </nav>
+  <div class="tools">
+    <button class="ib hide-sm" type="button" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4"/></svg></button>
+    <button class="ib hide-sm" type="button" aria-label="Account"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 20c0-4 4-6 8-6s8 2 8 6"/></svg></button>
+    <button class="ib" type="button" id="cartBtn" aria-label="Cart, 0 items"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8zM9 8V6a3 3 0 0 1 6 0v2"/></svg></button>
+    <button class="ib menu-btn" type="button" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mmenu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+  <span class="progress" id="progress" aria-hidden="true"></span>
+</header>
+
+<div class="mmenu" id="mmenu" aria-hidden="true">
+  <button class="ib mclose" type="button" id="menuClose" aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <ol>
+    <li><a href="#shop"><small>01</small>Shop</a></li>
+    <li><a href="#new"><small>02</small>New drop</a></li>
+    <li><a href="#performance"><small>03</small>Performance</a></li>
+    <li><a href="#story"><small>04</small>Our Story</a></li>
+    <li><a href="#science"><small>05</small>Science</a></li>
+    <li><a href="#community"><small>06</small>Community</a></li>
+  </ol>
+  <div class="foot">
+    <p class="meta">India — Mumbai<br>South Africa — Durban<br><a href="https://www.instagram.com/fullydosedindia/" target="_blank" rel="noopener">@fullydosedindia ↗</a></p>
+    <img src="img/fully-dosed-mark.webp" alt="" width="72" height="62">
+  </div>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="cart" id="cart" aria-label="Cart" aria-hidden="true">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <h2 class="d d-h">Your cart</h2>
+    <button class="ib" type="button" id="cartClose" aria-label="Close cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  </div>
+  <p class="body" style="color:#a6a29a">Your cart is empty. The new drop is on its way.</p>
+  <a class="btn btn-p" href="#new" data-close-cart>See the new drop <span class="ar" aria-hidden="true">→</span></a>
+</aside>
+
+<main id="main">
+
+<!-- ============ HOME ============ -->
+<div class="view" id="view-home" data-view="home">
+
+  <section class="sec hero" aria-labelledby="h-hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <img class="hero-mark" src="img/fully-dosed-mark.webp" alt="" aria-hidden="true">
+    <p class="coords meta" aria-hidden="true">29.8587° S · 31.0218° E<br>Durban</p>
+    <h1 class="d d-mega hero-title" id="h-hero" aria-label="Fully Dosed.">
+      <span class="line" aria-hidden="true"><span>Fully</span></span>
+      <span class="line" aria-hidden="true"><span>Dosed.</span></span>
+    </h1>
+    <div class="hero-prod" aria-hidden="true">
+      <div class="tilt" id="tilt">
+        <img src="img/hero-iso-hydro.webp" alt="" width="1200" height="1415" fetchpriority="high">
+        <span class="sweep" style="-webkit-mask-image:url(img/hero-iso-hydro.webp);mask-image:url(img/hero-iso-hydro.webp)"></span>
+      </div>
+    </div>
+    <div class="hero-foot">
+      <div style="display:grid;gap:28px">
+        <p class="lead">Science-driven performance nutrition. Built for those who refuse to stay average.</p>
+        <div class="row">
+          <a class="btn btn-p btn-lg mag" href="#shop">Shop the range <span class="ar" aria-hidden="true">→</span></a>
+          <a class="btn btn-s btn-lg" href="#story">Discover Fully Dosed <span class="ar" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div class="scroll-ind meta" aria-hidden="true"><span></span>Scroll</div>
+    </div>
+  </section>
+
+  <section class="launch night" id="launch" aria-labelledby="h-launch">
+    <div class="launch-head wrap">
+      <p class="eyebrow"><span class="tag tag-v">New drop</span><b>02</b> new proteins</p>
+      <h2 class="d d-l rvl" id="h-launch"><span class="line"><span>The next level</span></span><span class="line"><span>has arrived.</span></span></h2>
+    </div>
+    <div class="stage" id="stage"></div>
+  </section>
+
+  <section class="sec day manifesto" aria-labelledby="h-man">
+    <div class="wrap">
+      <p class="eyebrow">What we stand for</p>
+      <h2 class="sr" id="h-man">Science. Integrity. Results.</h2>
+      <div class="words" aria-hidden="true">
+        <div class="w rvl"><span class="meta">01</span><span class="d d-xl"><span class="line"><span>Science.</span></span></span></div>
+        <div class="w rvl"><span class="meta">02</span><span class="d d-xl"><span class="line"><span>Integrity.</span></span></span></div>
+        <div class="w rvl"><span class="meta">=</span><span class="d d-xl"><span class="line"><span>Results.</span></span></span></div>
+      </div>
+      <div class="manifesto-copy">
+        <p class="lead rv">Fully Dosed started with a simple problem. Too many supplements list proven ingredients at doses too low to do anything.</p>
+        <p class="body rv">So we did the opposite. Every product carries the amount that matters, and the label says exactly what that is. <strong>No over-promising. No hype. No buzzwords.</strong> Just the dose, in full.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec day" style="padding-top:0" aria-labelledby="h-founder">
+    <div class="wrap spread">
+      <div class="portrait rv">
+        <div class="ph ph-portrait"><span class="f">[Portrait — Mario Van Biljon]</span><p>Approved editorial portrait, 4:5. Hard side light, warm grade.</p></div>
+      </div>
+      <div class="text">
+        <p class="eyebrow">The mind behind the formula</p>
+        <h2 class="d d-m rvl" id="h-founder"><span class="line"><span>Mario</span></span><span class="line"><span>Van Biljon</span></span></h2>
+        <p class="meta" style="color:var(--ink)">Founder &amp; Chief Scientific Officer</p>
+        <p class="body rv">A qualified microbiologist with more than 20 years in sports nutrition in South Africa. He founded Fully Dosed in 2016 to make products that deliver effective doses, at the highest quality, for real value.</p>
+        <blockquote class="quote rv">We are not about over-promising, flashy marketing, hype, or buzzwords.<cite>— Mario Van Biljon</cite></blockquote>
+        <a class="btn btn-g" href="#story">Read our story <span class="ar" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec night deep" aria-labelledby="h-route">
+    <div class="wrap route">
+      <div class="copy">
+        <p class="eyebrow">Durban → Mumbai</p>
+        <h2 class="d d-l rvl" id="h-route"><span class="line"><span>Born from</span></span><span class="line"><span>experience.</span></span><span class="line hl"><span>Built for</span></span><span class="line"><span>performance.</span></span></h2>
+        <p class="body rv">Formulated in South Africa by a team that has lived sports nutrition for two decades. Now on the shelf in India, with operations connected through Durban and Mumbai.</p>
+      </div>
+      <div class="map" aria-hidden="true">
+        <svg viewBox="0 0 640 460" id="routeSvg">
+          <path class="ghost" d="M40 420 L600 40"/>
+          <path class="path" id="routePath" d="M90 390 C 180 250, 320 170, 430 170 S 580 120, 610 50"/>
+          <circle class="ring" cx="90" cy="390" r="6"/><circle class="city" cx="90" cy="390" r="6"/>
+          <circle class="ring" cx="430" cy="170" r="6"/><circle class="city" cx="430" cy="170" r="6"/>
+          <text class="big" x="60" y="450">DURBAN</text>
+          <text x="60" y="368">29.86° S · 31.02° E</text>
+          <text class="big" x="370" y="235">MUMBAI</text>
+          <text x="370" y="150">19.08° N · 72.88° E</text>
+          <text x="520" y="30">→ THE WORLD</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec day" id="science" aria-labelledby="h-sci">
+    <div class="wrap sci">
+      <div class="sci-head">
+        <div>
+          <p class="eyebrow">The science</p>
+          <h2 class="d d-l rvl" id="h-sci"><span class="line"><span>No hype.</span></span><span class="line"><span>Just formulation.</span></span></h2>
+        </div>
+        <p class="body" style="max-width:36ch">Four principles behind every scoop. Open one to see how it shows up on the label.</p>
+      </div>
+      <div class="sci-list" id="sciList"></div>
+      <div class="sci-vis" aria-hidden="true">
+        <img id="sciImg" src="img/iso-hydro-2lb-biscoff.webp" alt="" width="720" height="849" loading="lazy">
+        <p class="meta" id="sciCap">ISO HYDRO · Biscoff · 908 g</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="perf night" id="performance" aria-labelledby="h-perf">
+    <h2 class="sr" id="h-perf">Train. Recover. Perform. Repeat.</h2>
+    <div class="perf-track" id="perfTrack">
+      <div class="pf pf-1"><div class="sky"></div>
+        <p class="meta">01 / 04 · Durban beachfront · first light</p>
+        <p class="d d-mega" aria-hidden="true">Train.</p>
+        <div class="cap"><p class="lead">The work starts before the city wakes up.</p><span class="meta">[Campaign frame — beach sprints]</span></div>
+      </div>
+      <div class="pf pf-2"><div class="sky"></div>
+        <p class="meta">02 / 04 · Cape Town · Atlantic side</p>
+        <p class="d d-mega" aria-hidden="true">Recover.</p>
+        <div class="cap"><p class="lead">What you do after the session decides the next one.</p><span class="meta">[Campaign frame — cold-water recovery]</span></div>
+      </div>
+      <div class="pf pf-3"><div class="sky"></div>
+        <p class="meta">03 / 04 · Game day</p>
+        <p class="d d-mega" aria-hidden="true">Perform.</p>
+        <div class="cap"><p class="lead">Performance doesn't happen by accident.</p><span class="meta">[Campaign frame — rugby strength]</span></div>
+      </div>
+      <div class="pf pf-4"><div class="sky"></div>
+        <p class="meta">04 / 04 · Tomorrow, 05:00</p>
+        <p class="d d-mega slant" aria-hidden="true">Repeat.</p>
+        <div class="cap"><p class="lead">Consistency beats intensity. Stay fully dosed.</p><a class="btn btn-p" href="#shop">Shop the range <span class="ar" aria-hidden="true">→</span></a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec night" id="shop" aria-labelledby="h-shop">
+    <div class="wrap">
+      <p class="eyebrow">Shop</p>
+      <h2 class="d d-l rvl" id="h-shop"><span class="line"><span>The Fully Dosed</span></span><span class="line"><span>system.</span></span></h2>
+      <div class="tabs" role="tablist" aria-label="Filter the range" id="tabs"></div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="sec day statement" aria-labelledby="h-state">
+    <div class="wrap">
+      <h2 class="d d-l rvl" id="h-state"><span class="line"><span>Built for people</span></span><span class="line"><span>who take their</span></span><span class="line"><span>performance</span></span><span class="line"><span>seriously.</span></span></h2>
+      <div class="facts">
+        <div class="rv"><span class="n">30 g</span><p class="body">Protein per scoop in every ISO HYDRO flavour.</p></div>
+        <div class="rv"><span class="n">8</span><p class="body">Flavours across the new drop, each with its own numbers on the label.</p></div>
+        <div class="rv"><span class="n">2016</span><p class="body">The year Fully Dosed was founded in South Africa.</p></div>
+      </div>
+      <p class="note" style="margin-top:48px;color:#5a554c">Verified customer reviews will appear here after launch.</p>
+    </div>
+  </section>
+
+  <section class="sec night" id="community" aria-labelledby="h-comm">
+    <div class="wrap">
+      <div class="row" style="justify-content:space-between;align-items:end">
+        <div>
+          <p class="eyebrow">Community</p>
+          <h2 class="d d-l rvl" id="h-comm"><span class="line"><span>Stay</span></span><span class="line hl"><span>fully dosed.</span></span></h2>
+        </div>
+        <a class="btn btn-s" href="https://www.instagram.com/fullydosedindia/" target="_blank" rel="noopener">@fullydosedindia <span class="ar" aria-hidden="true">↗</span></a>
+      </div>
+      <div class="comm" id="comm"></div>
+    </div>
+  </section>
+
+  <section class="sec final" aria-labelledby="h-final">
+    <div class="glow" aria-hidden="true"></div>
+    <img class="wm" src="img/fully-dosed-mark.webp" alt="" aria-hidden="true" loading="lazy">
+    <div class="wrap" style="position:relative;display:grid;gap:48px">
+      <h2 class="d d-xl rvl" id="h-final"><span class="line"><span>Ready</span></span><span class="line"><span>to</span></span><span class="line slant hl"><span>up your game?</span></span></h2>
+      <div><a class="btn btn-p btn-lg mag" href="#shop">Shop Fully Dosed <span class="ar" aria-hidden="true">→</span></a></div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ LAUNCH ============ -->
+<div class="view" id="view-new" data-view="new"></div>
+
+<!-- ============ PRODUCT ============ -->
+<div class="view" id="view-product" data-view="product"></div>
+
+<!-- ============ STORY ============ -->
+<div class="view" id="view-story" data-view="story">
+  <section class="sec hero" style="min-height:80svh" aria-labelledby="h-story">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <p class="eyebrow" style="position:relative;z-index:2">Our story</p>
+    <h1 class="d d-mega hero-title" id="h-story" aria-label="Formulated with purpose.">
+      <span class="line" aria-hidden="true"><span>Formulated</span></span>
+      <span class="line" aria-hidden="true"><span>with purpose.</span></span>
+    </h1>
+  </section>
+
+  <section class="sec day" aria-labelledby="h-eq">
+    <div class="wrap">
+      <h2 class="d d-xl rvl" id="h-eq"><span class="line"><span>Science +</span></span><span class="line"><span>Integrity =</span></span><span class="line"><span>Results.</span></span></h2>
+      <div class="story-list" style="margin-top:80px">
+        <div class="story-row rv"><p class="d d-s">Who we are</p><p class="body">Fully Dosed is a South African performance nutrition brand, part of the MyBodyGuru family, now building its presence in India. We make supplements for people who train seriously and read labels.</p></div>
+        <div class="story-row rv"><p class="d d-s">Why we exist</p><p class="body">Many nutritional products contain ingredients backed by science, but at doses too small to be effective. Fully Dosed was created to do the opposite: <strong>effective doses, the highest quality, maximum value.</strong></p></div>
+        <div class="story-row rv"><p class="d d-s">How we work</p><p class="body">Evidence first, marketing last. Every flavour carries its own numbers on the pack, and we work to reduce the plastic in our packaging.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec night deep" aria-labelledby="h-origin">
+    <div class="wrap spread" style="align-items:center">
+      <div class="portrait"><p class="d d-mega rvl" aria-hidden="true"><span class="line"><span>2016.</span></span></p></div>
+      <div class="text">
+        <p class="eyebrow">Origin · South Africa</p>
+        <h2 class="d d-m" id="h-origin">It started with the label.</h2>
+        <p class="body rv">Mario Van Biljon had spent years inside the industry and watched brands under-dose proven ingredients while charging full price. He started Fully Dosed to fix that, and uses every product himself.</p>
+        <blockquote class="quote rv">I personally use every one of our products because this isn't just a business to me, I live this!<cite>— Mario Van Biljon</cite></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec day" aria-labelledby="h-people">
+    <div class="wrap" style="display:grid;gap:96px">
+      <div class="spread">
+        <div class="portrait rv"><div class="ph ph-portrait"><span class="f">[Portrait — Mario Van Biljon]</span><p>Approved editorial portrait, 4:5.</p></div></div>
+        <div class="text">
+          <p class="eyebrow">The mind behind the formula</p>
+          <h2 class="d d-m" id="h-people">Mario Van Biljon</h2>
+          <p class="meta" style="color:var(--ink)">Founder &amp; Chief Scientific Officer</p>
+          <p class="body">Qualified microbiologist. More than 20 years in sports nutrition and bodybuilding in South Africa. Founder of Fully Dosed (2016), which he leads on research and development.</p>
+        </div>
+      </div>
+      <div>
+        <p class="eyebrow">The people behind the formula</p>
+        <div class="owners">
+          <div>
+            <div class="ph ph-portrait" style="aspect-ratio:4/5"><span class="f">[Portrait]</span><p>Approved photograph required.</p></div>
+            <span class="ph ph-inline"><span class="f">[Owner name]</span></span>
+            <span class="ph ph-inline"><span class="f">[Role]</span></span>
+            <div class="ph"><span class="f">[Short bio]</span><p>60–80 words, supplied and approved by the owner.</p></div>
+            <div class="ph"><span class="f">[Founder quote]</span></div>
+          </div>
+          <div>
+            <div class="ph ph-portrait" style="aspect-ratio:4/5"><span class="f">[Portrait]</span><p>Approved photograph required.</p></div>
+            <span class="ph ph-inline"><span class="f">[Owner name]</span></span>
+            <span class="ph ph-inline"><span class="f">[Role]</span></span>
+            <div class="ph"><span class="f">[Short bio]</span><p>60–80 words, supplied and approved by the owner.</p></div>
+            <div class="ph"><span class="f">[Founder quote]</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec night" aria-labelledby="h-values">
+    <div class="wrap" style="display:grid;gap:64px">
+      <h2 class="d d-l rvl" id="h-values"><span class="line"><span>What we</span></span><span class="line"><span>won't compromise.</span></span></h2>
+      <div class="values">
+        <div class="rv"><p class="d d-s">No shortcuts.</p><p class="body">Effective doses of ingredients with evidence behind them.</p></div>
+        <div class="rv"><p class="d d-s">Know what's in your scoop.</p><p class="body">Protein, BCAAs and glutamine listed per flavour, per scoop.</p></div>
+        <div class="rv"><p class="d d-s">Less plastic.</p><p class="body">We work to reduce the plastic in our packaging.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec final" aria-labelledby="h-story-cta">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="wrap" style="position:relative;display:grid;gap:48px">
+      <h2 class="d d-xl" id="h-story-cta">Built for<br>the work.</h2>
+      <div class="row"><a class="btn btn-p btn-lg mag" href="#shop">Shop the range <span class="ar" aria-hidden="true">→</span></a><a class="btn btn-s btn-lg" href="#new">See the new drop <span class="ar" aria-hidden="true">→</span></a></div>
+    </div>
+  </section>
+</div>
+
+</main>
+
+<footer class="foot" aria-labelledby="h-foot">
+  <div class="wrap">
+    <p class="d d-mega slant big" id="h-foot">Up your game.</p>
+    <div class="fcols">
+      <div style="display:grid;gap:16px;align-content:start">
+        <img src="img/fully-dosed-logo-on-dark.webp" alt="Fully Dosed" width="160" height="54" loading="lazy" style="width:160px">
+        <p class="body" style="color:#a6a29a">Launch news and new flavours, first.</p>
+        <form class="news" id="newsForm" novalidate>
+          <label class="sr" for="newsEmail">Email address</label>
+          <input id="newsEmail" type="email" placeholder="Email address" autocomplete="email">
+          <button type="submit" aria-label="Sign up">→</button>
+        </form>
+        <p class="note" id="newsMsg" role="status"></p>
+      </div>
+      <div><h4>Shop</h4><ul><li><a href="#new">New drop</a></li><li><a href="#iso-hydro">ISO HYDRO</a></li><li><a href="#pure-whey">PURE WHEY</a></li><li><a href="#shop">All products</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="#story">Our story</a></li><li><a href="#science">Science</a></li><li><a href="#community">Community</a></li><li><a href="https://www.instagram.com/fullydosedindia/" target="_blank" rel="noopener">Instagram ↗</a></li></ul></div>
+      <div><h4>Support</h4><ul><li><a href="#home">Shipping</a></li><li><a href="#home">Returns</a></li><li><a href="#home">FAQ</a></li><li><a href="#home">Contact</a></li></ul></div>
+      <div><h4>Regions</h4><ul><li class="meta">India — Mumbai</li><li class="meta">South Africa — Durban</li></ul></div>
+    </div>
+    <div class="legal"><span>© Fully Dosed. All rights reserved.</span><span>Privacy · Terms · Legal</span></div>
+  </div>
+</footer>
+
+<div class="sticky-bar" id="stickyBar" aria-hidden="true"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+"use strict";
+/* ---------- config ---------- */
+// Launch status: 'coming-soon' until the client confirms. Switch to 'available' to turn on Add to cart.
+var STATUS = 'coming-soon';
+var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduce) document.documentElement.classList.add('m');
+
+/* ---------- product data (from the supplied pack artwork) ---------- */
+var P = {
+  'iso-hydro': {
+    id:'iso-hydro', name:'ISO HYDRO', num:'01', kicker:'Hydrolysed', category:'Protein',
+    line:'Hydrolysed whey. 30 g of protein in every scoop.',
+    why:'ISO HYDRO is the hydrolysed protein in the range: the headline 30 g of protein per scoop, with the amino acids that come with it listed flavour by flavour.',
+    glow:'rgba(214,140,60,.28)',
+    callouts:['Recovery','Immune support'],
+    sizes:[{id:'2lb',label:'908 g',sub:'2 lbs · 25 servings',servings:25},{id:'5lb',label:'2.27 kg',sub:'5 lbs · 63 servings',servings:63}],
+    flavours:[
+      {id:'biscoff',name:'Biscoff',c:'#b8691f',p:'30',b:'6',g:'4.8',img:{'2lb':'iso-hydro-2lb-biscoff','5lb':'iso-hydro-5lb-biscoff'}},
+      {id:'cappuccino-choco',name:'Cappuccino Choco',c:'#7a4428',p:'30',b:'6',g:'4.8',img:{'2lb':'iso-hydro-2lb-cappuccino-choco','5lb':'iso-hydro-5lb-cappuccino-choco'}},
+      {id:'choco-caramel-fudge',name:'Choco Caramel Fudge',c:'#4e2c14',p:'30',b:'6',g:'4.8',img:{'2lb':'iso-hydro-2lb-choco-caramel-fudge','5lb':'iso-hydro-5lb-choco-caramel-fudge'}}
+    ]
+  },
+  'pure-whey': {
+    id:'pure-whey', name:'PURE WHEY', num:'02', kicker:'Concentrate & isolate', category:'Protein',
+    line:'A high biological value concentrate and isolate blend. Built for every day.',
+    why:'PURE WHEY is the everyday protein: a blend of whey concentrate and isolate, in five flavours, with each flavour’s protein, BCAAs and glutamine printed on the pack.',
+    glow:'rgba(150,140,210,.28)',
+    callouts:['Recovery','Immune support'],
+    sizes:[{id:'2lb',label:'908 g',sub:'2 lbs · 27 servings',servings:27},{id:'5lb',label:'2.27 kg',sub:'5 lbs · 68 servings',servings:68}],
+    flavours:[
+      {id:'blueberry-velvet',name:'Blueberry Velvet',c:'#9a95cc',p:'25.5',b:'6',g:'4.3',img:{'2lb':'pure-whey-2lb-blueberry-velvet','5lb':'pure-whey-5lb-blueberry-velvet'}},
+      {id:'forest-berry-cheesecake',name:'Forest Berry Cheese Cake',c:'#e2c58c',p:'25.5',b:'6',g:'4.3',img:{'2lb':'pure-whey-2lb-forest-berry-cheesecake','5lb':'pure-whey-5lb-forest-berry-cheesecake'}},
+      {id:'choco-caramel',name:'Choco Caramel',c:'#5c3417',p:'24',b:'5',g:'4',img:{'2lb':'pure-whey-2lb-choco-caramel','5lb':'pure-whey-5lb-choco-caramel'}},
+      {id:'crunchy-coffee',name:'Crunchy Coffee',c:'#7a2e16',p:'24',b:'5',g:'4',img:{'2lb':'pure-whey-2lb-crunchy-coffee','5lb':'pure-whey-5lb-crunchy-coffee'}},
+      {id:'orange-cappuccino',name:'Orange Cappuccino',c:'#eea319',p:'24',b:'5',g:'4',img:{'2lb':'pure-whey-2lb-orange-cappuccino','5lb':'pure-whey-5lb-orange-cappuccino'}}
+    ]
+  }
+};
+// Existing range (from the current fullydosed.in catalogue). No product renders supplied yet.
+var RANGE = [
+  {name:'Nitro Whey',cat:'protein',url:'https://fullydosed.in/product/nitro-whey/'},
+  {name:'Lean Muscle',cat:'protein',url:'https://fullydosed.in/product/lean-muscle/'},
+  {name:'Ultra Mass',cat:'protein',url:'https://fullydosed.in/product/ultra-mass/'},
+  {name:'Creatine Monohydrate',cat:'performance',url:'https://fullydosed.in/product/creatine-monohydrate/'},
+  {name:'Crea HCL',cat:'performance',url:'https://fullydosed.in/product/crea-hcl/'}
+];
+
+var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var img=function(n){return 'img/'+n+'.webp'};
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var statusTag=function(){return STATUS==='available'?'<span class="tag tag-d">Available now</span>':'<span class="tag tag-o">Coming soon</span>'};
+function statsDl(f,extra){
+  return '<dl class="stats">'+
+    '<div class="stat"><dt>Protein</dt><dd>'+f.p+'<small>g</small></dd></div>'+
+    '<div class="stat"><dt>BCAAs<span class="sr"> (naturally occurring)</span></dt><dd>'+f.b+'<small>g</small></dd></div>'+
+    '<div class="stat"><dt>Glutamine / glutamic acid</dt><dd>'+f.g+'<small>g</small></dd></div>'+(extra||'')+'</dl>';
+}
+
+/* ---------- home: launch stage ---------- */
+function slideHTML(p,i){
+  var f=p.flavours[0];
+  return '<article class="slide" style="--glow:'+p.glow+'" aria-labelledby="sl-'+p.id+'">'+
+    '<span class="num" aria-hidden="true">'+p.num+'</span>'+
+    '<div class="info">'+
+      '<p class="eyebrow"><span class="tag tag-v">New drop · '+p.num+'</span>'+statusTag()+'</p>'+
+      '<h3 class="d d-l" id="sl-'+p.id+'">'+p.name.replace(' ','<br>')+'</h3>'+
+      '<p class="lead">'+esc(p.line)+'</p>'+
+    '</div>'+
+    '<div class="pimg"><img src="'+img(f.img['2lb'])+'" alt="'+p.name+' '+f.name+', 908 g pouch" width="720" height="849" loading="lazy"></div>'+
+    '<div class="info">'+
+      '<p class="meta">Per 1-scoop serving · '+esc(f.name)+'</p>'+statsDl(f)+
+      '<p class="meta">'+p.flavours.length+' flavours · 908 g &amp; 2.27 kg</p>'+
+      '<div><a class="btn btn-p" href="#'+p.id+'">Discover '+p.name+' <span class="ar" aria-hidden="true">→</span></a></div>'+
+    '</div></article>';
+}
+$('#stage').innerHTML=slideHTML(P['iso-hydro'],0)+slideHTML(P['pure-whey'],1);
+
+/* ---------- home: science ---------- */
+var SCI=[
+  {k:'Dose',t:'The dose on the front is the dose in the scoop.',b:'Every pack leads with protein per serving, not per tub. ISO HYDRO carries 30 g in one scoop.',big:'30<small> g protein</small>',img:'iso-hydro-2lb-biscoff',cap:'ISO HYDRO · Biscoff · 908 g',rot:-8},
+  {k:'Transparency',t:'Every flavour has its own numbers.',b:'Flavours are formulated differently, so we don’t print one average. PURE WHEY Blueberry Velvet lists 25.5 g protein; Crunchy Coffee lists 24 g.',big:'25.5<small> / 24 g</small>',img:'pure-whey-2lb-blueberry-velvet',cap:'PURE WHEY · Blueberry Velvet · 908 g',rot:6},
+  {k:'Formulation',t:'Two proteins, two jobs.',b:'ISO HYDRO is hydrolysed. PURE WHEY is a high biological value blend of whey concentrate and isolate. Pick the one that fits how you train.',big:'02<small> formulas</small>',img:'pure-whey-2lb-crunchy-coffee',cap:'PURE WHEY · Crunchy Coffee · 908 g',rot:-4},
+  {k:'Naturally occurring',t:'Nothing added to inflate the label.',b:'The BCAAs and glutamine / glutamic acid listed on each pack are naturally occurring in the protein itself, and marked that way on the label.',big:'6<small> g BCAAs</small>',img:'iso-hydro-2lb-cappuccino-choco',cap:'ISO HYDRO · Cappuccino Choco · 908 g',rot:8}
+];
+$('#sciList').innerHTML=SCI.map(function(s,i){
+  return '<div class="sci-item'+(i===0?' open':'')+'" data-i="'+i+'"><button type="button" aria-expanded="'+(i===0)+'" aria-controls="sp'+i+'">'+
+   '<span class="meta">0'+(i+1)+'</span><span class="d d-s">'+s.k+'</span><span class="pm" aria-hidden="true"></span></button>'+
+   '<div class="sci-panel" id="sp'+i+'"><div><div class="inner"><p class="bigdose">'+s.big+'</p><p class="lead" style="font-weight:500">'+s.t+'</p><p class="body">'+s.b+'</p></div></div></div></div>';
+}).join('');
+$$('.sci-item button').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var it=btn.parentNode, i=+it.dataset.i, open=!it.classList.contains('open');
+    $$('.sci-item').forEach(function(x){x.classList.remove('open');$('button',x).setAttribute('aria-expanded','false')});
+    if(open){it.classList.add('open');btn.setAttribute('aria-expanded','true');
+      var im=$('#sciImg'), s=SCI[i];
+      im.style.transform='rotate('+s.rot+'deg) scale(.96)';
+      setTimeout(function(){im.src=img(s.img);$('#sciCap').textContent=s.cap;im.style.transform='rotate(0) scale(1)'},reduce?0:220);
+    }
+  });
+});
+
+/* ---------- home: range ---------- */
+var TABS=[['all','All'],['new','New'],['protein','Protein'],['performance','Performance']];
+$('#tabs').innerHTML=TABS.map(function(t,i){return '<button type="button" role="tab" aria-selected="'+(i===0)+'" data-f="'+t[0]+'">'+t[1]+'</button>'}).join('');
+function cards(){
+  var out=[];
+  ['iso-hydro','pure-whey'].forEach(function(k){var p=P[k],f=p.flavours[0];
+    out.push({cat:'new protein',h:'<a class="pc" href="#'+k+'" style="--tint:'+f.c+'"><div class="pc-stage"><span class="tagpos"><span class="tag tag-v">New drop</span></span><img src="'+img(f.img['2lb'])+'" alt="'+p.name+' '+f.name+' pouch" width="720" height="849" loading="lazy"><span class="dose">'+f.p+' g protein / scoop</span></div>'+
+      '<div class="pc-body"><span class="meta">'+p.kicker+' · '+p.flavours.length+' flavours</span><h3 class="d d-h">'+p.name+'</h3><div class="pc-row"><span class="mono" style="font-weight:400;letter-spacing:0;text-transform:none;color:var(--muted)">From 908 g</span><span>Discover →</span></div></div></a>'});
+  });
+  RANGE.forEach(function(r){
+    out.push({cat:r.cat,h:'<a class="pc" href="'+r.url+'" target="_blank" rel="noopener"><div class="pc-stage" style="--tint:#262626"><span class="pc-type">'+r.name+'</span></div>'+
+      '<div class="pc-body"><span class="meta">'+(r.cat==='protein'?'Protein':'Performance')+' · current range</span><h3 class="d d-h">'+r.name+'</h3><div class="pc-row"><span class="mono" style="font-weight:400;letter-spacing:0;text-transform:none;color:var(--muted)">fullydosed.in</span><span>View ↗</span></div></div></a>'});
+  });
+  return out;
+}
+var ALL=cards();
+function renderGrid(f){$('#grid').innerHTML=ALL.filter(function(c){return f==='all'||c.cat.indexOf(f)>-1}).map(function(c){return c.h}).join('')}
+renderGrid('all');
+$('#tabs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+  $$('#tabs button').forEach(function(x){x.setAttribute('aria-selected',x===b)});renderGrid(b.dataset.f)});
+
+/* ---------- home: community ---------- */
+var C=[
+  {t:'big',i:'pure-whey-2lb-orange-cappuccino',c:'#eea319',cap:'PURE WHEY · Orange Cappuccino'},
+  {t:'type',h:'<p class="meta">@fullydosedindia</p><p class="d d-s">Know what’s in your scoop.</p>'},
+  {t:'img',i:'iso-hydro-2lb-choco-caramel-fudge',c:'#4e2c14',cap:'ISO HYDRO · Choco Caramel Fudge'},
+  {t:'img',i:'pure-whey-2lb-forest-berry-cheesecake',c:'#8a6a3c',cap:'PURE WHEY · Forest Berry Cheese Cake'},
+  {t:'volt',h:'<p class="meta" style="color:#0d0d0d">Tag us</p><p class="d d-s">#StayFullyDosed</p>'},
+  {t:'img',i:'pure-whey-2lb-blueberry-velvet',c:'#5d5890',cap:'PURE WHEY · Blueberry Velvet'},
+  {t:'img',i:'iso-hydro-2lb-biscoff',c:'#8a4f18',cap:'ISO HYDRO · Biscoff'}
+];
+$('#comm').innerHTML=C.map(function(x){
+  if(x.t==='type'||x.t==='volt') return '<a class="ct type'+(x.t==='volt'?' volt':'')+'" href="https://www.instagram.com/fullydosedindia/" target="_blank" rel="noopener">'+x.h+'</a>';
+  return '<a class="ct'+(x.t==='big'?' big':'')+' rv" href="https://www.instagram.com/fullydosedindia/" target="_blank" rel="noopener" style="background:linear-gradient(160deg,'+x.c+',#050505 85%)"><img src="'+img(x.i)+'" alt="'+x.cap+' pouch" loading="lazy" width="720" height="849"><span class="cap">'+x.cap+'</span></a>';
+}).join('');
+
+/* ---------- launch view ---------- */
+function launchBlock(p){
+  var f=p.flavours[0];
+  var rows=p.flavours.map(function(x){return '<tr><th scope="row">'+x.name+'</th><td>'+x.p+' g</td><td>'+x.b+' g</td><td>'+x.g+' g</td></tr>'}).join('');
+  return '<section class="sec night" aria-labelledby="ln-'+p.id+'"><div class="wrap spread'+(p.num==='02'?' flip':'')+'" style="align-items:center">'+
+    '<div class="portrait" style="position:relative;display:grid;place-items:center;min-height:520px;background:radial-gradient(closest-side,'+p.glow+',transparent)"><img class="rv" src="'+img(f.img['2lb'])+'" alt="'+p.name+' '+f.name+' pouch" width="720" height="849" style="width:min(80%,520px);filter:drop-shadow(0 50px 70px rgba(0,0,0,.75))" loading="lazy"></div>'+
+    '<div class="text"><p class="eyebrow"><span class="tag tag-v">New drop · '+p.num+'</span>'+statusTag()+'</p>'+
+    '<h2 class="d d-l rvl" id="ln-'+p.id+'"><span class="line"><span>'+p.name+'</span></span></h2>'+
+    '<p class="lead">'+esc(p.line)+'</p><p class="body">'+esc(p.why)+'</p>'+
+    '<div class="row">'+p.callouts.map(function(c){return '<span class="tag tag-o">'+c+'</span>'}).join('')+'</div>'+
+    '<div class="row"><a class="btn btn-p" href="#'+p.id+'">'+(STATUS==='available'?'Buy now':'Discover '+p.name)+' <span class="ar" aria-hidden="true">→</span></a></div></div></div>'+
+    '<div class="wrap" style="margin-top:96px;overflow-x:auto"><table class="dt"><caption>'+p.name+' · per 1-scoop serving, by flavour</caption><thead><tr><th scope="col">Flavour</th><th scope="col" class="r">Protein</th><th scope="col" class="r">BCAAs*</th><th scope="col" class="r">Glutamine / glutamic acid*</th></tr></thead><tbody>'+rows+'</tbody></table><p class="note" style="margin-top:12px;color:#8a867f">*Naturally occurring. Values as printed on each pack.</p></div></section>';
+}
+function renderLaunch(){
+  var a=P['iso-hydro'],b=P['pure-whey'];
+  $('#view-new').innerHTML=
+   '<section class="sec hero" style="min-height:90svh" aria-labelledby="h-wait"><div class="hero-bg" aria-hidden="true"></div>'+
+   '<p class="eyebrow" style="position:relative;z-index:2"><span class="tag tag-v">New drop</span><b>02</b> proteins · 08 flavours</p>'+
+   '<h1 class="d d-mega hero-title" id="h-wait" aria-label="The wait is over."><span class="line" aria-hidden="true"><span>The wait</span></span><span class="line" aria-hidden="true"><span>is over.</span></span></h1>'+
+   '<div class="hero-foot"><p class="lead">Two new proteins from Fully Dosed. Every flavour, every number, on the label.</p><div class="scroll-ind meta" aria-hidden="true"><span></span>Scroll</div></div></section>'+
+   launchBlock(a)+
+   '<section class="sec night deep" style="display:grid;place-items:center;min-height:60svh" aria-hidden="true"><img id="spinMark" src="img/fully-dosed-mark.webp" alt="" style="width:min(40vw,260px)"></section>'+
+   launchBlock(b)+
+   '<section class="sec day" aria-labelledby="h-cmp"><div class="wrap" style="display:grid;gap:56px"><h2 class="d d-l rvl" id="h-cmp"><span class="line"><span>Which one</span></span><span class="line"><span>is yours?</span></span></h2>'+
+   '<div class="compare">'+[a,b].map(function(p){var f=p.flavours[0];return '<div class="night"><img src="'+img(f.img['2lb'])+'" alt="" loading="lazy" width="720" height="849"><p class="meta">'+p.kicker+'</p><h3 class="d d-m">'+p.name+'</h3>'+
+     statsDl(f,'<div class="stat"><dt>Servings (908 g)</dt><dd>'+p.sizes[0].servings+'</dd></div><div class="stat"><dt>Flavours</dt><dd>'+p.flavours.length+'</dd></div>')+
+     '<a class="btn btn-p" href="#'+p.id+'">Discover '+p.name+' <span class="ar" aria-hidden="true">→</span></a></div>'}).join('')+'</div>'+
+   '<p class="note" style="color:#5a554c">Protein values shown for '+a.flavours[0].name+' and '+b.flavours[0].name+'. Values vary by flavour; see each product.</p></div></section>'+
+   '<section class="sec final" aria-labelledby="h-next"><div class="glow" aria-hidden="true"></div><div class="wrap" style="position:relative;display:grid;gap:48px"><h2 class="d d-xl rvl" id="h-next"><span class="line"><span>Built for</span></span><span class="line hl"><span>what’s next.</span></span></h2>'+
+   '<div class="row"><a class="btn btn-p btn-lg mag" href="#iso-hydro">Shop ISO HYDRO <span class="ar" aria-hidden="true">→</span></a><a class="btn btn-s btn-lg" href="#pure-whey">Shop PURE WHEY <span class="ar" aria-hidden="true">→</span></a></div></div></section>';
+}
+
+/* ---------- product view ---------- */
+var sel={};
+function renderProduct(id){
+  var p=P[id]; sel={p:p,f:p.flavours[0],s:p.sizes[0]};
+  var other=P[id==='iso-hydro'?'pure-whey':'iso-hydro'];
+  $('#view-product').innerHTML=
+  '<section class="pdp night" aria-labelledby="pd-name"><div class="wrap">'+
+   '<p class="crumbs"><a href="#home">Home</a> / <a href="#shop">Shop</a> / <a href="#new">New drop</a> / '+p.name+'</p>'+
+   '<div class="pdp-grid"><div><div class="gallery" id="gal"><span class="gtag"><span class="tag tag-v">New drop · '+p.num+'</span></span><img id="galImg" alt="" width="720" height="849"></div>'+
+   '<div class="thumbs" id="thumbs" aria-label="Pack size views"></div></div>'+
+   '<div class="buy" id="buy"><div style="display:grid;gap:12px"><p class="meta">'+p.category+' · '+p.kicker+'</p><h1 class="d d-m" id="pd-name">'+p.name+'</h1><p class="lead" style="font-size:19px">'+esc(p.line)+'</p></div>'+
+   '<div class="row" style="justify-content:space-between"><span class="mono" style="font-size:20px">Price at launch</span><span class="status"><span class="dot" style="width:8px;height:8px;background:currentColor;display:inline-block"></span>'+(STATUS==='available'?'In stock':'Coming soon')+'</span></div>'+
+   '<div><p class="opt-label">Flavour <b id="fname"></b></p><div class="sw" id="sw" role="group" aria-label="Flavour"></div></div>'+
+   '<div><p class="opt-label">Size</p><div class="sizes" id="sizes" role="group" aria-label="Size"></div></div>'+
+   '<div class="mini" id="mini"></div>'+
+   '<div class="ctas" id="ctas"></div>'+
+   '<div class="notify" id="notify"><form class="news" id="nForm" novalidate><label class="sr" for="nEmail">Email for launch alert</label><input id="nEmail" type="email" placeholder="Email for launch alert" autocomplete="email"><button type="submit" aria-label="Notify me">→</button></form><p class="note" id="nMsg" role="status"></p></div>'+
+   '<div class="row">'+p.callouts.map(function(c){return '<span class="tag tag-o">'+c+'</span>'}).join('')+'</div>'+
+   '</div></div></div></section>'+
+  '<section class="sec day" aria-labelledby="pd-why"><div class="wrap story-list">'+
+   '<div class="story-row"><h2 class="d d-s" id="pd-why">Why it exists</h2><p class="lead">'+esc(p.why)+'</p></div>'+
+   '<div class="story-row"><h2 class="d d-s">Formulation</h2><div style="display:grid;gap:16px"><p class="bigdose" id="fBig"></p><p class="body" id="fTxt"></p></div></div>'+
+   '<div class="story-row"><h2 class="d d-s">Ingredients</h2><div style="display:grid;gap:24px;overflow-x:auto"><table class="dt" id="dtab"></table>'+
+     '<div class="ph"><span class="f">[Full ingredient list &amp; nutrition panel]</span><p>Copy exactly from the approved back-of-pack label for each flavour.</p></div></div></div>'+
+   '<div class="story-row"><h2 class="d d-s">How to use</h2><ol class="steps"><li><span class="meta">01</span><p class="body"><strong>One scoop</strong> is one serving.</p></li><li><span class="meta">02</span><p class="body">Mix with <span class="ph ph-inline" style="padding:2px 8px"><span class="f">[liquid &amp; volume per label]</span></span></p></li><li><span class="meta">03</span><p class="body">Shake and drink. <span class="ph ph-inline" style="padding:2px 8px"><span class="f">[timing per label]</span></span></p></li></ol></div>'+
+   '<div class="story-row"><h2 class="d d-s">Reviews</h2><div style="display:grid;gap:16px;justify-items:start"><p class="lead">Be the first to review '+p.name+'.</p><p class="body">Reviews from verified buyers appear here after launch.</p></div></div>'+
+  '</div></section>'+
+  '<section class="sec night" aria-labelledby="pd-rel"><div class="wrap"><p class="eyebrow">Pairs with</p><h2 class="d d-l" id="pd-rel">The other new drop.</h2>'+
+   '<div class="spread" style="margin-top:48px;align-items:center"><div class="portrait" style="display:grid;place-items:center;background:radial-gradient(closest-side,'+other.glow+',transparent)"><img src="'+img(other.flavours[0].img['2lb'])+'" alt="'+other.name+' pouch" loading="lazy" width="720" height="849" style="width:min(70%,420px)"></div>'+
+   '<div class="text"><h3 class="d d-m">'+other.name+'</h3><p class="lead">'+esc(other.line)+'</p><div><a class="btn btn-p" href="#'+other.id+'">Discover '+other.name+' <span class="ar" aria-hidden="true">→</span></a></div></div></div></div></section>';
+
+  $('#sw').innerHTML=p.flavours.map(function(f,i){return '<button type="button" style="--c:'+f.c+'" aria-pressed="'+(i===0)+'" aria-label="'+f.name+'" title="'+f.name+'" data-i="'+i+'"></button>'}).join('');
+  $('#sizes').innerHTML=p.sizes.map(function(s,i){return '<button type="button" aria-pressed="'+(i===0)+'" data-i="'+i+'"><b class="mono" style="font-weight:500">'+s.label+'</b><span>'+s.sub+'</span></button>'}).join('');
+  $('#sw').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;sel.f=p.flavours[+b.dataset.i];$$('#sw button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});updateP(true)});
+  $('#sizes').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;sel.s=p.sizes[+b.dataset.i];$$('#sizes button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});updateP(true)});
+  $('#ctas').innerHTML=STATUS==='available'
+    ? '<button class="btn btn-p btn-lg" type="button" id="atc">Add to cart <span class="ar" aria-hidden="true">→</span></button><button class="btn btn-s" type="button">Buy now</button>'
+    : '<button class="btn btn-p btn-lg" type="button" id="notifyBtn">Notify me at launch <span class="ar" aria-hidden="true">→</span></button><button class="btn btn-s" type="button" disabled>Add to cart</button>';
+  var nb=$('#notifyBtn'); if(nb) nb.addEventListener('click',function(){$('#notify').classList.add('on');$('#nEmail').focus()});
+  formMsg($('#nForm'),$('#nEmail'),$('#nMsg'));
+  $('#stickyBar').innerHTML='<div><p class="mono" style="margin:0;font-size:13px">'+p.name+'</p><p class="meta" style="margin:0" id="sbF"></p></div><a class="btn btn-p" href="#'+p.id+'" id="sbBtn">'+(STATUS==='available'?'Add to cart':'Notify me')+'</a>';
+  $('#sbBtn').addEventListener('click',function(e){e.preventDefault();window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});setTimeout(function(){var n=$('#notifyBtn');if(n)n.click()},reduce?0:500)});
+  updateP(false);
+}
+function updateP(anim){
+  var p=sel.p,f=sel.f,s=sel.s,g=$('#galImg');
+  var set=function(){g.src=img(f.img[s.id]);g.alt=p.name+' '+f.name+', '+s.label+' pouch';g.style.opacity=1;g.style.transform='none'};
+  if(anim&&!reduce){g.style.opacity=0;g.style.transform='translateY(12px) rotate(-3deg)';setTimeout(set,240)}else set();
+  $('#gal').style.setProperty('--tint',f.c);
+  $('#fname').textContent=f.name;
+  $('#mini').innerHTML='<div><b>'+f.p+' g</b><span>Protein</span></div><div><b>'+f.b+' g</b><span>BCAAs*</span></div><div><b>'+s.servings+'</b><span>Servings</span></div>';
+  $('#thumbs').innerHTML=p.sizes.map(function(z){return '<button type="button" aria-pressed="'+(z===s)+'" aria-label="'+z.label+' pack" data-s="'+z.id+'"><img src="'+img(f.img[z.id])+'" alt="" loading="lazy"></button>'}).join('');
+  $$('#thumbs button').forEach(function(b){b.onclick=function(){var z=p.sizes.filter(function(q){return q.id===b.dataset.s})[0];sel.s=z;$$('#sizes button').forEach(function(x,i){x.setAttribute('aria-pressed',p.sizes[i]===z)});updateP(true)}});
+  $('#fBig').innerHTML=f.p+'<small> g protein per scoop</small>';
+  $('#fTxt').innerHTML=esc(f.name)+' delivers '+f.p+' g of protein, '+f.b+' g of BCAAs and '+f.g+' g of glutamine / glutamic acid per 1-scoop serving. The amino acids are naturally occurring. <strong>'+s.label+' = '+s.servings+' servings.</strong>';
+  $('#dtab').innerHTML='<caption>'+esc(f.name)+' · per 1-scoop serving</caption><thead><tr><th scope="col">On the label</th><th scope="col" class="r">Per serving</th></tr></thead><tbody>'+
+    '<tr><th scope="row">Protein</th><td>'+f.p+' g</td></tr><tr><th scope="row">BCAAs<small>Naturally occurring</small></th><td>'+f.b+' g</td></tr><tr><th scope="row">Glutamine / glutamic acid<small>Naturally occurring</small></th><td>'+f.g+' g</td></tr><tr><th scope="row">Servings per pack<small>'+s.label+' · '+s.sub.split(' · ')[0]+'</small></th><td>'+s.servings+'</td></tr></tbody>';
+  var sb=$('#sbF'); if(sb) sb.textContent=f.name+' · '+s.label;
+}
+function formMsg(form,input,msg){
+  if(!form)return;
+  form.addEventListener('submit',function(e){e.preventDefault();
+    var v=input.value.trim();
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){msg.textContent='Enter an email address like name@example.com.';input.focus();return}
+    msg.textContent='Got it. This preview isn’t connected to an email service yet, so nothing was sent.';input.value='';
+  });
+}
+formMsg($('#newsForm'),$('#newsEmail'),$('#newsMsg'));
+
+/* ---------- router ---------- */
+var SECTIONS={shop:'shop',science:'science',performance:'performance',community:'community'};
+var current=null;
+function route(){
+  var h=(location.hash||'#home').slice(1)||'home', view='home', target=null;
+  if(h==='new') view='new';
+  else if(h==='story') view='story';
+  else if(P[h]) view='product';
+  else if(SECTIONS[h]){view='home';target=SECTIONS[h]}
+  var key=view+(view==='product'?':'+h:'');
+  if(key!==current){
+    if(view==='new') renderLaunch();
+    if(view==='product') renderProduct(h);
+    $$('.view').forEach(function(v){v.classList.toggle('on',v.dataset.view===view)});
+    $('#stickyBar').style.display=view==='product'?'':'none';
+    current=key;
+    if(!target) window.scrollTo(0,0);
+    setupMotion();
+  }
+  $$('.nav ul a').forEach(function(a){var on=a.dataset.nav===h||(view==='product'&&a.dataset.nav==='new');if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  if(target){var el=document.getElementById(target); if(el) setTimeout(function(){el.scrollIntoView({behavior:reduce?'auto':'smooth'})},30)}
+  document.title=({home:'Fully Dosed — Up Your Game',new:'The New Drop — Fully Dosed',story:'Our Story — Fully Dosed',product:(P[h]?P[h].name:'')+' — Fully Dosed'})[view];
+  closeMenu();
+}
+addEventListener('hashchange',route);
+
+/* ---------- nav, menu, cart ---------- */
+var nav=$('#nav'),last=0;
+addEventListener('scroll',function(){
+  var y=scrollY, max=document.documentElement.scrollHeight-innerHeight;
+  nav.classList.toggle('solid',y>80);
+  nav.classList.toggle('hide',y>last&&y>400&&!document.body.classList.contains('locked'));
+  last=y;
+  $('#progress').style.transform='scaleX('+(max>0?y/max:0)+')';
+  var sb=$('#stickyBar'), buy=$('#buy');
+  if(buy&&current&&current.indexOf('product')===0){var r=buy.getBoundingClientRect();sb.classList.toggle('on',r.bottom<0)}
+},{passive:true});
+var mm=$('#mmenu');
+function openMenu(){mm.classList.add('open');mm.setAttribute('aria-hidden','false');$('#menuBtn').setAttribute('aria-expanded','true');document.body.style.overflow='hidden';setTimeout(function(){$('#menuClose').focus()},50)}
+function closeMenu(){if(!mm.classList.contains('open'))return;mm.classList.remove('open');mm.setAttribute('aria-hidden','true');$('#menuBtn').setAttribute('aria-expanded','false');document.body.style.overflow=''}
+$('#menuBtn').addEventListener('click',openMenu);$('#menuClose').addEventListener('click',closeMenu);
+$$('#mmenu a').forEach(function(a){a.addEventListener('click',closeMenu)});
+var cart=$('#cart'),scrim=$('#scrim');
+function openCart(){cart.classList.add('open');cart.setAttribute('aria-hidden','false');scrim.classList.add('on');$('#cartClose').focus()}
+function closeCart(){cart.classList.remove('open');cart.setAttribute('aria-hidden','true');scrim.classList.remove('on')}
+$('#cartBtn').addEventListener('click',openCart);$('#cartClose').addEventListener('click',closeCart);scrim.addEventListener('click',closeCart);
+$$('[data-close-cart]').forEach(function(a){a.addEventListener('click',closeCart)});
+addEventListener('keydown',function(e){if(e.key==='Escape'){closeMenu();closeCart()}});
+
+/* ---------- micro-interactions ---------- */
+var fine=matchMedia('(pointer:fine)').matches;
+if(fine&&!reduce){
+  document.addEventListener('mousemove',function(e){
+    var t=$('#tilt'); if(t&&current==='home'){var x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;t.style.transform='rotateY('+(x*14)+'deg) rotateX('+(-y*10)+'deg)'}
+  });
+  document.addEventListener('mousemove',function(e){
+    var b=e.target.closest&&e.target.closest('.mag');
+    $$('.mag').forEach(function(m){if(m!==b)m.style.transform=''});
+    if(b){var r=b.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);b.style.transform='translate('+Math.max(-8,Math.min(8,dx*.2))+'px,'+Math.max(-8,Math.min(8,dy*.3))+'px)'}
+  });
+}
+
+/* ---------- scroll motion ---------- */
+var io=null, triggers=[];
+function setupMotion(){
+  if(io) io.disconnect();
+  triggers.forEach(function(t){t.kill()}); triggers=[];
+  var launch=$('.launch'), perf=$('.perf');
+  var big=matchMedia('(min-width: 901px)').matches;
+  var gs=window.gsap&&window.ScrollTrigger&&!reduce&&big;
+  if(!reduce){
+    io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{rootMargin:'0px 0px -10% 0px'});
+    $$('.view.on .rv, .view.on .rvl').forEach(function(el){el.classList.remove('in');io.observe(el)});
+  }
+  if(window.gsap) gsap.set($$('#stage .slide, #stage .pimg, #stage .info, #perfTrack, #routePath'),{clearProps:'all'});
+  if(launch) launch.classList.toggle('static',!gs);
+  if(perf) perf.classList.toggle('static',!gs);
+  if(!gs) return;
+  gsap.registerPlugin(ScrollTrigger);
+  if(current==='home'){
+    var slides=$$('#stage .slide');
+    gsap.set(slides[0],{autoAlpha:1});gsap.set(slides[1],{autoAlpha:0});
+    var i0=$('.pimg',slides[0]),i1=$('.pimg',slides[1]);
+    var tl=gsap.timeline({scrollTrigger:{trigger:'#stage',start:'top top',end:'+=250%',scrub:.6,pin:true}});
+    tl.fromTo(i0,{scale:.6,rotate:-6,filter:'blur(8px)',yPercent:10},{scale:1,rotate:0,filter:'blur(0px)',yPercent:0,duration:1,ease:'none'})
+      .fromTo($$('.info',slides[0]),{autoAlpha:0,y:40},{autoAlpha:1,y:0,stagger:.15,duration:.5},'<.4')
+      .to({},{duration:.5})
+      .to(slides[0],{xPercent:-30,autoAlpha:0,duration:.8})
+      .set(slides[1],{autoAlpha:1},'<.3')
+      .fromTo(i1,{xPercent:60,scale:.7,rotate:8},{xPercent:0,scale:1,rotate:0,duration:1},'<')
+      .fromTo($$('.info',slides[1]),{autoAlpha:0,y:40},{autoAlpha:1,y:0,stagger:.15,duration:.5},'<.4')
+      .to({},{duration:.4});
+    triggers.push(tl.scrollTrigger);
+    var track=$('#perfTrack');
+    var t2=gsap.to(track,{x:function(){return -(track.scrollWidth-innerWidth)},ease:'none',scrollTrigger:{trigger:'.perf',start:'top top',end:function(){return '+='+(track.scrollWidth-innerWidth)},scrub:.6,pin:true,invalidateOnRefresh:true}});
+    triggers.push(t2.scrollTrigger);
+    var rp=$('#routePath'),len=rp.getTotalLength();
+    rp.style.strokeDasharray=len;
+    var t3=gsap.fromTo(rp,{strokeDashoffset:len},{strokeDashoffset:0,ease:'none',scrollTrigger:{trigger:'#routeSvg',start:'top 80%',end:'bottom 40%',scrub:.5}});
+    triggers.push(t3.scrollTrigger);
+  }
+  if(current==='new'){
+    var sm=$('#spinMark');
+    if(sm){var t4=gsap.fromTo(sm,{rotate:-60,scale:.7},{rotate:60,scale:1.1,ease:'none',scrollTrigger:{trigger:sm,start:'top bottom',end:'bottom top',scrub:.5}});triggers.push(t4.scrollTrigger)}
+  }
+  ScrollTrigger.refresh();
+}
+var rt,lw=innerWidth;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){if(innerWidth!==lw){lw=innerWidth;setupMotion()}},300)});
+
+route();
+})();
+</script>
+
+</body></html>
