@@ -104,21 +104,30 @@
             h('a', { href: BASE + 'legal/terms.html' }, 'Terms')))));
   }
 
+  function setupHeadlineStagger() {
+    document.querySelectorAll('.fd-dh').forEach(function (dh) {
+      var lines = dh.querySelectorAll('.fd-dh-line > span');
+      lines.forEach(function (span, i) { span.style.transitionDelay = (i * 80) + 'ms'; });
+    });
+  }
+
   function initReveal() {
+    setupHeadlineStagger();
+    var targets = '.reveal, .route-line, .fd-dh';
     var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduced || !('IntersectionObserver' in window)) {
-      document.querySelectorAll('.reveal, .route-line').forEach(function (el) { el.classList.add('is-visible'); });
+      document.querySelectorAll(targets).forEach(function (el) { el.classList.add('is-visible', 'is-revealed'); });
       return;
     }
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
+          entry.target.classList.add('is-visible', 'is-revealed');
           io.unobserve(entry.target);
         }
       });
     }, { threshold: 0.2 });
-    document.querySelectorAll('.reveal, .route-line').forEach(function (el) { io.observe(el); });
+    document.querySelectorAll(targets).forEach(function (el) { io.observe(el); });
   }
 
   function initGrain() {
