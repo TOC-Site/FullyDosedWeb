@@ -2,15 +2,7 @@
 (function () {
   var React = window.React, ReactDOM = window.ReactDOM, h = React.createElement;
   var FD = window.FullyDosed;
-
-  var PRODUCTS = [
-    { name: 'Nitro Whey', category: 'Protein', href: 'products/nitro-whey.html' },
-    { name: 'Ultra Mass', category: 'Protein / Mass', href: '#' },
-    { name: 'Lean Muscle', category: 'Protein', href: '#' },
-    { name: 'Creatine Monohydrate', category: 'Performance', href: '#' },
-    { name: 'Crea HCL', category: 'Performance', href: '#' }
-  ];
-  var CATS = ['All', 'Protein', 'Performance', 'Recovery', 'Daily Nutrition', 'New'];
+  var PRODUCTS = window.FD_PRODUCTS;
 
   function Hero() {
     return h('section', { className: 'hero', 'data-theme': 'night', style: { minHeight: '52vh' } },
@@ -19,19 +11,18 @@
   }
 
   function Range() {
-    var active = React.useState('All');
-    var cat = active[0], setCat = active[1];
-    var shown = cat === 'All' ? PRODUCTS : PRODUCTS.filter(function (p) { return p.category.indexOf(cat) !== -1; });
+    var list = Object.keys(PRODUCTS).map(function (slug) { return PRODUCTS[slug]; });
     return h('section', { className: 'section reveal', 'data-theme': 'night' },
       h('div', { className: 'wrap' },
-        h('ul', { className: 'category-tabs' },
-          CATS.map(function (c) { return h('li', { key: c }, h('button', { 'aria-pressed': cat === c, onClick: function () { setCat(c); } }, c)); })),
-        shown.length
-          ? h('div', { className: 'product-grid' },
-              shown.map(function (p) {
-                return h(FD.ProductCard, { key: p.name, name: p.name, category: p.category, href: p.href, price: '[PRICE]', dose: '[DOSE / SERVING]', cta: 'Discover' });
-              }))
-          : h('p', { className: 'text-body', style: { color: 'var(--ink-muted)' } }, 'No products in this category yet.')));
+        h('div', { className: 'product-grid' },
+          list.map(function (p) {
+            var size = p.sizes.filter(function (s) { return s.id === p.heroSize; })[0];
+            return h(FD.ProductCard, {
+              key: p.slug, name: p.name, category: p.tagline, href: 'products/' + p.slug + '.html',
+              price: '[PRICE]', dose: size.protein + ' protein', cta: 'Discover',
+              image: window.FD_PRODUCT_IMAGE(p.slug, p.heroSize, p.heroFlavor, '-card'), imageAlt: p.name
+            });
+          }))));
   }
 
   function App() {

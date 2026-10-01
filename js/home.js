@@ -11,13 +11,7 @@
     { title: 'Quality', body: 'Sourcing and packaging decisions are made for the people who have to live with the result — starting with less plastic.' }
   ];
 
-  var PRODUCTS = [
-    { name: 'Nitro Whey', category: 'Protein', href: 'products/nitro-whey.html' },
-    { name: 'Ultra Mass', category: 'Protein / Mass', href: '#' },
-    { name: 'Lean Muscle', category: 'Protein', href: '#' },
-    { name: 'Creatine Monohydrate', category: 'Performance', href: '#' },
-    { name: 'Crea HCL', category: 'Performance', href: '#' }
-  ];
+  var PRODUCTS = window.FD_PRODUCTS;
 
   function Section(props) {
     var cls = 'section reveal' + (props.deep ? ' section-deep' : '') + (props.className ? ' ' + props.className : '');
@@ -115,19 +109,17 @@
   }
 
   function System() {
-    var cats = ['All', 'Protein', 'Performance'];
-    var active = React.useState('All');
-    var cat = active[0], setCat = active[1];
-    var shown = cat === 'All' ? PRODUCTS : PRODUCTS.filter(function (p) { return p.category.indexOf(cat) !== -1; });
+    var list = Object.keys(PRODUCTS).map(function (slug) { return PRODUCTS[slug]; });
     return h(Section, { theme: 'night', id: 'shop-preview' },
       h(FD.DisplayHeadline, { as: 'h2', size: 'l', lines: ['The Fully Dosed', 'System.'] }),
-      h('ul', { className: 'category-tabs', style: { marginTop: 'var(--space-7)' } },
-        cats.map(function (c) {
-          return h('li', { key: c }, h('button', { 'aria-pressed': cat === c, onClick: function () { setCat(c); } }, c));
-        })),
-      h('div', { className: 'rail' },
-        shown.map(function (p) {
-          return h(FD.ProductCard, { key: p.name, name: p.name, category: p.category, href: p.href, price: '[PRICE]', dose: '[DOSE / SERVING]', cta: 'Discover' });
+      h('div', { className: 'rail', style: { marginTop: 'var(--space-7)' } },
+        list.map(function (p) {
+          var size = p.sizes.filter(function (s) { return s.id === p.heroSize; })[0];
+          return h(FD.ProductCard, {
+            key: p.slug, name: p.name, category: p.tagline, href: 'products/' + p.slug + '.html',
+            price: '[PRICE]', dose: size.protein + ' protein', cta: 'Discover',
+            image: window.FD_PRODUCT_IMAGE(p.slug, p.heroSize, p.heroFlavor, '-card'), imageAlt: p.name
+          });
         })));
   }
 
