@@ -1,0 +1,13 @@
+<!-- @dsCard group="Typography" height=720 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>DisplayHeadline</title>
+<style>body{padding:24px;}body{overflow:hidden}.stack{display:flex;flex-direction:column;gap:48px}</style></head>
+<body>
+<div id="root"></div>
+<script>
+  var FD = window.FullyDosed, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById("root")).render(h("div",{className:"stack"}, h(FD.DisplayHeadline,{as:"h1",size:"xl",lines:["Stay","Fully","Dosed."],highlight:1}), h(FD.DisplayHeadline,{size:"m",eyebrow:"New drop \u00b7 01",lines:["The next level","has arrived."]}), h(FD.DisplayHeadline,{size:"m",slant:true,lines:["Up your game."]})));
+</script>
+</body>
+</html>

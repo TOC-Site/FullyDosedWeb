@@ -1,0 +1,13 @@
+<!-- @dsCard group="Content" height=300 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>ContentPlaceholder</title>
+<style>body{padding:24px;}.grid{display:grid;grid-template-columns:220px 1fr;gap:24px}.col{display:flex;flex-direction:column;gap:12px}</style></head>
+<body>
+<div id="root"></div>
+<script>
+  var FD = window.FullyDosed, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById("root")).render(h("div",{className:"grid"}, h(FD.ContentPlaceholder,{field:"Portrait",note:"Approved owner portrait, 4:5, warm grade",ratio:"4 / 5"}), h("div",{className:"col"}, h(FD.ContentPlaceholder,{field:"Owner name"}), h(FD.ContentPlaceholder,{field:"Role"}), h(FD.ContentPlaceholder,{field:"Short bio",note:"60\u201380 words, supplied by the client"}))));
+</script>
+</body>
+</html>

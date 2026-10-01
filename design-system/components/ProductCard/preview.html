@@ -1,0 +1,13 @@
+<!-- @dsCard group="Commerce" height=560 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>ProductCard</title>
+<style>body{padding:24px;}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,300px));gap:24px}</style></head>
+<body>
+<div id="root"></div>
+<script>
+  var FD = window.FullyDosed, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById("root")).render(h("div",{className:"grid"}, h(FD.ProductCard,{name:"Nitro Whey",category:"Protein",price:"[PRICE]",dose:"[DOSE / SERVING]",href:"#"}), h(FD.ProductCard,{name:"[Product 01]",category:"New",tag:"New drop",price:"Coming soon",href:"#"})));
+</script>
+</body>
+</html>

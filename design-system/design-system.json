@@ -1,0 +1,65 @@
+{
+ "v": 3,
+ "layout": "files",
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-09-26T06:40:00Z"
+ },
+ "title": "Fully Dosed",
+ "namespace": "FullyDosed",
+ "libraries": [
+  {
+   "name": "react",
+   "version": "18"
+  },
+  {
+   "name": "react-dom",
+   "version": "18"
+  }
+ ],
+ "sections": {},
+ "groups": [
+  "Logos"
+ ],
+ "assetGroups": {
+  "Logos": {
+   "name": "Logos",
+   "tile": "l",
+   "order": [
+    "fully-dosed-logo-on-dark.png",
+    "fully-dosed-logo-on-light.png",
+    "fully-dosed-mark.png"
+   ],
+   "files": {
+    "fully-dosed-logo-on-dark.png": {
+     "name": "fully-dosed-logo-on-dark.png",
+     "blob": "5bb7d3bdc4155e94ab7790b0298fa6ef",
+     "size": 50295,
+     "type": "image/png"
+    },
+    "fully-dosed-logo-on-light.png": {
+     "name": "fully-dosed-logo-on-light.png",
+     "blob": "cbf1d3482bde2fc68f413a3d9b6b4b7b",
+     "size": 48528,
+     "type": "image/png"
+    },
+    "fully-dosed-mark.png": {
+     "name": "fully-dosed-mark.png",
+     "blob": "93655c081bb6142e67547c11bfdbb83f",
+     "size": 16934,
+     "type": "image/png"
+    }
+   }
+  }
+ },
+ "blobs": {},
+ "docs": {
+  "sections": []
+ },
+ "lastChange": {
+  "by": "Nehal Dinesh Sharma",
+  "at": "2026-09-26T06:40:00Z",
+  "via": "Claude (Cowork)",
+  "note": "Initial Fully Dosed system: tokens, brand book, site architecture, 7 components, cover"
+ }
+}

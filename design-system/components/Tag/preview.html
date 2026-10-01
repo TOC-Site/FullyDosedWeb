@@ -1,0 +1,13 @@
+<!-- @dsCard group="Labels" height=80 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Tag</title>
+<style>body{padding:24px;}.row{display:flex;gap:12px;flex-wrap:wrap}</style></head>
+<body>
+<div id="root"></div>
+<script>
+  var FD = window.FullyDosed, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById("root")).render(h("div",{className:"row"}, h(FD.Tag,{tone:"volt"},"New drop"), h(FD.Tag,{tone:"outline"},"Coming soon"), h(FD.Tag,{tone:"dark"},"Available now"), h(FD.Tag,{tone:"success",dot:true},"In stock"), h(FD.Tag,{tone:"danger",dot:true},"Out of stock")));
+</script>
+</body>
+</html>

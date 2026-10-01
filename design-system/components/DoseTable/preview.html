@@ -1,0 +1,13 @@
+<!-- @dsCard group="Science" height=320 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>DoseTable</title>
+<style>body{padding:24px;}.wrap{max-width:560px}</style></head>
+<body>
+<div id="root"></div>
+<script>
+  var FD = window.FullyDosed, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById("root")).render(h("div",{className:"wrap"}, h(FD.DoseTable,{caption:"Sample layout \u2014 replace with approved label values",servingLabel:"Per serving",rows:[{ingredient:"[Ingredient 01]",note:"[Form / source]",dose:"[0,000 mg]"},{ingredient:"[Ingredient 02]",dose:"[0 g]"},{ingredient:"[Ingredient 03]",note:"[Form / source]",dose:"[000 mg]"}]})));
+</script>
+</body>
+</html>
