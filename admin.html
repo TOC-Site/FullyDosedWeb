@@ -332,7 +332,9 @@ function productFormHTML(key,p){
   out += '<div class="field" style="max-width:260px"><label>Card glow colour</label><div class="field-row"><input type="color" class="swatch-input" data-path="__glow_'+key+'_hex" value="'+parseRgba(p.glow).hex+'"><input type="number" min="0" max="1" step="0.01" data-path="__glow_'+key+'_a" value="'+parseRgba(p.glow).a+'" style="width:80px"><span class="hint">alpha</span></div></div>';
   out += '</fieldset>';
 
-  out += '<fieldset class="card"><legend class="d d-s">Pack sizes & price</legend><div class="grid2">';
+  out += '<fieldset class="card"><legend class="d d-s">Pack sizes & price</legend>';
+  out += '<div class="field-row" style="justify-content:space-between;flex-wrap:wrap"><span class="hint" id="priceSaved-'+key+'">Price saves to your draft as you type — click to confirm.</span><button type="button" class="btn btn-p" data-action="save-pricing" data-key="'+key+'">Save pricing</button></div>';
+  out += '<div class="grid2">';
   p.sizes.forEach(function(s,i){
     out += '<div class="size-card"><p class="label">'+esc(s.label)+'</p>';
     out += field_("Label","products."+key+".sizes."+i+".label",s.label);
@@ -446,6 +448,11 @@ document.getElementById("adMain").addEventListener("input", function(e){
     else if(t.dataset.type==="tags"){ val = val.split(",").map(function(s){return s.trim()}).filter(Boolean); }
     setPath(STATE, path, val);
   }
+  var pm = /^products\.([a-z-]+)\.sizes\.\d+\.price$/.exec(path);
+  if(pm){
+    var hintEl = document.getElementById("priceSaved-"+pm[1]);
+    if(hintEl){ hintEl.textContent = "Price saves to your draft as you type — click to confirm."; hintEl.style.color = ""; }
+  }
   renderPreview();
   scheduleSave();
 });
@@ -454,11 +461,21 @@ document.getElementById("adMain").addEventListener("input", function(e){
 var saveTimer;
 function scheduleSave(){
   clearTimeout(saveTimer);
-  saveTimer = setTimeout(function(){
-    try{ localStorage.setItem(DRAFT_KEY, JSON.stringify({savedAt:new Date().toISOString(), data:STATE})); }catch(e){}
-    updateSaveStatus();
-  }, 400);
+  saveTimer = setTimeout(saveNow, 400);
 }
+function saveNow(){
+  clearTimeout(saveTimer);
+  try{ localStorage.setItem(DRAFT_KEY, JSON.stringify({savedAt:new Date().toISOString(), data:STATE})); }catch(e){}
+  updateSaveStatus();
+}
+document.getElementById("adMain").addEventListener("click", function(e){
+  var btn = e.target.closest('[data-action="save-pricing"]');
+  if(!btn) return;
+  saveNow();
+  var key = btn.dataset.key, el = document.getElementById("priceSaved-"+key);
+  if(el){ el.textContent = "Saved ✓ "+new Date().toLocaleTimeString(); el.style.color = "var(--good)"; }
+  toast((STATE.products[key].name)+" pricing saved locally");
+});
 function updateSaveStatus(){
   var el = document.getElementById("saveStatus");
   var dirty = PUBLISHED && JSON.stringify(STATE)!==JSON.stringify(PUBLISHED);
