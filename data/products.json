@@ -1,0 +1,55 @@
+{
+  "status": "coming-soon",
+  "currency": "₹",
+  "products": {
+    "iso-hydro": {
+      "id": "iso-hydro",
+      "name": "ISO HYDRO",
+      "num": "01",
+      "kicker": "Hydrolysed",
+      "category": "Protein",
+      "line": "Hydrolysed whey. 30 g of protein in every scoop.",
+      "why": "ISO HYDRO is the hydrolysed protein in the range: the headline 30 g of protein per scoop, with the amino acids that come with it listed flavour by flavour.",
+      "glow": "rgba(214,140,60,.28)",
+      "callouts": ["Recovery", "Immune support"],
+      "sizes": [
+        { "id": "2lb", "label": "908 g", "sub": "2 lbs · 25 servings", "servings": 25, "price": null },
+        { "id": "5lb", "label": "2.27 kg", "sub": "5 lbs · 63 servings", "servings": 63, "price": null }
+      ],
+      "flavours": [
+        { "id": "biscoff", "name": "Biscoff", "c": "#b8691f", "p": "30", "b": "6", "g": "4.8", "img": { "2lb": "iso-hydro-2lb-biscoff", "5lb": "iso-hydro-5lb-biscoff" } },
+        { "id": "cappuccino-choco", "name": "Cappuccino Choco", "c": "#7a4428", "p": "30", "b": "6", "g": "4.8", "img": { "2lb": "iso-hydro-2lb-cappuccino-choco", "5lb": "iso-hydro-5lb-cappuccino-choco" } },
+        { "id": "choco-caramel-fudge", "name": "Choco Caramel Fudge", "c": "#4e2c14", "p": "30", "b": "6", "g": "4.8", "img": { "2lb": "iso-hydro-2lb-choco-caramel-fudge", "5lb": "iso-hydro-5lb-choco-caramel-fudge" } }
+      ]
+    },
+    "pure-whey": {
+      "id": "pure-whey",
+      "name": "PURE WHEY",
+      "num": "02",
+      "kicker": "Concentrate & isolate",
+      "category": "Protein",
+      "line": "A high biological value concentrate and isolate blend. Built for every day.",
+      "why": "PURE WHEY is the everyday protein: a blend of whey concentrate and isolate, in five flavours, with each flavour’s protein, BCAAs and glutamine printed on the pack.",
+      "glow": "rgba(150,140,210,.28)",
+      "callouts": ["Recovery", "Immune support"],
+      "sizes": [
+        { "id": "2lb", "label": "908 g", "sub": "2 lbs · 27 servings", "servings": 27, "price": null },
+        { "id": "5lb", "label": "2.27 kg", "sub": "5 lbs · 68 servings", "servings": 68, "price": null }
+      ],
+      "flavours": [
+        { "id": "blueberry-velvet", "name": "Blueberry Velvet", "c": "#9a95cc", "p": "25.5", "b": "6", "g": "4.3", "img": { "2lb": "pure-whey-2lb-blueberry-velvet", "5lb": "pure-whey-5lb-blueberry-velvet" } },
+        { "id": "forest-berry-cheesecake", "name": "Forest Berry Cheese Cake", "c": "#e2c58c", "p": "25.5", "b": "6", "g": "4.3", "img": { "2lb": "pure-whey-2lb-forest-berry-cheesecake", "5lb": "pure-whey-5lb-forest-berry-cheesecake" } },
+        { "id": "choco-caramel", "name": "Choco Caramel", "c": "#5c3417", "p": "24", "b": "5", "g": "4", "img": { "2lb": "pure-whey-2lb-choco-caramel", "5lb": "pure-whey-5lb-choco-caramel" } },
+        { "id": "crunchy-coffee", "name": "Crunchy Coffee", "c": "#7a2e16", "p": "24", "b": "5", "g": "4", "img": { "2lb": "pure-whey-2lb-crunchy-coffee", "5lb": "pure-whey-5lb-crunchy-coffee" } },
+        { "id": "orange-cappuccino", "name": "Orange Cappuccino", "c": "#eea319", "p": "24", "b": "5", "g": "4", "img": { "2lb": "pure-whey-2lb-orange-cappuccino", "5lb": "pure-whey-5lb-orange-cappuccino" } }
+      ]
+    }
+  },
+  "range": [
+    { "name": "Nitro Whey", "cat": "protein", "url": "https://fullydosed.in/product/nitro-whey/" },
+    { "name": "Lean Muscle", "cat": "protein", "url": "https://fullydosed.in/product/lean-muscle/" },
+    { "name": "Ultra Mass", "cat": "protein", "url": "https://fullydosed.in/product/ultra-mass/" },
+    { "name": "Creatine Monohydrate", "cat": "performance", "url": "https://fullydosed.in/product/creatine-monohydrate/" },
+    { "name": "Crea HCL", "cat": "performance", "url": "https://fullydosed.in/product/crea-hcl/" }
+  ]
+}

@@ -11,6 +11,11 @@ Condensed / Barlow / IBM Plex Mono. Everything degrades gracefully without
 JS-heavy features: no GSAP (or `prefers-reduced-motion`) swaps pinned
 sections for a plain stacked layout.
 
+All product content — names, taglines, flavours, pack sizes, per-scoop
+stats and **price** — lives in [`data/products.json`](data/products.json),
+fetched at runtime by `index.html`, and is editable through the
+password-gated [`admin.html`](admin.html) panel (see below).
+
 The brand's full design system — tokens, the original component kit, brand
 book and build guidelines this site was built from — is archived unmodified
 under [`design-system/`](design-system/README.md).
@@ -47,6 +52,36 @@ fabricating a card. Price, full back-of-pack ingredient panels, campaign
 photography, the founder's portrait and the second owners' bios are still
 unsupplied and shown as explicit placeholders (`.ph` blocks) or omitted.
 
-Launch status is a single flag in the inline script (`var STATUS =
-'coming-soon'`) — flip it to `'available'` once pricing and stock are
-confirmed to switch on Add to cart / Buy now across the site.
+Launch status lives in `data/products.json`'s `status` field
+(`"coming-soon"` / `"available"`) — flip it (via the admin panel or
+directly) once pricing and stock are confirmed, to switch on Add to cart /
+Buy now across the site.
+
+## Admin panel (`admin.html`)
+
+A password-gated page, styled in the same design language as the site
+itself, for populating price and everything else in `data/products.json`
+without touching code: launch status, currency, both products' copy
+(tagline, why-it-exists, callout tags, card glow colour), each pack size's
+label/servings/**price**, each flavour's name/swatch colour/protein/BCAA/
+glutamine, and the five existing-range products' links. A live preview
+panel mirrors the real shop card and PDP price/stats as you type.
+
+- **Password**: `FullyDosed2026!` (change it by hashing a new password with
+  `sha256(text)` — e.g. in a browser console:
+  `crypto.subtle.digest('SHA-256', new TextEncoder().encode('new password')).then(b=>console.log([...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')))`
+  — and replacing `PW_HASH` near the top of `admin.html`'s script).
+- **How publishing works**: this is a static site with no backend, so the
+  admin panel can't write back to the live site by itself. Edits autosave
+  to a local draft in your browser (shown in the top bar, restorable if you
+  navigate away and come back) and update the live preview instantly, but
+  only *your* browser sees them. When you're ready to go live, click
+  **Export JSON** (downloads `products.json`) or **Copy JSON**, then send
+  that to whoever maintains the code (Claude, in this session) to commit
+  and push — it replaces `data/products.json` and the live site picks it up
+  on the next page load, no redeploy needed beyond the git push. **Reset to
+  published** discards your local draft and reloads whatever is currently
+  live.
+- The admin panel intentionally can't add/remove flavours or change which
+  product photo a flavour uses — those are tied to the actual uploaded pack
+  photography in `img/`. Send new pack photos to add a flavour.

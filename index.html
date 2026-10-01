@@ -765,50 +765,21 @@ button{font:inherit;color:inherit}
 (function(){
 "use strict";
 /* ---------- config ---------- */
-// Launch status: 'coming-soon' until the client confirms. Switch to 'available' to turn on Add to cart.
-var STATUS = 'coming-soon';
 var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(!reduce) document.documentElement.classList.add('m');
 
-/* ---------- product data (from the supplied pack artwork) ---------- */
-var P = {
-  'iso-hydro': {
-    id:'iso-hydro', name:'ISO HYDRO', num:'01', kicker:'Hydrolysed', category:'Protein',
-    line:'Hydrolysed whey. 30 g of protein in every scoop.',
-    why:'ISO HYDRO is the hydrolysed protein in the range: the headline 30 g of protein per scoop, with the amino acids that come with it listed flavour by flavour.',
-    glow:'rgba(214,140,60,.28)',
-    callouts:['Recovery','Immune support'],
-    sizes:[{id:'2lb',label:'908 g',sub:'2 lbs · 25 servings',servings:25},{id:'5lb',label:'2.27 kg',sub:'5 lbs · 63 servings',servings:63}],
-    flavours:[
-      {id:'biscoff',name:'Biscoff',c:'#b8691f',p:'30',b:'6',g:'4.8',img:{'2lb':'iso-hydro-2lb-biscoff','5lb':'iso-hydro-5lb-biscoff'}},
-      {id:'cappuccino-choco',name:'Cappuccino Choco',c:'#7a4428',p:'30',b:'6',g:'4.8',img:{'2lb':'iso-hydro-2lb-cappuccino-choco','5lb':'iso-hydro-5lb-cappuccino-choco'}},
-      {id:'choco-caramel-fudge',name:'Choco Caramel Fudge',c:'#4e2c14',p:'30',b:'6',g:'4.8',img:{'2lb':'iso-hydro-2lb-choco-caramel-fudge','5lb':'iso-hydro-5lb-choco-caramel-fudge'}}
-    ]
-  },
-  'pure-whey': {
-    id:'pure-whey', name:'PURE WHEY', num:'02', kicker:'Concentrate & isolate', category:'Protein',
-    line:'A high biological value concentrate and isolate blend. Built for every day.',
-    why:'PURE WHEY is the everyday protein: a blend of whey concentrate and isolate, in five flavours, with each flavour’s protein, BCAAs and glutamine printed on the pack.',
-    glow:'rgba(150,140,210,.28)',
-    callouts:['Recovery','Immune support'],
-    sizes:[{id:'2lb',label:'908 g',sub:'2 lbs · 27 servings',servings:27},{id:'5lb',label:'2.27 kg',sub:'5 lbs · 68 servings',servings:68}],
-    flavours:[
-      {id:'blueberry-velvet',name:'Blueberry Velvet',c:'#9a95cc',p:'25.5',b:'6',g:'4.3',img:{'2lb':'pure-whey-2lb-blueberry-velvet','5lb':'pure-whey-5lb-blueberry-velvet'}},
-      {id:'forest-berry-cheesecake',name:'Forest Berry Cheese Cake',c:'#e2c58c',p:'25.5',b:'6',g:'4.3',img:{'2lb':'pure-whey-2lb-forest-berry-cheesecake','5lb':'pure-whey-5lb-forest-berry-cheesecake'}},
-      {id:'choco-caramel',name:'Choco Caramel',c:'#5c3417',p:'24',b:'5',g:'4',img:{'2lb':'pure-whey-2lb-choco-caramel','5lb':'pure-whey-5lb-choco-caramel'}},
-      {id:'crunchy-coffee',name:'Crunchy Coffee',c:'#7a2e16',p:'24',b:'5',g:'4',img:{'2lb':'pure-whey-2lb-crunchy-coffee','5lb':'pure-whey-5lb-crunchy-coffee'}},
-      {id:'orange-cappuccino',name:'Orange Cappuccino',c:'#eea319',p:'24',b:'5',g:'4',img:{'2lb':'pure-whey-2lb-orange-cappuccino','5lb':'pure-whey-5lb-orange-cappuccino'}}
-    ]
-  }
-};
-// Existing range (from the current fullydosed.in catalogue). No product renders supplied yet.
-var RANGE = [
-  {name:'Nitro Whey',cat:'protein',url:'https://fullydosed.in/product/nitro-whey/'},
-  {name:'Lean Muscle',cat:'protein',url:'https://fullydosed.in/product/lean-muscle/'},
-  {name:'Ultra Mass',cat:'protein',url:'https://fullydosed.in/product/ultra-mass/'},
-  {name:'Creatine Monohydrate',cat:'performance',url:'https://fullydosed.in/product/creatine-monohydrate/'},
-  {name:'Crea HCL',cat:'performance',url:'https://fullydosed.in/product/crea-hcl/'}
-];
+/* ---------- product data: fetched from data/products.json (edited via /admin.html) ---------- */
+fetch('data/products.json?v='+Date.now()).then(function(r){return r.json()}).then(init).catch(function(e){
+  console.error('Could not load data/products.json', e);
+  var m=document.getElementById('main'); if(m) m.innerHTML='<section class="sec night"><div class="wrap"><p class="body">Could not load product data. Please refresh.</p></div></section>';
+});
+
+function init(DATA){
+var STATUS = DATA.status;
+var CUR = DATA.currency||'₹';
+var P = DATA.products;
+var RANGE = DATA.range;
+var price=function(s){return (s&&s.price!=null&&s.price!=='')?CUR+Number(s.price).toLocaleString('en-IN'):'Price at launch'};
 
 var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 var img=function(n){return 'img/'+n+'.webp'};
@@ -870,8 +841,10 @@ $('#tabs').innerHTML=TABS.map(function(t,i){return '<button type="button" role="
 function cards(){
   var out=[];
   ['iso-hydro','pure-whey'].forEach(function(k){var p=P[k],f=p.flavours[0];
+    var lowest=p.sizes.reduce(function(a,b){return (b.price!=null&&(a==null||b.price<a))?b.price:a},null);
+    var priceLabel=lowest!=null?'From '+CUR+Number(lowest).toLocaleString('en-IN'):'From 908 g';
     out.push({cat:'new protein',h:'<a class="pc" href="#'+k+'" style="--tint:'+f.c+'"><div class="pc-stage"><span class="tagpos"><span class="tag tag-v">New drop</span></span><img src="'+img(f.img['2lb'])+'" alt="'+p.name+' '+f.name+' pouch" width="720" height="849" loading="lazy"><span class="dose">'+f.p+' g protein / scoop</span></div>'+
-      '<div class="pc-body"><span class="meta">'+p.kicker+' · '+p.flavours.length+' flavours</span><h3 class="d d-h">'+p.name+'</h3><div class="pc-row"><span class="mono" style="font-weight:400;letter-spacing:0;text-transform:none;color:var(--muted)">From 908 g</span><span>Discover →</span></div></div></a>'});
+      '<div class="pc-body"><span class="meta">'+p.kicker+' · '+p.flavours.length+' flavours</span><h3 class="d d-h">'+p.name+'</h3><div class="pc-row"><span class="mono" style="font-weight:400;letter-spacing:0;text-transform:none;color:var(--muted)">'+priceLabel+'</span><span>Discover →</span></div></div></a>'});
   });
   RANGE.forEach(function(r){
     out.push({cat:r.cat,h:'<a class="pc" href="'+r.url+'" target="_blank" rel="noopener"><div class="pc-stage" style="--tint:#262626"><span class="pc-type">'+r.name+'</span></div>'+
@@ -943,7 +916,7 @@ function renderProduct(id){
    '<div class="pdp-grid"><div><div class="gallery" id="gal"><span class="gtag"><span class="tag tag-v">New drop · '+p.num+'</span></span><img id="galImg" alt="" width="720" height="849"></div>'+
    '<div class="thumbs" id="thumbs" aria-label="Pack size views"></div></div>'+
    '<div class="buy" id="buy"><div style="display:grid;gap:12px"><p class="meta">'+p.category+' · '+p.kicker+'</p><h1 class="d d-m" id="pd-name">'+p.name+'</h1><p class="lead" style="font-size:19px">'+esc(p.line)+'</p></div>'+
-   '<div class="row" style="justify-content:space-between"><span class="mono" style="font-size:20px">Price at launch</span><span class="status"><span class="dot" style="width:8px;height:8px;background:currentColor;display:inline-block"></span>'+(STATUS==='available'?'In stock':'Coming soon')+'</span></div>'+
+   '<div class="row" style="justify-content:space-between"><span class="mono" style="font-size:20px" id="pdPrice"></span><span class="status"><span class="dot" style="width:8px;height:8px;background:currentColor;display:inline-block"></span>'+(STATUS==='available'?'In stock':'Coming soon')+'</span></div>'+
    '<div><p class="opt-label">Flavour <b id="fname"></b></p><div class="sw" id="sw" role="group" aria-label="Flavour"></div></div>'+
    '<div><p class="opt-label">Size</p><div class="sizes" id="sizes" role="group" aria-label="Size"></div></div>'+
    '<div class="mini" id="mini"></div>'+
@@ -982,6 +955,7 @@ function updateP(anim){
   if(anim&&!reduce){g.style.opacity=0;g.style.transform='translateY(12px) rotate(-3deg)';setTimeout(set,240)}else set();
   $('#gal').style.setProperty('--tint',f.c);
   $('#fname').textContent=f.name;
+  $('#pdPrice').textContent=price(s);
   $('#mini').innerHTML='<div><b>'+f.p+' g</b><span>Protein</span></div><div><b>'+f.b+' g</b><span>BCAAs*</span></div><div><b>'+s.servings+'</b><span>Servings</span></div>';
   $('#thumbs').innerHTML=p.sizes.map(function(z){return '<button type="button" aria-pressed="'+(z===s)+'" aria-label="'+z.label+' pack" data-s="'+z.id+'"><img src="'+img(f.img[z.id])+'" alt="" loading="lazy"></button>'}).join('');
   $$('#thumbs button').forEach(function(b){b.onclick=function(){var z=p.sizes.filter(function(q){return q.id===b.dataset.s})[0];sel.s=z;$$('#sizes button').forEach(function(x,i){x.setAttribute('aria-pressed',p.sizes[i]===z)});updateP(true)}});
@@ -1111,6 +1085,7 @@ function setupMotion(){
 var rt,lw=innerWidth;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){if(innerWidth!==lw){lw=innerWidth;setupMotion()}},300)});
 
 route();
+} // end init
 })();
 </script>
 
