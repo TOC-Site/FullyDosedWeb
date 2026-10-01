@@ -7,6 +7,7 @@
   var NAV_LINKS = [
     { label: 'Shop', href: BASE + 'shop.html' },
     { label: 'New', href: BASE + 'new.html', isNew: true },
+    { label: 'Performance', href: BASE + 'shop.html' },
     { label: 'Our Story', href: BASE + 'our-story.html' },
     { label: 'Science', href: BASE + 'science.html' },
     { label: 'Community', href: BASE + 'community.html' }

@@ -21,9 +21,17 @@
   function Hero() {
     return h('section', { className: 'hero', 'data-theme': 'night' },
       h('div', { className: 'hero-plate', 'aria-hidden': 'true' }),
+      h('div', { className: 'hero-meta', 'aria-hidden': 'true' },
+        h('span', { className: 'meta' }, '29.8587° S · 31.0218° E'),
+        h('span', { className: 'meta' }, 'DURBAN')),
+      h('img', {
+        className: 'hero-product', alt: 'ISO Hydro — Biscoff',
+        src: window.FD_PRODUCT_IMAGE('iso-hydro', '2lb', 'biscoff')
+      }),
       h('div', { className: 'hero-content' },
         h(FD.DisplayHeadline, { as: 'h1', size: 'xl', lines: ['Fully', 'Dosed.'] }),
         h('p', { className: 'lead', style: { color: 'var(--ink-muted)' } }, 'Science-driven performance nutrition. Built for those who refuse to stay average.'),
+        h('span', { className: 'hero-rule', 'aria-hidden': 'true' }),
         h('div', { className: 'hero-ctas' },
           h(FD.Button, { variant: 'primary', size: 'lg', href: 'shop.html' }, 'Shop the range'),
           h(FD.Button, { variant: 'secondary', size: 'lg', href: 'our-story.html' }, 'Discover Fully Dosed'))));
