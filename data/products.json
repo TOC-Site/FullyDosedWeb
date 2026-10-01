@@ -13,8 +13,8 @@
       "glow": "rgba(214,140,60,.28)",
       "callouts": ["Recovery", "Immune support"],
       "sizes": [
-        { "id": "2lb", "label": "908 g", "sub": "2 lbs · 25 servings", "servings": 25, "price": null },
-        { "id": "5lb", "label": "2.27 kg", "sub": "5 lbs · 63 servings", "servings": 63, "price": null }
+        { "id": "2lb", "label": "908 g", "sub": "2 lbs · 25 servings", "servings": 25, "price": 3999 },
+        { "id": "5lb", "label": "2.27 kg", "sub": "5 lbs · 63 servings", "servings": 63, "price": 7999 }
       ],
       "flavours": [
         { "id": "biscoff", "name": "Biscoff", "c": "#b8691f", "p": "30", "b": "6", "g": "4.8", "img": { "2lb": "iso-hydro-2lb-biscoff", "5lb": "iso-hydro-5lb-biscoff" } },
@@ -33,8 +33,8 @@
       "glow": "rgba(150,140,210,.28)",
       "callouts": ["Recovery", "Immune support"],
       "sizes": [
-        { "id": "2lb", "label": "908 g", "sub": "2 lbs · 27 servings", "servings": 27, "price": null },
-        { "id": "5lb", "label": "2.27 kg", "sub": "5 lbs · 68 servings", "servings": 68, "price": null }
+        { "id": "2lb", "label": "908 g", "sub": "2 lbs · 27 servings", "servings": 27, "price": 3499 },
+        { "id": "5lb", "label": "2.27 kg", "sub": "5 lbs · 68 servings", "servings": 68, "price": 6999 }
       ],
       "flavours": [
         { "id": "blueberry-velvet", "name": "Blueberry Velvet", "c": "#9a95cc", "p": "25.5", "b": "6", "g": "4.3", "img": { "2lb": "pure-whey-2lb-blueberry-velvet", "5lb": "pure-whey-5lb-blueberry-velvet" } },
