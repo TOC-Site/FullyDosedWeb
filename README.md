@@ -25,7 +25,7 @@ under [`design-system/`](design-system/README.md).
 | Hash | Page |
 | --- | --- |
 | `#home` (default) | Home — hero, launch teaser, manifesto, founder, route, science, performance, shop, community, final CTA |
-| `#shop`, `#science`, `#performance`, `#community` | Scrolls to that section on the home view |
+| `#shop`, `#science`, `#performance`, `#community` | Scrolls to that section on the home view (the shop section also holds the Imported Internationals and Essentials sections, below) |
 | `#new` | The launch campaign for both new products |
 | `#iso-hydro`, `#pure-whey` | Product detail pages, with live flavour/size swatching |
 | `#story` | Our Story |
@@ -83,6 +83,37 @@ panel mirrors the real shop card and PDP price/stats as you type.
 - The admin panel intentionally can't add/remove flavours or change which
   product photo a flavour uses — those are tied to the actual uploaded pack
   photography in `img/`. Send new pack photos to add a flavour.
+
+### Shop sections: Imported Internationals & Essentials
+
+Two more admin-managed sections render on the shop section of the home page
+(`#shop`), in this order: **Imported Internationals**, then **Essentials**.
+Both live under `data/products.json`'s `sections` key and are editable from
+the admin panel's **Shop sections** tab.
+
+- **Imported Internationals** doesn't hold its own product data — each entry
+  is a reference (`{"type":"product"|"range","id":...}`) resolved against
+  the *same* `products` / `range` records the ISO Hydro, Pure Whey and
+  Existing range tabs already edit, using the exact same card markup the
+  main shop grid uses (`productCardHTML()` / `rangeCardHTML()` in
+  `index.html`, minus the "New drop" tag). The admin panel lists every
+  current product as an "Add" button; adding one appends a reference, never
+  a copy. Reorder with the ↑/↓ buttons, remove with Remove.
+- **Essentials** is a genuinely new, separate list (`sections.essentials.items`),
+  since this is content that doesn't exist anywhere else yet — each item is
+  its own record (name, category, price, optional link, visible) entered
+  directly in the admin panel via **+ Add essential product**. It renders
+  with the same `.pc` card component as everything else, in the "no photo
+  yet" text-card style the Existing range products already use (price shows
+  if set, "Price at launch" placeholder if not, and the card is only a link
+  if a URL is set).
+- Each section has its own **title** and **show this section on the site**
+  toggle. A section with the toggle off is not rendered at all; a section
+  that's on but has zero items (or whose items are all individually hidden)
+  renders its heading with a plain "New products coming soon." message
+  instead of an empty grid — never a broken layout.
+- Both sections start empty and visible (showing that "coming soon" state)
+  until populated via the admin panel.
 
 ### Auto-publish setup (one-time)
 

@@ -605,6 +605,22 @@ button{font:inherit;color:inherit}
     </div>
   </section>
 
+  <section class="sec night" id="importedIntl" aria-labelledby="h-imported" hidden>
+    <div class="wrap">
+      <p class="eyebrow">Shop</p>
+      <h2 class="d d-l rvl" id="h-imported"></h2>
+      <div class="grid" id="importedGrid"></div>
+    </div>
+  </section>
+
+  <section class="sec night" id="essentials" aria-labelledby="h-essentials" hidden>
+    <div class="wrap">
+      <p class="eyebrow">Shop</p>
+      <h2 class="d d-l rvl" id="h-essentials"></h2>
+      <div class="grid" id="essentialsGrid"></div>
+    </div>
+  </section>
+
   <section class="sec day statement" aria-labelledby="h-state">
     <div class="wrap">
       <h2 class="d d-l rvl" id="h-state"><span class="line"><span>Built for people</span></span><span class="line"><span>who take their</span></span><span class="line"><span>performance</span></span><span class="line"><span>seriously.</span></span></h2>
@@ -836,19 +852,40 @@ $$('.sci-item button').forEach(function(btn){
 });
 
 /* ---------- home: range ---------- */
+/* Card builders: the single source of truth for turning a product/range/essential
+   record into a .pc card. Reused by the main shop grid and by the Imported
+   Internationals / Essentials sections below, so a product's card never has
+   to be duplicated or re-described per section. */
+function productCardHTML(p,opts){
+  opts = opts||{};
+  var f=p.flavours[0];
+  var lowest=p.sizes.reduce(function(a,b){return (b.price!=null&&(a==null||b.price<a))?b.price:a},null);
+  var priceLabel=lowest!=null?'From '+CUR+Number(lowest).toLocaleString('en-IN'):'From 908 g';
+  var tagHtml=opts.newTag===false?'':'<span class="tagpos"><span class="tag tag-v">New drop</span></span>';
+  return '<a class="pc" href="#'+p.id+'" style="--tint:'+f.c+'"><div class="pc-stage">'+tagHtml+'<img src="'+img(f.img['2lb'])+'" alt="'+p.name+' '+f.name+' pouch" width="720" height="849" loading="lazy"><span class="dose">'+f.p+' g protein / scoop</span></div>'+
+    '<div class="pc-body"><span class="meta">'+p.kicker+' · '+p.flavours.length+' flavours</span><h3 class="d d-h">'+p.name+'</h3><div class="pc-row"><span class="mono" style="font-weight:400;letter-spacing:0;text-transform:none;color:var(--muted)">'+priceLabel+'</span><span>Discover →</span></div></div></a>';
+}
+function rangeCardHTML(r){
+  return '<a class="pc" href="'+r.url+'" target="_blank" rel="noopener"><div class="pc-stage" style="--tint:#262626"><span class="pc-type">'+r.name+'</span></div>'+
+    '<div class="pc-body"><span class="meta">'+(r.cat==='protein'?'Protein':'Performance')+' · current range</span><h3 class="d d-h">'+r.name+'</h3><div class="pc-row"><span class="mono" style="font-weight:400;letter-spacing:0;text-transform:none;color:var(--muted)">fullydosed.in</span><span>View ↗</span></div></div></a>';
+}
+function essentialCardHTML(e){
+  var priceLabel=e.price!=null?CUR+Number(e.price).toLocaleString('en-IN'):'Price at launch';
+  var hasUrl=e.url&&String(e.url).trim();
+  var tag=hasUrl?'a':'div';
+  var attrs=hasUrl?' href="'+esc(e.url)+'" target="_blank" rel="noopener"':'';
+  return '<'+tag+' class="pc"'+attrs+'><div class="pc-stage" style="--tint:#262626"><span class="pc-type">'+esc(e.name)+'</span></div>'+
+    '<div class="pc-body"><span class="meta">'+esc(e.category||'Essentials')+'</span><h3 class="d d-h">'+esc(e.name)+'</h3><div class="pc-row"><span class="mono" style="font-weight:400;letter-spacing:0;text-transform:none;color:var(--muted)">'+priceLabel+'</span><span>'+(hasUrl?'View ↗':'Coming soon')+'</span></div></div></'+tag+'>';
+}
 var TABS=[['all','All'],['new','New'],['protein','Protein'],['performance','Performance']];
 $('#tabs').innerHTML=TABS.map(function(t,i){return '<button type="button" role="tab" aria-selected="'+(i===0)+'" data-f="'+t[0]+'">'+t[1]+'</button>'}).join('');
 function cards(){
   var out=[];
-  ['iso-hydro','pure-whey'].forEach(function(k){var p=P[k],f=p.flavours[0];
-    var lowest=p.sizes.reduce(function(a,b){return (b.price!=null&&(a==null||b.price<a))?b.price:a},null);
-    var priceLabel=lowest!=null?'From '+CUR+Number(lowest).toLocaleString('en-IN'):'From 908 g';
-    out.push({cat:'new protein',h:'<a class="pc" href="#'+k+'" style="--tint:'+f.c+'"><div class="pc-stage"><span class="tagpos"><span class="tag tag-v">New drop</span></span><img src="'+img(f.img['2lb'])+'" alt="'+p.name+' '+f.name+' pouch" width="720" height="849" loading="lazy"><span class="dose">'+f.p+' g protein / scoop</span></div>'+
-      '<div class="pc-body"><span class="meta">'+p.kicker+' · '+p.flavours.length+' flavours</span><h3 class="d d-h">'+p.name+'</h3><div class="pc-row"><span class="mono" style="font-weight:400;letter-spacing:0;text-transform:none;color:var(--muted)">'+priceLabel+'</span><span>Discover →</span></div></div></a>'});
+  ['iso-hydro','pure-whey'].forEach(function(k){
+    out.push({cat:'new protein',h:productCardHTML(P[k])});
   });
   RANGE.forEach(function(r){
-    out.push({cat:r.cat,h:'<a class="pc" href="'+r.url+'" target="_blank" rel="noopener"><div class="pc-stage" style="--tint:#262626"><span class="pc-type">'+r.name+'</span></div>'+
-      '<div class="pc-body"><span class="meta">'+(r.cat==='protein'?'Protein':'Performance')+' · current range</span><h3 class="d d-h">'+r.name+'</h3><div class="pc-row"><span class="mono" style="font-weight:400;letter-spacing:0;text-transform:none;color:var(--muted)">fullydosed.in</span><span>View ↗</span></div></div></a>'});
+    out.push({cat:r.cat,h:rangeCardHTML(r)});
   });
   return out;
 }
@@ -857,6 +894,27 @@ function renderGrid(f){$('#grid').innerHTML=ALL.filter(function(c){return f==='a
 renderGrid('all');
 $('#tabs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
   $$('#tabs button').forEach(function(x){x.setAttribute('aria-selected',x===b)});renderGrid(b.dataset.f)});
+
+/* ---------- home: shop sections (admin-managed: Imported Internationals, Essentials) ---------- */
+function renderShopSection(key,sectionId,headingId,gridId,cardFn){
+  var sec=DATA.sections&&DATA.sections[key];
+  var secEl=document.getElementById(sectionId);
+  if(!secEl)return;
+  if(!sec||sec.visible===false){secEl.hidden=true;return}
+  secEl.hidden=false;
+  document.getElementById(headingId).innerHTML='<span class="line"><span>'+esc(sec.title||'')+'</span></span>';
+  var items=(sec.items||[]).map(cardFn).filter(Boolean);
+  document.getElementById(gridId).innerHTML=items.length?items.join(''):'<p class="body" style="grid-column:1/-1;color:var(--muted)">New products coming soon.</p>';
+}
+renderShopSection('importedInternationals','importedIntl','h-imported','importedGrid',function(ref){
+  if(!ref)return'';
+  if(ref.type==='product'){var p=P[ref.id];return p?productCardHTML(p,{newTag:false}):''}
+  if(ref.type==='range'){var r=RANGE.filter(function(x){return x.id===ref.id})[0];return r?rangeCardHTML(r):''}
+  return'';
+});
+renderShopSection('essentials','essentials','h-essentials','essentialsGrid',function(e){
+  return(e&&e.visible!==false)?essentialCardHTML(e):'';
+});
 
 /* ---------- home: community ---------- */
 var C=[

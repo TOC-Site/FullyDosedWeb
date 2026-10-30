@@ -46,10 +46,22 @@
     }
   },
   "range": [
-    { "name": "Nitro Whey", "cat": "protein", "url": "https://fullydosed.in/product/nitro-whey/" },
-    { "name": "Lean Muscle", "cat": "protein", "url": "https://fullydosed.in/product/lean-muscle/" },
-    { "name": "Ultra Mass", "cat": "protein", "url": "https://fullydosed.in/product/ultra-mass/" },
-    { "name": "Creatine Monohydrate", "cat": "performance", "url": "https://fullydosed.in/product/creatine-monohydrate/" },
-    { "name": "Crea HCL", "cat": "performance", "url": "https://fullydosed.in/product/crea-hcl/" }
-  ]
+    { "id": "nitro-whey", "name": "Nitro Whey", "cat": "protein", "url": "https://fullydosed.in/product/nitro-whey/" },
+    { "id": "lean-muscle", "name": "Lean Muscle", "cat": "protein", "url": "https://fullydosed.in/product/lean-muscle/" },
+    { "id": "ultra-mass", "name": "Ultra Mass", "cat": "protein", "url": "https://fullydosed.in/product/ultra-mass/" },
+    { "id": "creatine-monohydrate", "name": "Creatine Monohydrate", "cat": "performance", "url": "https://fullydosed.in/product/creatine-monohydrate/" },
+    { "id": "crea-hcl", "name": "Crea HCL", "cat": "performance", "url": "https://fullydosed.in/product/crea-hcl/" }
+  ],
+  "sections": {
+    "importedInternationals": {
+      "title": "Imported Internationals",
+      "visible": true,
+      "items": []
+    },
+    "essentials": {
+      "title": "Essentials",
+      "visible": true,
+      "items": []
+    }
+  }
 }

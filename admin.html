@@ -172,6 +172,7 @@ legend{padding:0;margin:0 0 4px;font-family:var(--display);font-weight:700;font-
       <button type="button" data-tab="iso-hydro">ISO Hydro</button>
       <button type="button" data-tab="pure-whey">Pure Whey</button>
       <button type="button" data-tab="range">Existing range</button>
+      <button type="button" data-tab="shop-sections">Shop sections</button>
       <button type="button" data-tab="help">How this works</button>
     </nav>
 
@@ -212,6 +213,9 @@ legend{padding:0;margin:0 0 4px;font-family:var(--display);font-weight:700;font-
             <div id="rangeRows"></div>
           </fieldset>
         </section>
+
+        <!-- SHOP SECTIONS -->
+        <section class="tabpanel" data-panel="shop-sections" hidden></section>
 
         <!-- HELP -->
         <section class="tabpanel" data-panel="help" hidden>
@@ -382,6 +386,98 @@ function hexToRgb(hex){
   return m ? {r:parseInt(m[1],16),g:parseInt(m[2],16),b:parseInt(m[3],16)} : {r:255,g:255,b:255};
 }
 
+/* ---------- shop sections (Imported Internationals / Essentials) ---------- */
+/* Imported Internationals stores references {type:"product"|"range", id}, never a copy
+   of the product — it's resolved against STATE.products / STATE.range at render time,
+   same records the ISO Hydro / Pure Whey / Existing range tabs already edit. */
+function eligibleImportedCandidates(){
+  var out = [];
+  Object.keys(STATE.products).forEach(function(k){ out.push({type:"product", id:k, name:STATE.products[k].name}); });
+  STATE.range.forEach(function(r){ out.push({type:"range", id:r.id, name:r.name}); });
+  return out;
+}
+function resolveRefName(ref){
+  if(ref.type==="product"){ var p=STATE.products[ref.id]; return p?p.name:"(missing product: "+ref.id+")"; }
+  if(ref.type==="range"){ var r=STATE.range.filter(function(x){return x.id===ref.id})[0]; return r?r.name:"(missing range item: "+ref.id+")"; }
+  return "(unknown)";
+}
+function moveItem(arr,index,delta){
+  var next = index+delta;
+  if(next<0||next>=arr.length) return;
+  var tmp = arr[index]; arr[index]=arr[next]; arr[next]=tmp;
+}
+function checkbox_(label,path,checked,size){
+  size = size||18;
+  var id = "cb-"+path.replace(/[^a-z0-9]/gi,"-");
+  return '<div class="field-row"><input type="checkbox" id="'+id+'" data-path="'+path+'" data-type="checkbox"'+(checked?" checked":"")+' style="width:'+size+'px;height:'+size+'px"><label for="'+id+'" style="text-transform:none;font-size:14px;color:var(--ink)">'+esc(label)+'</label></div>';
+}
+function shopSectionsFormHTML(){
+  var ii = STATE.sections.importedInternationals, es = STATE.sections.essentials;
+  var included = ii.items||[];
+  var candidates = eligibleImportedCandidates().filter(function(c){
+    return !included.some(function(it){ return it.type===c.type && it.id===c.id; });
+  });
+  var out = "";
+
+  out += '<fieldset class="card"><legend class="d d-s">Imported Internationals</legend>';
+  out += '<div class="grid2">'+field_("Section title","sections.importedInternationals.title",ii.title)+
+    '<div class="field"><label>&nbsp;</label>'+checkbox_("Show this section on the site","sections.importedInternationals.visible",ii.visible!==false)+'</div></div>';
+  out += '<p class="hint" style="margin:8px 0 0">Reuses the ISO Hydro / Pure Whey / Existing range records already in this panel — nothing here is a separate copy of a product.</p>';
+
+  out += '<p class="label" style="margin-top:20px">In this section</p>';
+  out += included.length ? included.map(function(ref,i){
+    return '<div class="range-row" style="grid-template-columns:1fr auto;align-items:center">'+
+      '<div>'+esc(resolveRefName(ref))+' <span class="hint">('+(ref.type==="product"?"product":"existing range")+')</span></div>'+
+      '<div class="field-row">'+
+        '<button type="button" class="btn btn-ghost" data-action="imported-up" data-index="'+i+'"'+(i===0?" disabled":"")+' aria-label="Move up">↑</button>'+
+        '<button type="button" class="btn btn-ghost" data-action="imported-down" data-index="'+i+'"'+(i===included.length-1?" disabled":"")+' aria-label="Move down">↓</button>'+
+        '<button type="button" class="btn btn-s" data-action="imported-remove" data-index="'+i+'">Remove</button>'+
+      '</div></div>';
+  }).join("") : '<p class="hint">Nothing assigned yet — add a product below.</p>';
+
+  out += '<p class="label" style="margin-top:20px">Add a product</p>';
+  out += candidates.length
+    ? '<div style="display:flex;flex-wrap:wrap;gap:8px">'+candidates.map(function(c){
+        return '<button type="button" class="btn btn-s" data-action="imported-add" data-ref-type="'+c.type+'" data-ref-id="'+esc(c.id)+'">+ '+esc(c.name)+'</button>';
+      }).join("")+'</div>'
+    : '<p class="hint">Every existing product is already in this section.</p>';
+  out += '</fieldset>';
+
+  var items = es.items||[];
+  out += '<fieldset class="card"><legend class="d d-s">Essentials</legend>';
+  out += '<div class="grid2">'+field_("Section title","sections.essentials.title",es.title)+
+    '<div class="field"><label>&nbsp;</label>'+checkbox_("Show this section on the site","sections.essentials.visible",es.visible!==false)+'</div></div>';
+  out += '<p class="hint" style="margin:8px 0 0">A separate product list for items that aren’t ISO Hydro, Pure Whey or the existing range. Add entries below as that product data comes in.</p>';
+
+  out += '<div style="margin-top:16px;display:grid;gap:16px">'+items.map(function(e,i){
+    var row = '<div class="size-card"><div class="field-row" style="justify-content:space-between;margin-bottom:4px">'+
+      '<span class="label">Item '+(i+1)+'</span><div class="field-row">'+
+        '<button type="button" class="btn btn-ghost" data-action="essential-up" data-index="'+i+'"'+(i===0?" disabled":"")+' aria-label="Move up">↑</button>'+
+        '<button type="button" class="btn btn-ghost" data-action="essential-down" data-index="'+i+'"'+(i===items.length-1?" disabled":"")+' aria-label="Move down">↓</button>'+
+        '<button type="button" class="btn btn-s" data-action="essential-remove" data-index="'+i+'">Remove</button>'+
+      '</div></div>';
+    row += '<div class="grid2">'+
+      field_("Name","sections.essentials.items."+i+".name",e.name)+
+      field_("Category","sections.essentials.items."+i+".category",e.category)+
+      field_("Price (blank = ‘Price at launch’)","sections.essentials.items."+i+".price",e.price==null?"":e.price,"number")+
+      field_("Link (blank = not clickable yet)","sections.essentials.items."+i+".url",e.url)+
+      '</div>';
+    row += checkbox_("Visible on the site","sections.essentials.items."+i+".visible",e.visible!==false,16);
+    row += '</div>';
+    return row;
+  }).join("")+'</div>';
+  if(!items.length) out += '<p class="hint" style="margin-top:12px">No essentials added yet.</p>';
+  out += '<div style="margin-top:16px"><button type="button" class="btn btn-p" data-action="essential-add">+ Add essential product</button></div>';
+  out += '</fieldset>';
+
+  return out;
+}
+function refreshShopSectionsPanel(){
+  document.querySelector('section[data-panel="shop-sections"]').innerHTML = shopSectionsFormHTML();
+  renderPreview();
+  scheduleSave();
+}
+
 /* ---------- render ---------- */
 function renderAll(){
   document.getElementById("f-status").value = STATE.status;
@@ -390,6 +486,7 @@ function renderAll(){
     document.querySelector('section[data-panel="'+key+'"]').innerHTML = productFormHTML(key,STATE.products[key]);
   });
   renderRange();
+  document.querySelector('section[data-panel="shop-sections"]').innerHTML = shopSectionsFormHTML();
   document.querySelectorAll("section[data-panel]").forEach(function(p){p.hidden = p.dataset.panel!==activeTab});
   renderPreview();
   updateSaveStatus();
@@ -405,6 +502,18 @@ function renderRange(){
 }
 function renderPreview(){
   var prev = document.getElementById("preview");
+  if(activeTab==="shop-sections"){
+    var ii = STATE.sections.importedInternationals, es = STATE.sections.essentials;
+    function listOf(arr,resolver){
+      return arr.length ? '<ul style="margin:0;padding-left:18px;display:grid;gap:4px;font-size:13px;color:var(--muted)">'+arr.map(function(it){return '<li>'+esc(resolver(it))+'</li>'}).join("")+'</ul>' : '<p class="hint">Nothing here yet.</p>';
+    }
+    prev.innerHTML =
+      '<div class="pv-label">Imported Internationals<span>'+(ii.visible!==false?'<span class="tag tag-d">Shown</span>':'<span class="tag tag-o">Hidden</span>')+'</span></div>'+
+      listOf(ii.items||[], resolveRefName)+
+      '<div class="pv-label" style="margin-top:16px">Essentials<span>'+(es.visible!==false?'<span class="tag tag-d">Shown</span>':'<span class="tag tag-o">Hidden</span>')+'</span></div>'+
+      listOf((es.items||[]).filter(function(e){return e.visible!==false}), function(e){return e.name+(e.price!=null?" — "+STATE.currency+Number(e.price).toLocaleString("en-IN"):" — Price at launch")});
+    return;
+  }
   if(activeTab!=="iso-hydro" && activeTab!=="pure-whey"){
     prev.innerHTML = '<div class="pv-label">Preview</div><p class="hint">Pick ISO Hydro or Pure Whey to preview its card and price.</p>'
       + '<p class="pv-label" style="margin-top:12px">Status tag</p>'
@@ -444,6 +553,8 @@ document.getElementById("adMain").addEventListener("input", function(e){
     var aEl = document.querySelector('[data-path="__glow_'+key+'_a"]');
     var rgb = hexToRgb(hexEl.value), a = aEl.value===""?1:Number(aEl.value);
     STATE.products[key].glow = "rgba("+rgb.r+","+rgb.g+","+rgb.b+","+a+")";
+  } else if(t.dataset.type==="checkbox" || t.type==="checkbox"){
+    setPath(STATE, path, t.checked);
   } else {
     var val = t.value;
     if(t.dataset.type==="number" || t.type==="number"){ val = val===""?null:Number(val); }
@@ -477,6 +588,35 @@ document.getElementById("adMain").addEventListener("click", function(e){
   var key = btn.dataset.key, el = document.getElementById("priceSaved-"+key);
   if(el){ el.textContent = "Saved ✓ "+new Date().toLocaleTimeString(); el.style.color = "var(--good)"; }
   toast((STATE.products[key].name)+" pricing saved locally");
+});
+document.getElementById("adMain").addEventListener("click", function(e){
+  var t = e.target;
+  var b;
+  if((b = t.closest('[data-action="imported-add"]'))){
+    STATE.sections.importedInternationals.items.push({type:b.dataset.refType, id:b.dataset.refId});
+    refreshShopSectionsPanel();
+  } else if((b = t.closest('[data-action="imported-remove"]'))){
+    STATE.sections.importedInternationals.items.splice(+b.dataset.index,1);
+    refreshShopSectionsPanel();
+  } else if((b = t.closest('[data-action="imported-up"]'))){
+    moveItem(STATE.sections.importedInternationals.items, +b.dataset.index, -1);
+    refreshShopSectionsPanel();
+  } else if((b = t.closest('[data-action="imported-down"]'))){
+    moveItem(STATE.sections.importedInternationals.items, +b.dataset.index, 1);
+    refreshShopSectionsPanel();
+  } else if((b = t.closest('[data-action="essential-add"]'))){
+    STATE.sections.essentials.items.push({id:"ess-"+Date.now().toString(36), name:"New product", category:"", price:null, url:"", visible:true});
+    refreshShopSectionsPanel();
+  } else if((b = t.closest('[data-action="essential-remove"]'))){
+    STATE.sections.essentials.items.splice(+b.dataset.index,1);
+    refreshShopSectionsPanel();
+  } else if((b = t.closest('[data-action="essential-up"]'))){
+    moveItem(STATE.sections.essentials.items, +b.dataset.index, -1);
+    refreshShopSectionsPanel();
+  } else if((b = t.closest('[data-action="essential-down"]'))){
+    moveItem(STATE.sections.essentials.items, +b.dataset.index, 1);
+    refreshShopSectionsPanel();
+  }
 });
 function updateSaveStatus(){
   var el = document.getElementById("saveStatus");
