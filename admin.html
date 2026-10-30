@@ -450,8 +450,9 @@ function shopSectionsFormHTML(){
   out += '<p class="hint" style="margin:8px 0 0">A separate product list for items that aren’t ISO Hydro, Pure Whey or the existing range. Add entries below as that product data comes in.</p>';
 
   out += '<div style="margin-top:16px;display:grid;gap:16px">'+items.map(function(e,i){
+    var thumb = e.image ? '<img src="'+img(e.image+"-card")+'" alt="" style="width:32px;height:40px;object-fit:contain;background:var(--n0)">' : '';
     var row = '<div class="size-card"><div class="field-row" style="justify-content:space-between;margin-bottom:4px">'+
-      '<span class="label">Item '+(i+1)+'</span><div class="field-row">'+
+      '<span class="label" style="display:flex;align-items:center;gap:8px">'+thumb+'Item '+(i+1)+(e.image?'':' — no photo yet')+'</span><div class="field-row">'+
         '<button type="button" class="btn btn-ghost" data-action="essential-up" data-index="'+i+'"'+(i===0?" disabled":"")+' aria-label="Move up">↑</button>'+
         '<button type="button" class="btn btn-ghost" data-action="essential-down" data-index="'+i+'"'+(i===items.length-1?" disabled":"")+' aria-label="Move down">↓</button>'+
         '<button type="button" class="btn btn-s" data-action="essential-remove" data-index="'+i+'">Remove</button>'+

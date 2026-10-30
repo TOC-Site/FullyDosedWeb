@@ -101,19 +101,23 @@ the admin panel's **Shop sections** tab.
   a copy. Reorder with the ↑/↓ buttons, remove with Remove.
 - **Essentials** is a genuinely new, separate list (`sections.essentials.items`),
   since this is content that doesn't exist anywhere else yet — each item is
-  its own record (name, category, price, optional link, visible) entered
-  directly in the admin panel via **+ Add essential product**. It renders
-  with the same `.pc` card component as everything else, in the "no photo
-  yet" text-card style the Existing range products already use (price shows
-  if set, "Price at launch" placeholder if not, and the card is only a link
-  if a URL is set).
+  its own record (name, category, price, optional link, visible, and an
+  optional `image` pointing at `img/<name>.webp` / `img/<name>-card.webp`)
+  entered directly in the admin panel via **+ Add essential product**. It
+  renders with the same `.pc` card component as everything else: a real
+  product photo when `image` is set, otherwise the "no photo yet" text-card
+  style the Existing range products use (price shows if set, "Price at
+  launch" placeholder if not, and the card is only a link if a URL is set).
+  Currently populated with the 25-product Essential Series catalog
+  (`img/essentials/*.webp`); prices and purchase links are not yet set for
+  any of them, so they all show "Price at launch" / "Coming soon".
 - Each section has its own **title** and **show this section on the site**
   toggle. A section with the toggle off is not rendered at all; a section
   that's on but has zero items (or whose items are all individually hidden)
   renders its heading with a plain "New products coming soon." message
   instead of an empty grid — never a broken layout.
-- Both sections start empty and visible (showing that "coming soon" state)
-  until populated via the admin panel.
+- Imported Internationals starts empty until products are assigned to it via
+  the admin panel.
 
 ### Auto-publish setup (one-time)
 

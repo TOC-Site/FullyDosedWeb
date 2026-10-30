@@ -874,7 +874,10 @@ function essentialCardHTML(e){
   var hasUrl=e.url&&String(e.url).trim();
   var tag=hasUrl?'a':'div';
   var attrs=hasUrl?' href="'+esc(e.url)+'" target="_blank" rel="noopener"':'';
-  return '<'+tag+' class="pc"'+attrs+'><div class="pc-stage" style="--tint:#262626"><span class="pc-type">'+esc(e.name)+'</span></div>'+
+  var stage=e.image
+    ? '<div class="pc-stage"><img src="'+img(e.image+'-card')+'" alt="'+esc(e.name)+'" width="640" height="800" loading="lazy"></div>'
+    : '<div class="pc-stage" style="--tint:#262626"><span class="pc-type">'+esc(e.name)+'</span></div>';
+  return '<'+tag+' class="pc"'+attrs+'>'+stage+
     '<div class="pc-body"><span class="meta">'+esc(e.category||'Essentials')+'</span><h3 class="d d-h">'+esc(e.name)+'</h3><div class="pc-row"><span class="mono" style="font-weight:400;letter-spacing:0;text-transform:none;color:var(--muted)">'+priceLabel+'</span><span>'+(hasUrl?'View ↗':'Coming soon')+'</span></div></div></'+tag+'>';
 }
 var TABS=[['all','All'],['new','New'],['protein','Protein'],['performance','Performance']];
