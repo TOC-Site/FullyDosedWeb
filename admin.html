@@ -451,20 +451,39 @@ function shopSectionsFormHTML(){
 
   out += '<div style="margin-top:16px;display:grid;gap:16px">'+items.map(function(e,i){
     var thumb = e.image ? '<img src="'+img(e.image+"-card")+'" alt="" style="width:32px;height:40px;object-fit:contain;background:var(--n0)">' : '';
-    var row = '<div class="size-card"><div class="field-row" style="justify-content:space-between;margin-bottom:4px">'+
-      '<span class="label" style="display:flex;align-items:center;gap:8px">'+thumb+'Item '+(i+1)+(e.image?'':' — no photo yet')+'</span><div class="field-row">'+
+    var P_ = "sections.essentials.items."+i+".";
+    var row = '<details class="size-card" data-ess-id="'+esc(e.id)+'"'+(ESS_OPEN[e.id]?" open":"")+'><summary style="cursor:pointer;display:flex;align-items:center;gap:10px;margin-bottom:8px">'+thumb+
+      '<span class="label" style="margin:0">'+(i+1)+'. '+esc(e.name||"Untitled")+(e.visible===false?" (hidden)":"")+'</span></summary>'+
+      '<div class="field-row" style="justify-content:flex-end;margin-bottom:8px"><div class="field-row">'+
         '<button type="button" class="btn btn-ghost" data-action="essential-up" data-index="'+i+'"'+(i===0?" disabled":"")+' aria-label="Move up">↑</button>'+
         '<button type="button" class="btn btn-ghost" data-action="essential-down" data-index="'+i+'"'+(i===items.length-1?" disabled":"")+' aria-label="Move down">↓</button>'+
         '<button type="button" class="btn btn-s" data-action="essential-remove" data-index="'+i+'">Remove</button>'+
       '</div></div>';
     row += '<div class="grid2">'+
-      field_("Name","sections.essentials.items."+i+".name",e.name)+
-      field_("Category","sections.essentials.items."+i+".category",e.category)+
-      field_("Price (blank = ‘Price at launch’)","sections.essentials.items."+i+".price",e.price==null?"":e.price,"number")+
-      field_("Link (blank = not clickable yet)","sections.essentials.items."+i+".url",e.url)+
+      field_("Name",P_+"name",e.name)+
+      field_("Category / series",P_+"category",e.category)+
+      field_("Flavour",P_+"flavour",e.flavour||"")+
+      field_("Net weight (e.g. 1 kg)",P_+"netWeight",e.netWeight||"")+
+      field_("Servings",P_+"servings",e.servings==null?"":e.servings,"number")+
+      field_("Serving size (e.g. 1 scoop (33 g))",P_+"servingSize",e.servingSize||"")+
+      field_("Price (blank = ‘Price at launch’)",P_+"price",e.price==null?"":e.price,"number")+
+      field_("Buy link (blank = ‘Notify me’ on the product page)",P_+"url",e.url||"")+
+      field_("Photo file (img/NAME.webp, without extension)",P_+"image",e.image||"")+
+      field_("Highlight tags (comma separated)",P_+"highlights",(e.highlights||[]).join(", "),"tags")+
       '</div>';
-    row += checkbox_("Visible on the site","sections.essentials.items."+i+".visible",e.visible!==false,16);
-    row += '</div>';
+    row += textarea_("Tagline (shown under the name)",P_+"tagline",e.tagline||"");
+    row += textarea_("About / description",P_+"description",e.description||"");
+    row += textarea_("Ingredients",P_+"ingredients",e.ingredients||"");
+    row += textarea_("How to use",P_+"usage",e.usage||"");
+    row += '<p class="label" style="margin-top:12px">Nutrition table</p>';
+    row += (e.nutrition||[]).map(function(r,j){
+      return '<div class="range-row" style="grid-template-columns:1fr 1fr auto;align-items:end">'+
+        field_("Label",P_+"nutrition."+j+".label",r.label)+field_("Amount",P_+"nutrition."+j+".value",r.value)+
+        '<button type="button" class="btn btn-s" data-action="essential-nut-remove" data-index="'+i+'" data-row="'+j+'">Remove</button></div>';
+    }).join("");
+    row += '<div style="margin:8px 0 12px"><button type="button" class="btn btn-s" data-action="essential-nut-add" data-index="'+i+'">+ Add nutrition row</button></div>';
+    row += checkbox_("Visible on the site",P_+"visible",e.visible!==false,16);
+    row += '</details>';
     return row;
   }).join("")+'</div>';
   if(!items.length) out += '<p class="hint" style="margin-top:12px">No essentials added yet.</p>';
@@ -473,6 +492,11 @@ function shopSectionsFormHTML(){
 
   return out;
 }
+var ESS_OPEN = {};
+document.addEventListener("toggle", function(ev){
+  var d = ev.target;
+  if(d && d.dataset && d.dataset.essId) ESS_OPEN[d.dataset.essId] = d.open;
+}, true);
 function refreshShopSectionsPanel(){
   document.querySelector('section[data-panel="shop-sections"]').innerHTML = shopSectionsFormHTML();
   renderPreview();
@@ -607,6 +631,16 @@ document.getElementById("adMain").addEventListener("click", function(e){
     refreshShopSectionsPanel();
   } else if((b = t.closest('[data-action="essential-add"]'))){
     STATE.sections.essentials.items.push({id:"ess-"+Date.now().toString(36), name:"New product", category:"", price:null, url:"", visible:true});
+    refreshShopSectionsPanel();
+  } else if((b = t.closest('[data-action="essential-nut-add"]'))){
+    var it = STATE.sections.essentials.items[+b.dataset.index];
+    (it.nutrition = it.nutrition||[]).push({label:"", value:""});
+    ESS_OPEN[it.id] = true;
+    refreshShopSectionsPanel();
+  } else if((b = t.closest('[data-action="essential-nut-remove"]'))){
+    var it2 = STATE.sections.essentials.items[+b.dataset.index];
+    it2.nutrition.splice(+b.dataset.row,1);
+    ESS_OPEN[it2.id] = true;
     refreshShopSectionsPanel();
   } else if((b = t.closest('[data-action="essential-remove"]'))){
     STATE.sections.essentials.items.splice(+b.dataset.index,1);

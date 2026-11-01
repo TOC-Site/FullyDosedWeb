@@ -871,14 +871,13 @@ function rangeCardHTML(r){
 }
 function essentialCardHTML(e){
   var priceLabel=e.price!=null?CUR+Number(e.price).toLocaleString('en-IN'):'Price at launch';
-  var hasUrl=e.url&&String(e.url).trim();
-  var tag=hasUrl?'a':'div';
-  var attrs=hasUrl?' href="'+esc(e.url)+'" target="_blank" rel="noopener"':'';
+  var tag='a';
+  var attrs=' href="#'+esc(e.id)+'"';
   var stage=e.image
     ? '<div class="pc-stage"><img src="'+img(e.image+'-card')+'" alt="'+esc(e.name)+'" width="640" height="800" loading="lazy"></div>'
     : '<div class="pc-stage" style="--tint:#262626"><span class="pc-type">'+esc(e.name)+'</span></div>';
   return '<'+tag+' class="pc"'+attrs+'>'+stage+
-    '<div class="pc-body"><span class="meta">'+esc(e.category||'Essentials')+'</span><h3 class="d d-h">'+esc(e.name)+'</h3><div class="pc-row"><span class="mono" style="font-weight:400;letter-spacing:0;text-transform:none;color:var(--muted)">'+priceLabel+'</span><span>'+(hasUrl?'View ↗':'Coming soon')+'</span></div></div></'+tag+'>';
+    '<div class="pc-body"><span class="meta">'+esc(e.category||'Essentials')+'</span><h3 class="d d-h">'+esc(e.name)+'</h3><div class="pc-row"><span class="mono" style="font-weight:400;letter-spacing:0;text-transform:none;color:var(--muted)">'+priceLabel+'</span><span>'+'View →'+'</span></div></div></'+tag+'>';
 }
 var TABS=[['all','All'],['new','New'],['protein','Protein'],['performance','Performance']];
 $('#tabs').innerHTML=TABS.map(function(t,i){return '<button type="button" role="tab" aria-selected="'+(i===0)+'" data-f="'+t[0]+'">'+t[1]+'</button>'}).join('');
@@ -1026,6 +1025,42 @@ function updateP(anim){
     '<tr><th scope="row">Protein</th><td>'+f.p+' g</td></tr><tr><th scope="row">BCAAs<small>Naturally occurring</small></th><td>'+f.b+' g</td></tr><tr><th scope="row">Glutamine / glutamic acid<small>Naturally occurring</small></th><td>'+f.g+' g</td></tr><tr><th scope="row">Servings per pack<small>'+s.label+' · '+s.sub.split(' · ')[0]+'</small></th><td>'+s.servings+'</td></tr></tbody>';
   var sb=$('#sbF'); if(sb) sb.textContent=f.name+' · '+s.label;
 }
+function findEss(id){
+  var it=(DATA.sections&&DATA.sections.essentials&&DATA.sections.essentials.items)||[];
+  return it.filter(function(x){return x&&x.id===id&&x.visible!==false})[0];
+}
+function renderEssential(e){
+  var priceLabel=e.price!=null&&e.price!==''?CUR+Number(e.price).toLocaleString('en-IN'):'Price at launch';
+  var hasUrl=e.url&&String(e.url).trim();
+  var meta=[];
+  if(e.flavour)meta.push('<div><b>'+esc(e.flavour)+'</b><span>Flavour</span></div>');
+  if(e.netWeight)meta.push('<div><b>'+esc(e.netWeight)+'</b><span>Net weight</span></div>');
+  if(e.servings)meta.push('<div><b>'+esc(e.servings)+'</b><span>Servings</span></div>');
+  var tags=(e.highlights||[]).map(function(c){return '<span class="tag tag-o">'+esc(c)+'</span>'}).join('');
+  var nut=(e.nutrition||[]).filter(function(r){return r&&r.label});
+  var rows=[];
+  if(e.description)rows.push('<div class="story-row"><h2 class="d d-s">About</h2><p class="lead">'+esc(e.description)+'</p></div>');
+  if(nut.length)rows.push('<div class="story-row"><h2 class="d d-s">Nutrition</h2><div style="overflow-x:auto"><table class="dt"><caption>'+esc(e.name)+(e.servingSize?' · per '+esc(e.servingSize):'')+'</caption><thead><tr><th scope="col">On the label</th><th scope="col" class="r">Amount</th></tr></thead><tbody>'+nut.map(function(r){return '<tr><th scope="row">'+esc(r.label)+'</th><td>'+esc(r.value||'')+'</td></tr>'}).join('')+'</tbody></table></div></div>');
+  if(e.ingredients)rows.push('<div class="story-row"><h2 class="d d-s">Ingredients</h2><p class="body">'+esc(e.ingredients)+'</p></div>');
+  if(e.usage)rows.push('<div class="story-row"><h2 class="d d-s">How to use</h2><p class="body">'+esc(e.usage)+'</p></div>');
+  $('#view-product').innerHTML=
+  '<section class="pdp night" aria-labelledby="pd-name"><div class="wrap">'+
+   '<p class="crumbs"><a href="#home">Home</a> / <a href="#shop">Shop</a> / '+esc(e.name)+'</p>'+
+   '<div class="pdp-grid"><div><div class="gallery" id="gal" style="--tint:#262626">'+(e.image?'<img id="galImg" src="'+img(e.image)+'" alt="'+esc(e.name)+(e.flavour?' '+esc(e.flavour):'')+' pack" width="900" height="1100" style="opacity:1;transform:none">':'')+'</div></div>'+
+   '<div class="buy" id="buy"><div style="display:grid;gap:12px"><p class="meta">'+esc(e.category||'Essentials')+'</p><h1 class="d d-m" id="pd-name">'+esc(e.name)+'</h1>'+(e.tagline?'<p class="lead" style="font-size:19px">'+esc(e.tagline)+'</p>':'')+'</div>'+
+   '<div class="row" style="justify-content:space-between"><span class="mono" style="font-size:20px">'+priceLabel+'</span><span class="status"><span class="dot" style="width:8px;height:8px;background:currentColor;display:inline-block"></span>'+(hasUrl?'Available':'Coming soon')+'</span></div>'+
+   (meta.length?'<div class="mini">'+meta.join('')+'</div>':'')+
+   '<div class="ctas" id="ctas">'+(hasUrl?'<a class="btn btn-p btn-lg" href="'+esc(e.url)+'" target="_blank" rel="noopener">Buy now <span class="ar" aria-hidden="true">↗</span></a>':'<button class="btn btn-p btn-lg" type="button" id="notifyBtn">Notify me at launch <span class="ar" aria-hidden="true">→</span></button>')+'</div>'+
+   (hasUrl?'':'<div class="notify" id="notify"><form class="news" id="nForm" novalidate><label class="sr" for="nEmail">Email for launch alert</label><input id="nEmail" type="email" placeholder="Email for launch alert" autocomplete="email"><button type="submit" aria-label="Notify me">→</button></form><p class="note" id="nMsg" role="status"></p></div>')+
+   (tags?'<div class="row">'+tags+'</div>':'')+
+   '</div></div></div></section>'+
+  (rows.length?'<section class="sec day" aria-labelledby="pd-why"><div class="wrap story-list">'+rows.join('')+'</div></section>':'')+
+  '<section class="sec night"><div class="wrap"><a class="btn btn-s" href="#shop">← Back to shop</a></div></section>';
+  var nb=$('#notifyBtn'); if(nb) nb.addEventListener('click',function(){$('#notify').classList.add('on');$('#nEmail').focus()});
+  formMsg($('#nForm'),$('#nEmail'),$('#nMsg'));
+  $('#stickyBar').innerHTML='<div><p class="mono" style="margin:0;font-size:13px">'+esc(e.name)+'</p><p class="meta" style="margin:0">'+priceLabel+'</p></div>'+(hasUrl?'<a class="btn btn-p" href="'+esc(e.url)+'" target="_blank" rel="noopener">Buy now</a>':'<a class="btn btn-p" href="#'+esc(e.id)+'" id="sbBtn">Notify me</a>');
+  var sbb=$('#sbBtn'); if(sbb) sbb.addEventListener('click',function(ev){ev.preventDefault();window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});setTimeout(function(){var n=$('#notifyBtn');if(n)n.click()},reduce?0:500)});
+}
 function formMsg(form,input,msg){
   if(!form)return;
   form.addEventListener('submit',function(e){e.preventDefault();
@@ -1043,21 +1078,21 @@ function route(){
   var h=(location.hash||'#home').slice(1)||'home', view='home', target=null;
   if(h==='new') view='new';
   else if(h==='story') view='story';
-  else if(P[h]) view='product';
+  else if(P[h]||findEss(h)) view='product';
   else if(SECTIONS[h]){view='home';target=SECTIONS[h]}
   var key=view+(view==='product'?':'+h:'');
   if(key!==current){
     if(view==='new') renderLaunch();
-    if(view==='product') renderProduct(h);
+    if(view==='product') (P[h]?renderProduct(h):renderEssential(findEss(h)));
     $$('.view').forEach(function(v){v.classList.toggle('on',v.dataset.view===view)});
     $('#stickyBar').style.display=view==='product'?'':'none';
     current=key;
     if(!target) window.scrollTo(0,0);
     setupMotion();
   }
-  $$('.nav ul a').forEach(function(a){var on=a.dataset.nav===h||(view==='product'&&a.dataset.nav==='new');if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  $$('.nav ul a').forEach(function(a){var on=a.dataset.nav===h||(view==='product'&&a.dataset.nav===(P[h]?'new':'shop'));if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   if(target){var el=document.getElementById(target); if(el) setTimeout(function(){el.scrollIntoView({behavior:reduce?'auto':'smooth'})},30)}
-  document.title=({home:'Fully Dosed — Up Your Game',new:'The New Drop — Fully Dosed',story:'Our Story — Fully Dosed',product:(P[h]?P[h].name:'')+' — Fully Dosed'})[view];
+  document.title=({home:'Fully Dosed — Up Your Game',new:'The New Drop — Fully Dosed',story:'Our Story — Fully Dosed',product:(P[h]?P[h].name:(findEss(h)||{}).name||'')+' — Fully Dosed'})[view];
   closeMenu();
 }
 addEventListener('hashchange',route);
