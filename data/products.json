@@ -198,7 +198,7 @@
   "sections": {
     "importedInternationals": {
       "title": "Imported Internationals",
-      "visible": true,
+      "visible": false,
       "items": []
     },
     "essentials": {
