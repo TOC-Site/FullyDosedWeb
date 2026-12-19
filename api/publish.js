@@ -54,7 +54,10 @@ module.exports = async function (req, res) {
     var getResp = await fetch(apiBase + "?ref=" + encodeURIComponent(branch), { headers: ghHeaders });
     if (!getResp.ok) {
       var getErr = await getResp.text();
-      res.status(502).json({ error: "Could not read the current file from GitHub (" + getResp.status + ").", detail: getErr });
+      var hint = getResp.status === 404
+        ? " Tried " + owner + "/" + repo + " on branch '" + branch + "' for " + FILE_PATH + ". Check the Vercel env vars GITHUB_OWNER, GITHUB_REPO and GITHUB_BRANCH, that the branch contains " + FILE_PATH + ", and that the token can access the repo."
+        : getResp.status === 401 ? " The GitHub token is invalid or expired." : "";
+      res.status(502).json({ error: "Could not read the current file from GitHub (" + getResp.status + ")." + hint, detail: getErr });
       return;
     }
     var current = await getResp.json();
