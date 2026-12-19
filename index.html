@@ -1087,7 +1087,7 @@ function route(){
     $$('.view').forEach(function(v){v.classList.toggle('on',v.dataset.view===view)});
     $('#stickyBar').style.display=view==='product'?'':'none';
     current=key;
-    if(!target) window.scrollTo(0,0);
+    if(!target) window.scrollTo({top:0,left:0,behavior:'instant'});
     setupMotion();
   }
   $$('.nav ul a').forEach(function(a){var on=a.dataset.nav===h||(view==='product'&&a.dataset.nav===(P[h]?'new':'shop'));if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
