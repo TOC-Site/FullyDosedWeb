@@ -200,6 +200,13 @@ legend{padding:0;margin:0 0 4px;font-family:var(--display);font-weight:700;font-
           <button type="button" data-tab="shop-sections">Section layout</button>
         </div>
       </div>
+      <div class="grp" data-grp="sales">
+        <button type="button" class="grp-h" aria-label="Sales group">Sales</button>
+        <div class="grp-b">
+          <button type="button" data-tab="orders">Orders<span class="cnt" id="cnt-orders"></span></button>
+          <button type="button" data-tab="customers">Customers</button>
+        </div>
+      </div>
       <div class="grp" data-grp="site">
         <button type="button" class="grp-h" aria-label="Site group">Site</button>
         <div class="grp-b">
@@ -231,6 +238,13 @@ legend{padding:0;margin:0 0 4px;font-family:var(--display);font-weight:700;font-
             </div>
           </fieldset>
           <fieldset class="card">
+            <legend class="d d-s">Shipping</legend>
+            <div class="grid2">
+              <div class="field"><label for="f-ship-flat">Flat shipping fee</label><input id="f-ship-flat" type="number" min="0" step="1" data-path="shipping.flat" data-type="number"><p class="hint">Charged on every order. 0 = free shipping.</p></div>
+              <div class="field"><label for="f-ship-free">Free shipping from (order subtotal)</label><input id="f-ship-free" type="number" min="0" step="1" data-path="shipping.freeOver" data-type="number"><p class="hint">Leave blank to always charge the flat fee.</p></div>
+            </div>
+          </fieldset>
+          <fieldset class="card">
             <legend class="d d-s">Currency</legend>
             <div class="field" style="max-width:160px">
               <label for="f-currency">Currency symbol</label>
@@ -248,7 +262,7 @@ legend{padding:0;margin:0 0 4px;font-family:var(--display);font-weight:700;font-
         <section class="tabpanel" data-panel="range" hidden>
           <fieldset class="card">
             <legend class="d d-s">Existing range</legend>
-            <p class="hint" style="margin:-8px 0 4px">No product photography supplied for these yet, so the shop grid links each one out to its live page on fullydosed.in instead of showing a render.</p>
+            <p class="hint" style="margin:-8px 0 4px">Products listed here have no photography yet, so the shop grid links each one to the URL you set below instead of showing a render.</p>
             <div id="rangeRows"></div>
           </fieldset>
         </section>
@@ -258,6 +272,10 @@ legend{padding:0;margin:0 0 4px;font-family:var(--display);font-weight:700;font-
 
         <!-- ESSENTIALS PRODUCTS -->
         <section class="tabpanel" data-panel="essentials" hidden></section>
+
+        <!-- ORDERS / CUSTOMERS (live from the store database) -->
+        <section class="tabpanel" data-panel="orders" hidden></section>
+        <section class="tabpanel" data-panel="customers" hidden></section>
 
         <!-- REVIEW & PUBLISH -->
         <section class="tabpanel" data-panel="review" hidden></section>
@@ -328,6 +346,9 @@ function normalize(d){
   if(typeof d.status!=="string") d.status = "coming-soon";
   if(typeof d.currency!=="string") d.currency = "\u20B9";
   d.products = d.products || {};
+  d.shipping = d.shipping || {};
+  if(typeof d.shipping.flat!=="number") d.shipping.flat = 0;
+  if(typeof d.shipping.freeOver!=="number") d.shipping.freeOver = null;
   if(!Array.isArray(d.range)) d.range = [];
   d.sections = d.sections || {};
   ["importedInternationals","essentials"].forEach(function(k){
@@ -412,7 +433,7 @@ function setTab(name){
   var g = document.querySelector('.ad-side button[data-tab="'+name+'"]').closest(".grp");
   if(g) g.classList.remove("closed");
   try{ sessionStorage.setItem(TAB_KEY,name); }catch(e){}
-  if(STATE){ if(name==="review") renderReview(); renderPreview(); }
+  if(STATE){ if(name==="review") renderReview(); if(name==="orders") loadOrders(); if(name==="customers") loadCustomers(); renderPreview(); }
 }
 document.querySelectorAll(".ad-side button[data-tab]").forEach(function(b){
   b.addEventListener("click", function(){ setTab(b.dataset.tab); });
@@ -639,6 +660,8 @@ function refreshShopSectionsPanel(){
 function validate(d){
   var errs = [], warns = [];
   if(!d.currency) errs.push("Currency symbol is empty (Site → Status & currency).");
+  if(d.shipping.flat<0) errs.push("Flat shipping fee can’t be negative.");
+  if(d.shipping.freeOver!=null && d.shipping.freeOver<0) errs.push("Free-shipping threshold can’t be negative.");
   Object.keys(d.products).forEach(function(k){
     var p = d.products[k];
     if(!p.name || !String(p.name).trim()) errs.push(k+": product name is empty.");
@@ -677,6 +700,8 @@ function diffSummary(a,b){
   var out = [], money = function(v){ return v==null?"no price":b.currency+Number(v).toLocaleString("en-IN"); };
   if(a.status!==b.status) out.push("Launch status: "+a.status+" → "+b.status);
   if(a.currency!==b.currency) out.push("Currency: "+a.currency+" → "+b.currency);
+  if(a.shipping.flat!==b.shipping.flat) out.push("Flat shipping: "+a.shipping.flat+" → "+b.shipping.flat);
+  if(a.shipping.freeOver!==b.shipping.freeOver) out.push("Free shipping from: "+(a.shipping.freeOver==null?"never":a.shipping.freeOver)+" → "+(b.shipping.freeOver==null?"never":b.shipping.freeOver));
   Object.keys(b.products).forEach(function(k){
     var pa = a.products[k], pb = b.products[k];
     if(!pa){ out.push("New product: "+pb.name); return; }
@@ -736,6 +761,8 @@ function renderReview(){
 function renderAll(){
   document.getElementById("f-status").value = STATE.status;
   document.getElementById("f-currency").value = STATE.currency;
+  document.getElementById("f-ship-flat").value = STATE.shipping.flat==null?"":STATE.shipping.flat;
+  document.getElementById("f-ship-free").value = STATE.shipping.freeOver==null?"":STATE.shipping.freeOver;
   ["iso-hydro","pure-whey"].forEach(function(key){
     document.querySelector('section[data-panel="'+key+'"]').innerHTML = productFormHTML(key,STATE.products[key]);
   });
@@ -760,6 +787,10 @@ function renderRange(){
 }
 function renderPreview(){
   var prev = document.getElementById("preview");
+  if(activeTab==="orders" || activeTab==="customers"){
+    prev.innerHTML = '<div class="pv-label">Store</div><p class="hint">Orders and customers come live from the store database. They are not part of your product draft, so Publish does not affect them.</p>';
+    return;
+  }
   if(activeTab==="shop-sections" || activeTab==="essentials"){
     var ii = STATE.sections.importedInternationals, es = STATE.sections.essentials;
     function listOf(arr,resolver){
@@ -1058,6 +1089,76 @@ function doPublish(){
     });
 }
 document.getElementById("publishBtn").addEventListener("click", startPublish);
+/* ---------- orders & customers (live from the store API) ---------- */
+var ORDER_STATUSES = ["pending","paid","shipped","delivered","cancelled","failed"], ORDER_FILTER = "";
+function adminApi(body){
+  var pw = null; try{ pw = sessionStorage.getItem(AUTH_PW_KEY); }catch(e){}
+  return fetch("/api/admin", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(Object.assign({password:pw}, body))})
+    .then(function(r){ return r.json().catch(function(){return {}}).then(function(j){ if(!r.ok) throw new Error(j.error||("HTTP "+r.status)); return j; }); });
+}
+function money_(n){ return STATE.currency+Number(n||0).toLocaleString("en-IN"); }
+function fmtDT(d){ try{ return new Date(d).toLocaleString("en-IN",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}); }catch(e){ return ""; } }
+function loadOrders(){
+  var panel = document.querySelector('section[data-panel="orders"]');
+  panel.innerHTML = '<fieldset class="card"><legend class="d d-s">Orders</legend><p class="hint">Loading…</p></fieldset>';
+  adminApi({action:"orders", status:ORDER_FILTER||undefined}).then(function(j){
+    var os = j.orders||[];
+    var cnt = document.getElementById("cnt-orders"); if(cnt) cnt.textContent = ORDER_FILTER?"":os.filter(function(o){return o.status==="paid"}).length||"";
+    var out = '<fieldset class="card"><legend class="d d-s">Orders</legend>'+
+      '<div class="field-row" style="flex-wrap:wrap;gap:10px"><div class="field" style="min-width:180px"><label for="ordFilter">Show</label><select id="ordFilter"><option value="">All orders</option>'+
+      ORDER_STATUSES.map(function(x){return '<option value="'+x+'"'+(x===ORDER_FILTER?" selected":"")+'>'+x+'</option>'}).join("")+'</select></div>'+
+      '<div class="field-row" style="align-self:flex-end"><button type="button" class="btn btn-s" data-action="orders-refresh">Refresh</button></div></div>'+
+      '<p class="hint" style="margin:8px 0 0">'+os.length+' order'+(os.length===1?"":"s")+'. Pending orders are started but unpaid checkouts. A “paid” count shows next to the tab.</p></fieldset>';
+    out += os.map(function(o){
+      var a = o.address||{};
+      var its = (o.items||[]).map(function(i){ return esc(i.name)+(i.variant?" ("+esc(i.variant)+")":"")+" × "+i.qty; }).join("<br>");
+      return '<div class="card" data-order-id="'+esc(o.id)+'" style="display:grid;gap:10px">'+
+        '<div class="field-row" style="justify-content:space-between;flex-wrap:wrap"><span class="label" style="font-size:18px">#'+o.number+'</span><span class="meta">'+fmtDT(o.created_at)+(o.paid_at?" · paid "+fmtDT(o.paid_at):"")+'</span></div>'+
+        '<div style="font-size:14px;color:var(--muted)"><b style="color:var(--ink)">'+esc(a.name||"")+'</b> · '+esc(o.email||"")+' · '+esc(a.phone||"")+'<br>'+esc([a.line1,a.line2,a.city,a.state,a.pincode].filter(Boolean).join(", "))+'</div>'+
+        '<div style="font-size:14px">'+its+'</div>'+
+        '<div class="meta">Subtotal '+money_(o.subtotal)+' · Shipping '+money_(o.shipping)+' · <b style="color:var(--ink)">Total '+money_(o.total)+'</b>'+(o.razorpay_payment_id?' · '+esc(o.razorpay_payment_id):'')+'</div>'+
+        '<div class="grid2"><div class="field"><label>Status</label><select data-ord="status">'+ORDER_STATUSES.map(function(x){return '<option value="'+x+'"'+(x===o.status?" selected":"")+'>'+x+'</option>'}).join("")+'</select></div>'+
+        '<div class="field"><label>Tracking (courier + number)</label><input type="text" data-ord="tracking" value="'+esc(o.tracking||"")+'" maxlength="200"></div></div>'+
+        '<div><button type="button" class="btn btn-p" data-action="order-save">Save order</button></div></div>';
+    }).join("");
+    if(!os.length) out += '<p class="hint">No orders yet.</p>';
+    panel.innerHTML = out;
+  }).catch(function(e){
+    panel.innerHTML = '<fieldset class="card"><legend class="d d-s">Orders</legend><p class="hint" style="color:var(--warn)">'+esc(e.message)+'</p><div><button type="button" class="btn btn-s" data-action="orders-refresh">Try again</button></div></fieldset>';
+  });
+}
+function loadCustomers(){
+  var panel = document.querySelector('section[data-panel="customers"]');
+  panel.innerHTML = '<fieldset class="card"><legend class="d d-s">Customers</legend><p class="hint">Loading…</p></fieldset>';
+  adminApi({action:"customers"}).then(function(j){
+    var cs = j.customers||[];
+    var out = '<fieldset class="card"><legend class="d d-s">Customers</legend><p class="hint" style="margin:0 0 8px">'+cs.length+' registered customer'+(cs.length===1?"":"s")+'. Orders and spend count paid, shipped and delivered orders.</p>';
+    out += cs.length ? cs.map(function(c){
+      return '<div class="range-row" style="grid-template-columns:2fr 1fr 80px 100px;align-items:center"><div><b>'+esc(c.full_name||"—")+'</b><br><span class="hint">'+esc(c.email||"")+'</span></div>'+
+        '<div class="hint">'+esc(c.phone||"")+'<br>joined '+fmtDT(c.created_at).split(",")[0]+'</div><div class="meta">'+c.orders+' order'+(c.orders===1?"":"s")+'</div><div class="meta" style="color:var(--ink)">'+money_(c.spent)+'</div></div>';
+    }).join("") : '<p class="hint">No customers yet.</p>';
+    panel.innerHTML = out+'</fieldset><div><button type="button" class="btn btn-s" data-action="customers-refresh">Refresh</button></div>';
+  }).catch(function(e){
+    panel.innerHTML = '<fieldset class="card"><legend class="d d-s">Customers</legend><p class="hint" style="color:var(--warn)">'+esc(e.message)+'</p><div><button type="button" class="btn btn-s" data-action="customers-refresh">Try again</button></div></fieldset>';
+  });
+}
+document.addEventListener("click", function(e){
+  var b;
+  if((b = e.target.closest('[data-action="orders-refresh"]'))) loadOrders();
+  else if((b = e.target.closest('[data-action="customers-refresh"]'))) loadCustomers();
+  else if((b = e.target.closest('[data-action="order-save"]'))){
+    var card = b.closest("[data-order-id]");
+    var status = card.querySelector('[data-ord="status"]').value, tracking = card.querySelector('[data-ord="tracking"]').value;
+    if(status==="cancelled" && !confirm("Mark this order as cancelled? (This does not refund the payment — refund it in Razorpay.)")) return;
+    b.disabled = true;
+    adminApi({action:"update-order", id:card.dataset.orderId, status:status, tracking:tracking}).then(function(){ b.disabled = false; toast("Order updated"); })
+      .catch(function(er){ b.disabled = false; toast("Could not update: "+er.message, true); });
+  }
+});
+document.addEventListener("change", function(e){
+  if(e.target.id==="ordFilter"){ ORDER_FILTER = e.target.value; loadOrders(); }
+});
+
 var toastTimer;
 function toast(msg, long){
   var el = document.getElementById("toast");

@@ -401,5 +401,9 @@
         }
       ]
     }
+  },
+  "shipping": {
+    "flat": 0,
+    "freeOver": null
   }
 }

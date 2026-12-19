@@ -395,6 +395,31 @@ button{font:inherit;color:inherit}
 @media (max-width:900px){.values{grid-template-columns:1fr}}
 .cart{position:fixed;top:0;right:0;bottom:0;z-index:85;width:min(440px,100%);background:#171717;color:#f2eee6;padding:calc(env(safe-area-inset-top,0px) + 32px) 32px 32px;display:flex;flex-direction:column;gap:24px;transform:translateX(100%);transition:transform .48s var(--ease);box-shadow:0 24px 48px -12px rgba(0,0,0,.7)}
 .cart.open{transform:none}
+.cart{overflow-y:auto}
+.dhead{display:flex;justify-content:space-between;align-items:center}
+.dbody{display:grid;gap:20px;align-content:start}
+.dform{display:grid;gap:14px}
+.dform label{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#a6a29a;display:grid;gap:4px}
+.dform input{background:none;border:0;border-bottom:1px solid #707070;color:#f2eee6;font:inherit;font-size:16px;letter-spacing:0;text-transform:none;padding:10px 0;outline:none;width:100%;border-radius:0}
+.dform input:focus{border-color:#fff100}
+.drow2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.dmsg{font-size:13px;min-height:18px;color:#a6a29a;margin:0}
+.dmsg.err{color:#ff7a52}.dmsg.ok{color:#7ad0ff}
+.lnk{background:none;border:0;color:#fff100;cursor:pointer;font:inherit;font-size:13px;padding:0;text-decoration:underline;text-align:left}
+.cline{display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:center;padding:14px 0;border-top:1px solid #262626}
+.cline img{width:72px;height:88px;object-fit:contain;background:#0d0d0d}
+.cline h3{margin:0;font-family:var(--display);font-weight:800;font-size:18px;text-transform:uppercase;line-height:1}
+.cline .sub{font-family:var(--mono);font-size:12px;color:#a6a29a;margin:4px 0 8px}
+.cline .crow{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.qty{display:inline-flex;align-items:center;border:1px solid #707070}
+.qty button{width:32px;height:32px;background:none;border:0;color:#f2eee6;cursor:pointer;font-size:16px}
+.qty span{min-width:28px;text-align:center;font-family:var(--mono);font-size:13px}
+.tot{display:grid;gap:8px;font-family:var(--mono);font-size:13px;color:#a6a29a}
+.tot div{display:flex;justify-content:space-between}
+.tot .grand{font-size:16px;color:#f2eee6;border-top:1px solid #262626;padding-top:10px}
+.ord{border-top:1px solid #262626;padding:14px 0;display:grid;gap:4px;font-size:14px;color:#a6a29a}
+.ord b{color:#f2eee6;font-family:var(--mono);font-weight:500}
+.badge{position:absolute;top:4px;right:0;min-width:16px;height:16px;border-radius:999px;background:#fff100;color:#0d0d0d;font:700 10px/16px var(--mono);text-align:center;padding:0 4px}
 .search{position:fixed;inset:0;z-index:95;background:#0d0d0d;color:#f2eee6;overflow-y:auto;padding:calc(env(safe-area-inset-top,0px) + 24px) var(--gut) 64px;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
 .search.open{opacity:1;visibility:visible}
 .search .wrap{display:grid;gap:24px}
@@ -438,7 +463,7 @@ button{font:inherit;color:inherit}
   <div class="tools">
     <button class="ib" type="button" id="searchBtn" aria-label="Search" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4"/></svg></button>
     <button class="ib" type="button" id="acctBtn" aria-label="Account" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 20c0-4 4-6 8-6s8 2 8 6"/></svg></button>
-    <button class="ib" type="button" id="cartBtn" aria-label="Cart, 0 items"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8zM9 8V6a3 3 0 0 1 6 0v2"/></svg></button>
+    <button class="ib" type="button" id="cartBtn" aria-label="Cart, 0 items"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8zM9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="badge" id="cartCount" hidden>0</span></button>
     <button class="ib menu-btn" type="button" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mmenu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
   <span class="progress" id="progress" aria-hidden="true"></span>
@@ -473,24 +498,16 @@ button{font:inherit;color:inherit}
 </div>
 
 <div class="scrim" id="scrim"></div>
-<aside class="cart" id="cart" aria-label="Cart" aria-hidden="true">
-  <div style="display:flex;justify-content:space-between;align-items:center">
-    <h2 class="d d-h">Your cart</h2>
-    <button class="ib" type="button" id="cartClose" aria-label="Close cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
-  </div>
-  <p class="body" style="color:#a6a29a">Your cart is empty. The new drop is on its way.</p>
-  <a class="btn btn-p" href="#new" data-close-cart>See the new drop <span class="ar" aria-hidden="true">→</span></a>
+<aside class="cart" id="cart" role="dialog" aria-label="Cart" aria-hidden="true">
+  <div class="dhead"><h2 class="d d-h" id="cartTitle">Your cart</h2>
+    <button class="ib" type="button" id="cartClose" aria-label="Close cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+  <div class="dbody" id="cartBody"></div>
 </aside>
 
 <aside class="cart" id="acct" role="dialog" aria-label="Account" aria-hidden="true">
-  <div style="display:flex;justify-content:space-between;align-items:center">
-    <h2 class="d d-h">Your account</h2>
-    <button class="ib" type="button" id="acctClose" aria-label="Close account"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
-  </div>
-  <p class="body" style="color:#a6a29a">Sign-in and order history open together with the new drop. Leave your email and we’ll tell you the moment accounts are live.</p>
-  <form class="news" id="acctForm" novalidate><label class="sr" for="acctEmail">Email address</label><input id="acctEmail" type="email" placeholder="Email address" autocomplete="email"><button type="submit" aria-label="Notify me">→</button></form>
-  <p class="note" id="acctMsg" role="status" style="color:#a6a29a"></p>
-  <a class="btn btn-s" href="https://fullydosed.in/" target="_blank" rel="noopener">Shop on fullydosed.in <span class="ar" aria-hidden="true">↗</span></a>
+  <div class="dhead"><h2 class="d d-h" id="acctTitle">Sign in</h2>
+    <button class="ib" type="button" id="acctClose" aria-label="Close account"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+  <div class="dbody" id="acctBody"></div>
 </aside>
 
 <main id="main">
@@ -1036,12 +1053,14 @@ function renderProduct(id){
   $('#sw').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;sel.f=p.flavours[+b.dataset.i];$$('#sw button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});updateP(true)});
   $('#sizes').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;sel.s=p.sizes[+b.dataset.i];$$('#sizes button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});updateP(true)});
   $('#ctas').innerHTML=STATUS==='available'
-    ? '<button class="btn btn-p btn-lg" type="button" id="atc">Add to cart <span class="ar" aria-hidden="true">→</span></button><button class="btn btn-s" type="button">Buy now</button>'
+    ? '<button class="btn btn-p btn-lg" type="button" id="atc">Add to cart <span class="ar" aria-hidden="true">→</span></button><button class="btn btn-s" type="button" id="buyNow">Buy now</button>'
     : '<button class="btn btn-p btn-lg" type="button" id="notifyBtn">Notify me at launch <span class="ar" aria-hidden="true">→</span></button><button class="btn btn-s" type="button" disabled>Add to cart</button>';
   var nb=$('#notifyBtn'); if(nb) nb.addEventListener('click',function(){$('#notify').classList.add('on');$('#nEmail').focus()});
+  var addSel=function(go){if(sel.s.price==null)return;addToCart({k:'p',id:p.id,f:sel.f.id,s:sel.s.id,q:1});openCart(go)};
+  var atcB=$('#atc'); if(atcB){atcB.addEventListener('click',function(){addSel('cart')});$('#buyNow').addEventListener('click',function(){addSel('checkout')})}
   formMsg($('#nForm'),$('#nEmail'),$('#nMsg'));
   $('#stickyBar').innerHTML='<div><p class="mono" style="margin:0;font-size:13px">'+p.name+'</p><p class="meta" style="margin:0" id="sbF"></p></div><a class="btn btn-p" href="#'+p.id+'" id="sbBtn">'+(STATUS==='available'?'Add to cart':'Notify me')+'</a>';
-  $('#sbBtn').addEventListener('click',function(e){e.preventDefault();window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});setTimeout(function(){var n=$('#notifyBtn');if(n)n.click()},reduce?0:500)});
+  $('#sbBtn').addEventListener('click',function(e){e.preventDefault();if(STATUS==='available'){addSel('cart');return}window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});setTimeout(function(){var n=$('#notifyBtn');if(n)n.click()},reduce?0:500)});
   updateP(false);
 }
 function updateP(anim){
@@ -1059,6 +1078,7 @@ function updateP(anim){
   $('#dtab').innerHTML='<caption>'+esc(f.name)+' · per 1-scoop serving</caption><thead><tr><th scope="col">On the label</th><th scope="col" class="r">Per serving</th></tr></thead><tbody>'+
     '<tr><th scope="row">Protein</th><td>'+f.p+' g</td></tr><tr><th scope="row">BCAAs<small>Naturally occurring</small></th><td>'+f.b+' g</td></tr><tr><th scope="row">Glutamine / glutamic acid<small>Naturally occurring</small></th><td>'+f.g+' g</td></tr><tr><th scope="row">Servings per pack<small>'+s.label+' · '+s.sub.split(' · ')[0]+'</small></th><td>'+s.servings+'</td></tr></tbody>';
   var sb=$('#sbF'); if(sb) sb.textContent=f.name+' · '+s.label;
+  var ab=$('#atc'); if(ab){var np=s.price==null||s.price==='';ab.disabled=np;$('#buyNow').disabled=np}
 }
 function findEss(id){
   var it=(DATA.sections&&DATA.sections.essentials&&DATA.sections.essentials.items)||[];
@@ -1067,6 +1087,7 @@ function findEss(id){
 function renderEssential(e){
   var priceLabel=e.price!=null&&e.price!==''?CUR+Number(e.price).toLocaleString('en-IN'):'Price at launch';
   var hasUrl=e.url&&String(e.url).trim();
+  var sellable=STATUS==='available'&&e.price!=null&&e.price!=='';
   var meta=[];
   if(e.flavour)meta.push('<div><b>'+esc(e.flavour)+'</b><span>Flavour</span></div>');
   if(e.netWeight)meta.push('<div><b>'+esc(e.netWeight)+'</b><span>Net weight</span></div>');
@@ -1083,18 +1104,20 @@ function renderEssential(e){
    '<p class="crumbs"><a href="#home">Home</a> / <a href="#shop">Shop</a> / '+esc(e.name)+'</p>'+
    '<div class="pdp-grid"><div><div class="gallery" id="gal" style="--tint:#262626">'+(e.image?'<img id="galImg" src="'+img(e.image)+'" alt="'+esc(e.name)+(e.flavour?' '+esc(e.flavour):'')+' pack" width="900" height="1100" style="opacity:1;transform:none">':'')+'</div></div>'+
    '<div class="buy" id="buy"><div style="display:grid;gap:12px"><p class="meta">'+esc(e.category||'Essentials')+'</p><h1 class="d d-m" id="pd-name">'+esc(e.name)+'</h1>'+(e.tagline?'<p class="lead" style="font-size:19px">'+esc(e.tagline)+'</p>':'')+'</div>'+
-   '<div class="row" style="justify-content:space-between"><span class="mono" style="font-size:20px">'+priceLabel+'</span><span class="status"><span class="dot" style="width:8px;height:8px;background:currentColor;display:inline-block"></span>'+(hasUrl?'Available':'Coming soon')+'</span></div>'+
+   '<div class="row" style="justify-content:space-between"><span class="mono" style="font-size:20px">'+priceLabel+'</span><span class="status"><span class="dot" style="width:8px;height:8px;background:currentColor;display:inline-block"></span>'+((sellable||hasUrl)?'Available':'Coming soon')+'</span></div>'+
    (meta.length?'<div class="mini">'+meta.join('')+'</div>':'')+
-   '<div class="ctas" id="ctas">'+(hasUrl?'<a class="btn btn-p btn-lg" href="'+esc(e.url)+'" target="_blank" rel="noopener">Buy now <span class="ar" aria-hidden="true">↗</span></a>':'<button class="btn btn-p btn-lg" type="button" id="notifyBtn">Notify me at launch <span class="ar" aria-hidden="true">→</span></button>')+'</div>'+
-   (hasUrl?'':'<div class="notify" id="notify"><form class="news" id="nForm" novalidate><label class="sr" for="nEmail">Email for launch alert</label><input id="nEmail" type="email" placeholder="Email for launch alert" autocomplete="email"><button type="submit" aria-label="Notify me">→</button></form><p class="note" id="nMsg" role="status"></p></div>')+
+   '<div class="ctas" id="ctas">'+(sellable?'<button class="btn btn-p btn-lg" type="button" id="atc">Add to cart <span class="ar" aria-hidden="true">→</span></button><button class="btn btn-s" type="button" id="buyNow">Buy now</button>':hasUrl?'<a class="btn btn-p btn-lg" href="'+esc(e.url)+'" target="_blank" rel="noopener">Buy now <span class="ar" aria-hidden="true">↗</span></a>':'<button class="btn btn-p btn-lg" type="button" id="notifyBtn">Notify me at launch <span class="ar" aria-hidden="true">→</span></button>')+'</div>'+
+   ((sellable||hasUrl)?'':'<div class="notify" id="notify"><form class="news" id="nForm" novalidate><label class="sr" for="nEmail">Email for launch alert</label><input id="nEmail" type="email" placeholder="Email for launch alert" autocomplete="email"><button type="submit" aria-label="Notify me">→</button></form><p class="note" id="nMsg" role="status"></p></div>')+
    (tags?'<div class="row">'+tags+'</div>':'')+
    '</div></div></div></section>'+
   (rows.length?'<section class="sec day" aria-labelledby="pd-why"><div class="wrap story-list">'+rows.join('')+'</div></section>':'')+
   '<section class="sec night"><div class="wrap"><a class="btn btn-s" href="#shop">← Back to shop</a></div></section>';
   var nb=$('#notifyBtn'); if(nb) nb.addEventListener('click',function(){$('#notify').classList.add('on');$('#nEmail').focus()});
+  var addE=function(go){addToCart({k:'e',id:e.id,q:1});openCart(go)};
+  if(sellable){$('#atc').addEventListener('click',function(){addE('cart')});$('#buyNow').addEventListener('click',function(){addE('checkout')})}
   formMsg($('#nForm'),$('#nEmail'),$('#nMsg'));
-  $('#stickyBar').innerHTML='<div><p class="mono" style="margin:0;font-size:13px">'+esc(e.name)+'</p><p class="meta" style="margin:0">'+priceLabel+'</p></div>'+(hasUrl?'<a class="btn btn-p" href="'+esc(e.url)+'" target="_blank" rel="noopener">Buy now</a>':'<a class="btn btn-p" href="#'+esc(e.id)+'" id="sbBtn">Notify me</a>');
-  var sbb=$('#sbBtn'); if(sbb) sbb.addEventListener('click',function(ev){ev.preventDefault();window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});setTimeout(function(){var n=$('#notifyBtn');if(n)n.click()},reduce?0:500)});
+  $('#stickyBar').innerHTML='<div><p class="mono" style="margin:0;font-size:13px">'+esc(e.name)+'</p><p class="meta" style="margin:0">'+priceLabel+'</p></div>'+(sellable?'<a class="btn btn-p" href="#'+esc(e.id)+'" id="sbBtn">Add to cart</a>':hasUrl?'<a class="btn btn-p" href="'+esc(e.url)+'" target="_blank" rel="noopener">Buy now</a>':'<a class="btn btn-p" href="#'+esc(e.id)+'" id="sbBtn">Notify me</a>');
+  var sbb=$('#sbBtn'); if(sbb) sbb.addEventListener('click',function(ev){ev.preventDefault();if(sellable){addE('cart');return}window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});setTimeout(function(){var n=$('#notifyBtn');if(n)n.click()},reduce?0:500)});
 }
 function formMsg(form,input,msg){
   if(!form)return;
@@ -1184,16 +1207,318 @@ function openMenu(){mm.classList.add('open');mm.setAttribute('aria-hidden','fals
 function closeMenu(){if(!mm.classList.contains('open'))return;mm.classList.remove('open');mm.setAttribute('aria-hidden','true');$('#menuBtn').setAttribute('aria-expanded','false');document.body.style.overflow=''}
 $('#menuBtn').addEventListener('click',openMenu);$('#menuClose').addEventListener('click',closeMenu);
 $$('#mmenu a').forEach(function(a){a.addEventListener('click',closeMenu)});
-var cart=$('#cart'),scrim=$('#scrim'),acct=$('#acct');
-function openAcct(){closeMenu();closeCart();acct.classList.add('open');acct.setAttribute('aria-hidden','false');scrim.classList.add('on');$('#acctEmail').focus()}
+/* ---------- store: cart, account, checkout ---------- */
+var CART_KEY='fd_cart',SESS_KEY='fd_session';
+var cart=$('#cart'),acct=$('#acct'),scrim=$('#scrim'),cartBody=$('#cartBody'),acctBody=$('#acctBody');
+var round2=function(n){return Math.round(n*100)/100};
+var money=function(n){return CUR+Number(n).toLocaleString('en-IN')};
+var lsGet=function(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
+var lsSet=function(k,v){try{if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+function resolveLine(l){
+  if(!l)return null;
+  if(l.k==='p'){
+    var p=P[l.id];if(!p)return null;
+    var f=p.flavours.filter(function(x){return x.id===l.f})[0],z=p.sizes.filter(function(x){return x.id===l.s})[0];
+    if(!f||!z||z.price==null||z.price==='')return null;
+    return {name:p.name,variant:f.name+' · '+z.label,unit:Number(z.price),image:img(f.img[z.id])};
+  }
+  if(l.k==='e'){
+    var e=findEss(l.id);if(!e||e.price==null||e.price==='')return null;
+    return {name:e.name,variant:e.category||'',unit:Number(e.price),image:e.image?img(e.image+'-card'):''};
+  }
+  return null;
+}
+var lines=(lsGet(CART_KEY)||[]).filter(function(l){return resolveLine(l)&&l.q>0});
+function lineKey(l){return [l.k,l.id,l.f||'',l.s||''].join('|')}
+function saveCart(){lsSet(CART_KEY,lines);updateBadge()}
+function addToCart(l){
+  var ex=lines.filter(function(x){return lineKey(x)===lineKey(l)})[0];
+  if(ex)ex.q=Math.min(10,ex.q+(l.q||1));else lines.push({k:l.k,id:l.id,f:l.f,s:l.s,q:Math.min(10,l.q||1)});
+  saveCart();
+}
+function cartTotals(){
+  var sub=0;lines.forEach(function(l){var r=resolveLine(l);if(r)sub+=r.unit*l.q});
+  var sh=DATA.shipping||{},flat=Number(sh.flat)||0,hasFree=sh.freeOver!=null&&sh.freeOver!=='';
+  var ship=(!sub||(hasFree&&sub>=Number(sh.freeOver)))?0:flat;
+  return {sub:round2(sub),ship:round2(ship),total:round2(sub+ship),toFree:(hasFree&&sub>0&&sub<Number(sh.freeOver))?round2(Number(sh.freeOver)-sub):0};
+}
+function updateBadge(){
+  var n=lines.reduce(function(a,l){return a+l.q},0),b=$('#cartCount');
+  b.textContent=n;b.hidden=!n;$('#cartBtn').setAttribute('aria-label','Cart, '+n+(n===1?' item':' items'));
+}
+updateBadge();
+
+/* auth + api */
+var session=lsGet(SESS_KEY),cfgP=null;
+function saveSession(x){session=x;lsSet(SESS_KEY,x)}
+function getCfg(){
+  if(!cfgP)cfgP=fetch('/api/config',{cache:'no-store'}).then(function(r){return r.json().catch(function(){return {}}).then(function(j){
+    if(!r.ok||!j.supabaseUrl)throw new Error(j.error||'Accounts and checkout aren’t switched on yet.');return j})}).catch(function(e){cfgP=null;throw e});
+  return cfgP;
+}
+function authErr(j){
+  var m=(j&&(j.error_description||j.msg||j.message||j.error))||'Something went wrong. Please try again.';
+  if(/invalid login/i.test(m))return 'Email or password is incorrect.';
+  if(/not confirmed/i.test(m))return 'Confirm your email first. Check your inbox.';
+  if(/already (been )?registered/i.test(m))return 'That email already has an account. Sign in instead.';
+  if(/rate limit|too many/i.test(m))return 'Too many attempts. Wait a minute and try again.';
+  return m;
+}
+function sb(path,method,body,token){
+  return getCfg().then(function(c){
+    var h={apikey:c.supabaseAnonKey,'Content-Type':'application/json'};if(token)h.Authorization='Bearer '+token;
+    return fetch(c.supabaseUrl+path,{method:method,headers:h,body:body?JSON.stringify(body):undefined});
+  }).then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok)throw new Error(authErr(j));return j})});
+}
+function startSession(j){
+  var u=j.user||{},meta=u.user_metadata||{};
+  saveSession({access_token:j.access_token,refresh_token:j.refresh_token,expires_at:Math.floor(Date.now()/1000)+(j.expires_in||3600),
+    email:u.email||(session&&session.email)||'',name:meta.full_name||(session&&session.name)||''});
+}
+function getToken(){
+  if(!session)return Promise.resolve(null);
+  if(session.expires_at-Math.floor(Date.now()/1000)>60)return Promise.resolve(session.access_token);
+  return sb('/auth/v1/token?grant_type=refresh_token','POST',{refresh_token:session.refresh_token}).then(function(j){startSession(j);return session.access_token}).catch(function(){saveSession(null);return null});
+}
+function api(path,method,body){
+  return getToken().then(function(t){
+    if(!t){var e=new Error('Please sign in.');e.code=401;throw e}
+    return fetch(path,{method:method,headers:{'Content-Type':'application/json',Authorization:'Bearer '+t},body:body?JSON.stringify(body):undefined});
+  }).then(function(r){return r.json().catch(function(){return {}}).then(function(j){
+    if(r.status===401){saveSession(null);var e=new Error('Your session expired. Please sign in again.');e.code=401;throw e}
+    if(!r.ok)throw new Error(j.error||'Something went wrong. Please try again.');
+    return j})});
+}
+function msg(el,text,kind){if(!el)return;el.textContent=text||'';el.className='dmsg'+(kind?' '+kind:'')}
+function busy(btn,on,label){if(!btn)return;if(on){btn.dataset.l=btn.textContent;btn.disabled=true;btn.textContent=label||'Please wait…'}else{btn.disabled=false;btn.textContent=btn.dataset.l||btn.textContent}}
+
+/* drawers */
+function openAcct(mode,note){
+  closeMenu();closeCart();
+  if(mode)acctMode=mode;acctNote=note||'';
+  renderAcct();acct.classList.add('open');acct.setAttribute('aria-hidden','false');scrim.classList.add('on');
+  setTimeout(function(){var f=acctBody.querySelector('input');if(f)f.focus()},60);
+}
 function closeAcct(){if(!acct.classList.contains('open'))return;acct.classList.remove('open');acct.setAttribute('aria-hidden','true');if(!cart.classList.contains('open'))scrim.classList.remove('on')}
-function openCart(){closeAcct();cart.classList.add('open');cart.setAttribute('aria-hidden','false');scrim.classList.add('on');$('#cartClose').focus()}
-function closeCart(){cart.classList.remove('open');cart.setAttribute('aria-hidden','true');scrim.classList.remove('on')}
-$('#cartBtn').addEventListener('click',openCart);$('#cartClose').addEventListener('click',closeCart);scrim.addEventListener('click',function(){closeCart();closeAcct()});
-$('#acctBtn').addEventListener('click',openAcct);$('#acctClose').addEventListener('click',closeAcct);
-formMsg($('#acctForm'),$('#acctEmail'),$('#acctMsg'));
-$$('[data-close-cart]').forEach(function(a){a.addEventListener('click',closeCart)});
-addEventListener('keydown',function(e){if(e.key==='Escape'){closeMenu();closeCart();closeAcct()}});
+function openCart(view){
+  closeAcct();closeMenu();cartView=view||'cart';
+  renderCart();cart.classList.add('open');cart.setAttribute('aria-hidden','false');scrim.classList.add('on');
+}
+function closeCart(){cart.classList.remove('open');cart.setAttribute('aria-hidden','true');if(!acct.classList.contains('open'))scrim.classList.remove('on')}
+
+/* account drawer */
+var acctMode='signin',acctNote='',afterAuth=null,acctData=null;
+function field(label,name,type,val,ac,extra){return '<label>'+label+'<input name="'+name+'" type="'+(type||'text')+'" value="'+esc(val||'')+'" autocomplete="'+(ac||'off')+'"'+(extra||'')+'></label>'}
+function renderAcct(){
+  var h='';
+  if(session&&acctMode!=='recovery'){renderAcctHome();return}
+  $('#acctTitle').textContent={signin:'Sign in',signup:'Create account',forgot:'Reset password',recovery:'New password'}[acctMode]||'Sign in';
+  if(acctNote)h+='<p class="body" style="color:#f2eee6">'+esc(acctNote)+'</p>';
+  if(acctMode==='signin')h+='<form class="dform" id="fSignin" novalidate>'+field('Email','email','email','','email')+field('Password','password','password','','current-password')+
+    '<p class="dmsg" id="acctMsg" role="status"></p><button class="btn btn-p btn-lg" type="submit">Sign in</button></form>'+
+    '<button class="lnk" type="button" data-mode="forgot">Forgot password?</button><button class="lnk" type="button" data-mode="signup">New here? Create an account</button>';
+  else if(acctMode==='signup')h+='<form class="dform" id="fSignup" novalidate>'+field('Full name','name','text','','name')+field('Email','email','email','','email')+field('Password (8+ characters)','password','password','','new-password',' minlength="8"')+
+    '<p class="dmsg" id="acctMsg" role="status"></p><button class="btn btn-p btn-lg" type="submit">Create account</button></form>'+
+    '<button class="lnk" type="button" data-mode="signin">Already have an account? Sign in</button>';
+  else if(acctMode==='forgot')h+='<form class="dform" id="fForgot" novalidate>'+field('Email','email','email','','email')+
+    '<p class="dmsg" id="acctMsg" role="status"></p><button class="btn btn-p btn-lg" type="submit">Send reset link</button></form>'+
+    '<button class="lnk" type="button" data-mode="signin">Back to sign in</button>';
+  else if(acctMode==='recovery')h+='<form class="dform" id="fRecover" novalidate>'+field('New password (8+ characters)','password','password','','new-password',' minlength="8"')+
+    '<p class="dmsg" id="acctMsg" role="status"></p><button class="btn btn-p btn-lg" type="submit">Save password</button></form>';
+  acctBody.innerHTML=h;
+}
+function fmtDate(d){try{return new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}catch(e){return ''}}
+function renderAcctHome(){
+  $('#acctTitle').textContent='Your account';
+  acctBody.innerHTML='<p class="body" style="color:#a6a29a">Loading…</p>';
+  api('/api/account','GET').then(function(d){
+    acctData=d;var pr=d.profile||{},ad=(d.addresses||[])[0]||{};
+    var h='<p class="body" style="color:#a6a29a">Signed in as <b style="color:#f2eee6">'+esc(pr.email||session.email)+'</b></p>'+
+      '<form class="dform" id="fProfile" novalidate>'+field('Full name','name','text',pr.full_name,'name')+field('Phone (10 digits)','phone','tel',pr.phone,'tel')+
+      '<p class="meta" style="color:#a6a29a;margin:6px 0 0">Delivery address</p>'+
+      field('Address line 1','line1','text',ad.line1,'address-line1')+field('Address line 2','line2','text',ad.line2,'address-line2')+
+      '<div class="drow2">'+field('City','city','text',ad.city,'address-level2')+field('State','state','text',ad.state,'address-level1')+'</div>'+
+      field('PIN code','pincode','text',ad.pincode,'postal-code',' inputmode="numeric" maxlength="6"')+
+      '<p class="dmsg" id="acctMsg" role="status"></p><button class="btn btn-s" type="submit">Save details</button></form>'+
+      '<h3 class="d d-h" style="font-size:22px;margin-top:8px">Orders</h3>';
+    var os=d.orders||[];
+    h+=os.length?os.map(function(o){
+      var its=(o.items||[]).map(function(i){return esc(i.name)+(i.variant?' ('+esc(i.variant)+')':'')+' × '+i.qty}).join('<br>');
+      return '<div class="ord"><div style="display:flex;justify-content:space-between;gap:8px"><b>#'+o.number+'</b><span class="tag tag-o">'+esc(o.status)+'</span></div>'+
+        '<span>'+fmtDate(o.created_at)+' · '+money(o.total)+'</span><span>'+its+'</span>'+(o.tracking?'<span>Tracking: <b>'+esc(o.tracking)+'</b></span>':'')+'</div>';
+    }).join(''):'<p class="body" style="color:#a6a29a">No orders yet.</p>';
+    h+='<button class="btn btn-s" type="button" data-act="signout">Sign out</button>';
+    acctBody.innerHTML=h;
+  }).catch(function(e){
+    if(e.code===401){acctMode='signin';acctNote=e.message;renderAcct();return}
+    acctBody.innerHTML='<p class="dmsg err">'+esc(e.message)+'</p><button class="lnk" type="button" data-act="retry">Try again</button>';
+  });
+}
+function afterSignIn(){
+  acctMode='signin';acctNote='';acctData=null;
+  if(afterAuth==='checkout'){afterAuth=null;closeAcct();openCart('checkout')}else renderAcct();
+}
+acctBody.addEventListener('click',function(e){
+  var m=e.target.closest('[data-mode]'),a=e.target.closest('[data-act]');
+  if(m){acctMode=m.dataset.mode;acctNote='';renderAcct()}
+  else if(a&&a.dataset.act==='retry')renderAcct();
+  else if(a&&a.dataset.act==='signout'){
+    var t=session&&session.access_token;saveSession(null);acctData=null;acctMode='signin';
+    if(t)sb('/auth/v1/logout','POST',null,t).catch(function(){});
+    renderAcct();
+  }
+});
+acctBody.addEventListener('submit',function(e){
+  e.preventDefault();
+  var f=e.target,btn=f.querySelector('button[type=submit]'),m=$('#acctMsg'),v=function(n){return f.elements[n]?f.elements[n].value.trim():''};
+  var redirect='?redirect_to='+encodeURIComponent(location.origin+'/');
+  if(f.id==='fSignin'){
+    if(!v('email')||!f.elements.password.value)return msg(m,'Enter your email and password.','err');
+    busy(btn,true,'Signing in…');
+    sb('/auth/v1/token?grant_type=password','POST',{email:v('email'),password:f.elements.password.value}).then(function(j){startSession(j);afterSignIn()})
+      .catch(function(er){busy(btn,false);msg(m,er.message,'err')});
+  }else if(f.id==='fSignup'){
+    var pw=f.elements.password.value;
+    if(!v('name'))return msg(m,'Enter your name.','err');
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email')))return msg(m,'Enter an email address like name@example.com.','err');
+    if(pw.length<8)return msg(m,'Use at least 8 characters for your password.','err');
+    busy(btn,true,'Creating…');
+    sb('/auth/v1/signup'+redirect,'POST',{email:v('email'),password:pw,data:{full_name:v('name')}}).then(function(j){
+      if(j.access_token){startSession(j);afterSignIn()}
+      else{busy(btn,false);msg(m,'Almost there. We sent a confirmation link to '+v('email')+'. Open it, then sign in.','ok')}
+    }).catch(function(er){busy(btn,false);msg(m,er.message,'err')});
+  }else if(f.id==='fForgot'){
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email')))return msg(m,'Enter an email address like name@example.com.','err');
+    busy(btn,true,'Sending…');
+    sb('/auth/v1/recover'+redirect,'POST',{email:v('email')}).then(function(){busy(btn,false);msg(m,'If that email has an account, a reset link is on its way.','ok')})
+      .catch(function(er){busy(btn,false);msg(m,er.message,'err')});
+  }else if(f.id==='fRecover'){
+    var np=f.elements.password.value;if(np.length<8)return msg(m,'Use at least 8 characters for your password.','err');
+    busy(btn,true,'Saving…');
+    getToken().then(function(t){return sb('/auth/v1/user','PUT',{password:np},t)}).then(function(){acctMode='signin';acctNote='';renderAcct();toast2('Password updated')})
+      .catch(function(er){busy(btn,false);msg(m,er.message,'err')});
+  }else if(f.id==='fProfile'){
+    var addr={name:v('name'),phone:v('phone'),line1:v('line1'),line2:v('line2'),city:v('city'),state:v('state'),pincode:v('pincode')};
+    var body={profile:{full_name:v('name'),phone:v('phone')}};
+    if(addr.line1||addr.city||addr.state||addr.pincode)body.address=addr;
+    busy(btn,true,'Saving…');
+    api('/api/account','POST',body).then(function(d){acctData=d;busy(btn,false);msg(m,'Saved.','ok')}).catch(function(er){busy(btn,false);msg(m,er.message,'err')});
+  }
+});
+function toast2(t){var el=$('#acctMsg');if(el)msg(el,t,'ok')}
+
+/* email-link landing (confirm / password reset) */
+function handleAuthHash(){
+  var h=location.hash||'';if(h.indexOf('access_token=')<0)return;
+  var q=new URLSearchParams(h.slice(1));if(!q.get('access_token'))return;
+  startSession({access_token:q.get('access_token'),refresh_token:q.get('refresh_token'),expires_in:+q.get('expires_in')||3600});
+  history.replaceState(null,'',location.pathname+location.search+'#home');
+  if(q.get('type')==='recovery')setTimeout(function(){openAcct('recovery','Choose a new password.')},200);
+  else setTimeout(function(){openAcct('signin')},200);
+  getCfg().then(function(c){return fetch(c.supabaseUrl+'/auth/v1/user',{headers:{apikey:c.supabaseAnonKey,Authorization:'Bearer '+session.access_token}})}).then(function(r){return r.json()}).then(function(u){
+    if(u&&u.email&&session){session.email=u.email;session.name=(u.user_metadata&&u.user_metadata.full_name)||'';saveSession(session)}}).catch(function(){});
+}
+
+/* cart + checkout drawer */
+var cartView='cart',cartNote='',cartNoteKind='',paying=false;
+function toApiItem(l){return l.k==='p'?{kind:'product',id:l.id,flavour:l.f,size:l.s,qty:l.q}:{kind:'essential',id:l.id,qty:l.q}}
+function totalsHTML(t){
+  return '<div class="tot"><div><span>Subtotal</span><span>'+money(t.sub)+'</span></div><div><span>Shipping</span><span>'+(t.ship?money(t.ship):'Free')+'</span></div>'+
+    '<div class="grand"><span>Total</span><span>'+money(t.total)+'</span></div></div><p class="dmsg">Prices include taxes.'+(t.toFree?' Add '+money(t.toFree)+' more for free shipping.':'')+'</p>';
+}
+function renderCart(){
+  if(cartView==='done')return;
+  if(!lines.length){
+    $('#cartTitle').textContent='Your cart';
+    cartBody.innerHTML='<p class="body" style="color:#a6a29a">Your cart is empty.</p><a class="btn btn-p" href="#shop" data-close-cart>Shop products <span class="ar" aria-hidden="true">→</span></a>';return;
+  }
+  if(cartView==='checkout')return renderCheckout();
+  $('#cartTitle').textContent='Your cart';
+  var h=lines.map(function(l){var r=resolveLine(l),k=esc(lineKey(l));
+    return '<div class="cline">'+(r.image?'<img src="'+r.image+'" alt="" loading="lazy">':'<span></span>')+'<div><h3>'+esc(r.name)+'</h3><p class="sub">'+esc(r.variant)+' · '+money(r.unit)+'</p>'+
+      '<div class="crow"><span class="qty"><button type="button" data-act="dec" data-key="'+k+'" aria-label="Decrease quantity">−</button><span>'+l.q+'</span><button type="button" data-act="inc" data-key="'+k+'" aria-label="Increase quantity">+</button></span>'+
+      '<span style="display:flex;gap:12px;align-items:center"><b class="mono" style="font-weight:500">'+money(r.unit*l.q)+'</b><button class="lnk" type="button" data-act="rm" data-key="'+k+'">Remove</button></span></div></div></div>';}).join('');
+  h+=totalsHTML(cartTotals());
+  h+=STATUS==='available'?'<button class="btn btn-p btn-lg" type="button" data-act="checkout" style="justify-content:center">Checkout <span class="ar" aria-hidden="true">→</span></button>'
+    :'<p class="dmsg">Checkout opens at launch.</p><button class="btn btn-p btn-lg" type="button" disabled style="justify-content:center">Checkout</button>';
+  cartBody.innerHTML=h;
+}
+function renderCheckout(){
+  if(!session){afterAuth='checkout';closeCart();openAcct('signin','Sign in to check out. Your cart is saved.');return}
+  $('#cartTitle').textContent='Checkout';
+  cartBody.innerHTML='<p class="body" style="color:#a6a29a">Loading…</p>';
+  (acctData?Promise.resolve(acctData):api('/api/account','GET').then(function(d){acctData=d;return d})).then(function(d){
+    if(cartView!=='checkout')return;
+    var pr=d.profile||{},ad=(d.addresses||[])[0]||{};
+    cartBody.innerHTML='<form class="dform" id="fCheckout" novalidate><p class="meta" style="color:#a6a29a;margin:0">Delivery address (India)</p>'+
+      field('Full name','name','text',ad.name||pr.full_name,'name')+field('Phone (10 digits)','phone','tel',ad.phone||pr.phone,'tel')+
+      field('Address line 1','line1','text',ad.line1,'address-line1')+field('Address line 2','line2','text',ad.line2,'address-line2')+
+      '<div class="drow2">'+field('City','city','text',ad.city,'address-level2')+field('State','state','text',ad.state,'address-level1')+'</div>'+
+      field('PIN code','pincode','text',ad.pincode,'postal-code',' inputmode="numeric" maxlength="6"')+
+      totalsHTML(cartTotals())+'<p class="dmsg'+(cartNoteKind?' '+cartNoteKind:'')+'" id="cartMsg" role="status">'+esc(cartNote)+'</p>'+
+      '<button class="btn btn-p btn-lg" type="submit" style="justify-content:center">Pay '+money(cartTotals().total)+'</button></form>'+
+      '<button class="lnk" type="button" data-act="back">← Back to cart</button>';
+    cartNote='';cartNoteKind='';
+  }).catch(function(e){
+    if(e.code===401){afterAuth='checkout';closeCart();openAcct('signin',e.message);return}
+    cartBody.innerHTML='<p class="dmsg err">'+esc(e.message)+'</p><button class="lnk" type="button" data-act="back">← Back to cart</button>';
+  });
+}
+function loadRzp(){
+  if(window.Razorpay)return Promise.resolve();
+  return new Promise(function(res,rej){var sc=document.createElement('script');sc.src='https://checkout.razorpay.com/v1/checkout.js';sc.onload=res;sc.onerror=function(){rej(new Error('Could not load the payment window. Check your connection and try again.'))};document.head.appendChild(sc)});
+}
+function payFailed(text){paying=false;cartNote=text;cartNoteKind='err';renderCheckout()}
+function startPayment(addr){
+  paying=true;var m=$('#cartMsg');msg(m,'Preparing your order…');
+  api('/api/checkout','POST',{items:lines.map(toApiItem),address:addr,saveAddress:true}).then(function(o){
+    return loadRzp().then(function(){
+      var rz=new Razorpay({key:o.keyId,amount:o.amount,currency:o.currency,name:'Fully Dosed',description:'Order #'+o.number,order_id:o.razorpayOrderId,
+        prefill:{name:addr.name,email:session&&session.email,contact:addr.phone},theme:{color:'#fff100'},
+        modal:{ondismiss:function(){if(paying)payFailed('Payment cancelled. Your cart is saved.')}},
+        handler:function(resp){
+          msg($('#cartMsg'),'Confirming your payment…');
+          api('/api/verify-payment','POST',{razorpay_order_id:resp.razorpay_order_id,razorpay_payment_id:resp.razorpay_payment_id,razorpay_signature:resp.razorpay_signature}).then(function(v){
+            paying=false;lines=[];saveCart();acctData=null;cartView='done';$('#cartTitle').textContent='Order confirmed';
+            cartBody.innerHTML='<p class="d d-s" style="font-size:40px">#'+esc(v.order.number)+'</p><p class="body" style="color:#a6a29a">Thank you. Your payment of '+money(v.order.total)+' went through. Track this order any time under your account.</p>'+
+              '<button class="btn btn-p btn-lg" type="button" data-act="orders" style="justify-content:center">View my orders</button><a class="btn btn-s" href="#shop" data-close-cart>Keep shopping</a>';
+          }).catch(function(er){payFailed('We couldn’t confirm your payment yet. If you were charged, your order will appear under your account within a few minutes. ('+er.message+')')});
+        }});
+      rz.on('payment.failed',function(r){payFailed((r&&r.error&&r.error.description)||'Payment failed. Please try again.')});
+      rz.open();
+    });
+  }).catch(function(e){
+    if(e.code===401){paying=false;afterAuth='checkout';closeCart();openAcct('signin',e.message);return}
+    payFailed(e.message);
+  });
+}
+cartBody.addEventListener('click',function(e){
+  if(e.target.closest('[data-close-cart]')){closeCart();return}
+  var b=e.target.closest('[data-act]');if(!b)return;
+  var act=b.dataset.act,l=b.dataset.key?lines.filter(function(x){return lineKey(x)===b.dataset.key})[0]:null;
+  if(act==='inc'&&l){l.q=Math.min(10,l.q+1);saveCart();renderCart()}
+  else if(act==='dec'&&l){l.q=Math.max(1,l.q-1);saveCart();renderCart()}
+  else if(act==='rm'&&l){lines.splice(lines.indexOf(l),1);saveCart();renderCart()}
+  else if(act==='checkout'){cartView='checkout';renderCart()}
+  else if(act==='back'){cartView='cart';cartNote='';renderCart()}
+  else if(act==='orders'){cartView='cart';openAcct('signin')}
+});
+cartBody.addEventListener('submit',function(e){
+  e.preventDefault();if(paying)return;
+  var f=e.target,v=function(n){return f.elements[n].value.trim()},m=$('#cartMsg');
+  var addr={name:v('name'),phone:v('phone'),line1:v('line1'),line2:v('line2'),city:v('city'),state:v('state'),pincode:v('pincode')};
+  if(!addr.name||!addr.line1||!addr.city||!addr.state)return msg(m,'Fill in your name and full address.','err');
+  if(!/^(\+?91)?[\s-]*\d{10}$/.test(addr.phone.replace(/\s/g,'')))return msg(m,'Enter a 10-digit phone number.','err');
+  if(!/^\d{6}$/.test(addr.pincode))return msg(m,'Enter a 6-digit PIN code.','err');
+  startPayment(addr);
+});
+$('#cartBtn').addEventListener('click',function(){openCart('cart')});
+$('#cartClose').addEventListener('click',function(){closeCart()});
+scrim.addEventListener('click',function(){closeCart();closeAcct()});
+$('#acctBtn').addEventListener('click',function(){openAcct(session?'signin':acctMode==='recovery'?'recovery':'signin')});
+$('#acctClose').addEventListener('click',closeAcct);
+addEventListener('keydown',function(e){if(e.key==='Escape'){closeMenu();if(!paying)closeCart();closeAcct()}});
+addEventListener('storage',function(e){if(e.key===CART_KEY){lines=(lsGet(CART_KEY)||[]).filter(function(l){return resolveLine(l)&&l.q>0});updateBadge();if(cart.classList.contains('open')&&cartView==='cart')renderCart()}});
 
 /* ---------- micro-interactions ---------- */
 var fine=matchMedia('(pointer:fine)').matches;
@@ -1255,6 +1580,7 @@ function setupMotion(){
 }
 var rt,lw=innerWidth;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){if(innerWidth!==lw){lw=innerWidth;setupMotion()}},300)});
 
+handleAuthHash();
 route();
 } // end init
 })();

@@ -45,10 +45,8 @@ Then open `http://localhost:<port>/`.
 Per the brand's content rule ("missing facts get a placeholder, never an
 invented line"): ISO HYDRO and PURE WHEY (all flavours, both sizes) use the
 real pack photography and the protein/BCAA/glutamine values printed on each
-label. The brand's five pre-existing products (Nitro Whey, Lean Muscle,
-Ultra Mass, Creatine Monohydrate, Crea HCL) have no supplied renders, so the
-shop grid links them out to their live pages on fullydosed.in instead of
-fabricating a card. Price, full back-of-pack ingredient panels, campaign
+label. The brand's other products live in the Essentials section, with
+photography and their own product pages. Price, full back-of-pack ingredient panels, campaign
 photography, the founder's portrait and the second owners' bios are still
 unsupplied and shown as explicit placeholders (`.ph` blocks) or omitted.
 
@@ -154,3 +152,31 @@ redeploy once (Vercel usually prompts you to; otherwise trigger it manually
 from the Deployments tab) so the function picks them up. Until this is done,
 clicking Publish in the admin panel fails with a clear "isn't configured
 yet" message rather than silently doing nothing.
+
+## Store setup (accounts, checkout, orders)
+
+Customer accounts, checkout and orders run on **Supabase** (database + login) and **Razorpay** (payments), through the serverless functions in `api/`. Until the steps below are done, the site's account/cart still load but show that the store isn't switched on.
+
+1. **Supabase project** — create one at supabase.com. Open **SQL Editor**, paste `supabase/schema.sql` and run it once (safe to re-run).
+2. **Supabase Auth settings** (Authentication → URL Configuration / Providers → Email):
+   - *Site URL* = your production URL (e.g. `https://fullydosedweb.vercel.app`); add it and your preview URL under *Redirect URLs* (password-reset and confirmation links return there).
+   - *Confirm email* **on** = verified customers, but they must click an email link before the first login; **off** = faster signup, unverified addresses. Either works with the site.
+   - Set the minimum password length (8+ recommended).
+3. **Razorpay** — create an account at razorpay.com. Start in **Test mode** and generate a Key ID + Key Secret (Settings → API Keys).
+4. **Razorpay webhook** — Settings → Webhooks → add `https://<your-site>/api/razorpay-webhook`, events **payment.captured**, **order.paid**, **payment.failed**, and a secret of your choosing. The webhook is what marks an order paid if a customer closes the tab right after paying.
+5. **Vercel environment variables** (Project → Settings → Environment Variables), then redeploy:
+
+   | Variable | Value |
+   | --- | --- |
+   | `SUPABASE_URL` | Supabase → Settings → API → Project URL |
+   | `SUPABASE_ANON_KEY` | Supabase → Settings → API → `anon` public key |
+   | `SUPABASE_SERVICE_ROLE_KEY` | Supabase → Settings → API → `service_role` key (**secret** — never put it in the browser or repo) |
+   | `RAZORPAY_KEY_ID` | Razorpay Key ID |
+   | `RAZORPAY_KEY_SECRET` | Razorpay Key Secret |
+   | `RAZORPAY_WEBHOOK_SECRET` | the webhook secret from step 4 |
+
+   (`ADMIN_PASSWORD_HASH` from the auto-publish setup is reused to protect the Orders/Customers admin data.)
+6. **Test** with Razorpay's test cards while the keys are test keys. When happy, swap in the **live** Key ID/Secret (and a live-mode webhook with the same URL) and redeploy.
+7. **Go live**: in the admin set **Launch status = Available now** and Publish. Until then checkout returns "Checkout isn't open yet."
+
+Notes: prices, shipping and availability are always read from `data/products.json` on the server, so a customer editing the page can't change what they pay. There is no inventory tracking, no cash-on-delivery, addresses are India-only, and prices are treated as tax-inclusive. Manage orders and customers from the admin panel.
