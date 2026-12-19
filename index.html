@@ -395,6 +395,13 @@ button{font:inherit;color:inherit}
 @media (max-width:900px){.values{grid-template-columns:1fr}}
 .cart{position:fixed;top:0;right:0;bottom:0;z-index:85;width:min(440px,100%);background:#171717;color:#f2eee6;padding:calc(env(safe-area-inset-top,0px) + 32px) 32px 32px;display:flex;flex-direction:column;gap:24px;transform:translateX(100%);transition:transform .48s var(--ease);box-shadow:0 24px 48px -12px rgba(0,0,0,.7)}
 .cart.open{transform:none}
+.search{position:fixed;inset:0;z-index:95;background:#0d0d0d;color:#f2eee6;overflow-y:auto;padding:calc(env(safe-area-inset-top,0px) + 24px) var(--gut) 64px;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.search.open{opacity:1;visibility:visible}
+.search .wrap{display:grid;gap:24px}
+.srow{display:flex;align-items:center;gap:12px;border-bottom:1px solid #707070;padding-bottom:12px}
+.srow input{flex:1;min-width:0;background:none;border:0;outline:0;color:inherit;font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(32px,6vw,72px);line-height:1}
+.srow input::placeholder{color:#5a554c}
+.srow input::-webkit-search-cancel-button{display:none}
 .scrim{position:fixed;inset:0;z-index:84;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .4s}
 .scrim.on{opacity:1;pointer-events:auto}
 
@@ -429,7 +436,7 @@ button{font:inherit;color:inherit}
     </ul>
   </nav>
   <div class="tools">
-    <button class="ib hide-sm" type="button" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4"/></svg></button>
+    <button class="ib" type="button" id="searchBtn" aria-label="Search" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4"/></svg></button>
     <button class="ib hide-sm" type="button" aria-label="Account"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 20c0-4 4-6 8-6s8 2 8 6"/></svg></button>
     <button class="ib" type="button" id="cartBtn" aria-label="Cart, 0 items"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8zM9 8V6a3 3 0 0 1 6 0v2"/></svg></button>
     <button class="ib menu-btn" type="button" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mmenu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -450,6 +457,18 @@ button{font:inherit;color:inherit}
   <div class="foot">
     <p class="meta">India — Mumbai<br>South Africa — Durban<br><a href="https://www.instagram.com/fullydosedindia/" target="_blank" rel="noopener">@fullydosedindia ↗</a></p>
     <img src="img/fully-dosed-mark.webp" alt="" width="72" height="62">
+  </div>
+</div>
+
+<div class="search night" id="search" role="dialog" aria-modal="true" aria-label="Search" aria-hidden="true">
+  <div class="wrap">
+    <div class="srow">
+      <label class="sr" for="sInput">Search products</label>
+      <input id="sInput" type="search" placeholder="Search products" autocomplete="off" spellcheck="false">
+      <button class="ib" type="button" id="sClose" aria-label="Close search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    </div>
+    <p class="meta" id="sCount" role="status" aria-live="polite"></p>
+    <div class="grid" id="sGrid"></div>
   </div>
 </div>
 
@@ -1079,6 +1098,42 @@ formMsg($('#newsForm'),$('#newsEmail'),$('#newsMsg'));
 /* ---------- router ---------- */
 var SECTIONS={shop:'shop',science:'science',performance:'performance',community:'community'};
 var current=null;
+/* ---------- search ---------- */
+var sBox=$('#search'),sInput=$('#sInput'),sGrid=$('#sGrid'),sCount=$('#sCount'),sOpener=null;
+function runSearch(){
+  var q=sInput.value.trim().toLowerCase();
+  if(!q){sGrid.innerHTML='';sCount.textContent='Type a product, flavour or category.';return}
+  var words=q.split(/\s+/);
+  var hit=function(parts){var hay=parts.join(' ').toLowerCase();return words.every(function(w){return hay.indexOf(w)>-1})};
+  var out=[];
+  Object.keys(P).forEach(function(k){var p=P[k];
+    if(hit([p.name,p.kicker,p.category,p.line].concat(p.flavours.map(function(f){return f.name}))))out.push(productCardHTML(p,{newTag:false}))});
+  ((DATA.sections&&DATA.sections.essentials&&DATA.sections.essentials.items)||[]).forEach(function(e){
+    if(e&&e.visible!==false&&hit([e.name,e.category,e.flavour||'',e.tagline||'']))out.push(essentialCardHTML(e))});
+  RANGE.forEach(function(r){if(hit([r.name,r.cat]))out.push(rangeCardHTML(r))});
+  sGrid.innerHTML=out.length?out.join(''):'<p class="body" style="grid-column:1/-1;color:var(--muted)">No products match “'+esc(sInput.value.trim())+'”.</p>';
+  sCount.textContent=out.length?out.length+(out.length===1?' result':' results'):'';
+}
+function openSearch(){
+  closeMenu();sOpener=document.activeElement;
+  sBox.classList.add('open');sBox.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+  runSearch();setTimeout(function(){sInput.focus()},50);
+}
+function closeSearch(){
+  if(!sBox.classList.contains('open'))return;
+  sBox.classList.remove('open');sBox.setAttribute('aria-hidden','true');document.body.style.overflow='';
+  if(sOpener&&sOpener.focus)sOpener.focus();
+}
+$('#searchBtn').addEventListener('click',openSearch);
+$('#sClose').addEventListener('click',closeSearch);
+sInput.addEventListener('input',runSearch);
+sInput.addEventListener('keydown',function(e){if(e.key==='Enter'){var a=sGrid.querySelector('a.pc');if(a){a.click()}}});
+sGrid.addEventListener('click',function(e){if(e.target.closest('a'))setTimeout(closeSearch,0)});
+addEventListener('keydown',function(e){
+  if(e.key==='Escape')closeSearch();
+  else if(e.key==='/'&&!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||'')){e.preventDefault();openSearch()}
+});
+
 function route(){
   var h=(location.hash||'#home').slice(1)||'home', view='home', target=null;
   if(h==='new') view='new';
@@ -1098,7 +1153,7 @@ function route(){
   $$('.nav ul a').forEach(function(a){var on=a.dataset.nav===h||(view==='product'&&a.dataset.nav===(P[h]?'new':'shop'));if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   if(target){var el=document.getElementById(target); if(el) setTimeout(function(){el.scrollIntoView({behavior:reduce?'auto':'smooth'})},30)}
   document.title=({home:'Fully Dosed — Up Your Game',new:'The New Drop — Fully Dosed',story:'Our Story — Fully Dosed',product:(P[h]?P[h].name:(findEss(h)||{}).name||'')+' — Fully Dosed'})[view];
-  closeMenu();
+  closeMenu();closeSearch();
 }
 addEventListener('hashchange',route);
 
