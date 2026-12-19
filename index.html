@@ -437,7 +437,7 @@ button{font:inherit;color:inherit}
   </nav>
   <div class="tools">
     <button class="ib" type="button" id="searchBtn" aria-label="Search" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4"/></svg></button>
-    <button class="ib hide-sm" type="button" aria-label="Account"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 20c0-4 4-6 8-6s8 2 8 6"/></svg></button>
+    <button class="ib" type="button" id="acctBtn" aria-label="Account" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 20c0-4 4-6 8-6s8 2 8 6"/></svg></button>
     <button class="ib" type="button" id="cartBtn" aria-label="Cart, 0 items"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8zM9 8V6a3 3 0 0 1 6 0v2"/></svg></button>
     <button class="ib menu-btn" type="button" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mmenu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
@@ -480,6 +480,17 @@ button{font:inherit;color:inherit}
   </div>
   <p class="body" style="color:#a6a29a">Your cart is empty. The new drop is on its way.</p>
   <a class="btn btn-p" href="#new" data-close-cart>See the new drop <span class="ar" aria-hidden="true">→</span></a>
+</aside>
+
+<aside class="cart" id="acct" role="dialog" aria-label="Account" aria-hidden="true">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <h2 class="d d-h">Your account</h2>
+    <button class="ib" type="button" id="acctClose" aria-label="Close account"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  </div>
+  <p class="body" style="color:#a6a29a">Sign-in and order history open together with the new drop. Leave your email and we’ll tell you the moment accounts are live.</p>
+  <form class="news" id="acctForm" novalidate><label class="sr" for="acctEmail">Email address</label><input id="acctEmail" type="email" placeholder="Email address" autocomplete="email"><button type="submit" aria-label="Notify me">→</button></form>
+  <p class="note" id="acctMsg" role="status" style="color:#a6a29a"></p>
+  <a class="btn btn-s" href="https://fullydosed.in/" target="_blank" rel="noopener">Shop on fullydosed.in <span class="ar" aria-hidden="true">↗</span></a>
 </aside>
 
 <main id="main">
@@ -1153,7 +1164,7 @@ function route(){
   $$('.nav ul a').forEach(function(a){var on=a.dataset.nav===h||(view==='product'&&a.dataset.nav===(P[h]?'new':'shop'));if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   if(target){var el=document.getElementById(target); if(el) setTimeout(function(){el.scrollIntoView({behavior:reduce?'auto':'smooth'})},30)}
   document.title=({home:'Fully Dosed — Up Your Game',new:'The New Drop — Fully Dosed',story:'Our Story — Fully Dosed',product:(P[h]?P[h].name:(findEss(h)||{}).name||'')+' — Fully Dosed'})[view];
-  closeMenu();closeSearch();
+  closeMenu();closeSearch();closeAcct();
 }
 addEventListener('hashchange',route);
 
@@ -1173,12 +1184,16 @@ function openMenu(){mm.classList.add('open');mm.setAttribute('aria-hidden','fals
 function closeMenu(){if(!mm.classList.contains('open'))return;mm.classList.remove('open');mm.setAttribute('aria-hidden','true');$('#menuBtn').setAttribute('aria-expanded','false');document.body.style.overflow=''}
 $('#menuBtn').addEventListener('click',openMenu);$('#menuClose').addEventListener('click',closeMenu);
 $$('#mmenu a').forEach(function(a){a.addEventListener('click',closeMenu)});
-var cart=$('#cart'),scrim=$('#scrim');
-function openCart(){cart.classList.add('open');cart.setAttribute('aria-hidden','false');scrim.classList.add('on');$('#cartClose').focus()}
+var cart=$('#cart'),scrim=$('#scrim'),acct=$('#acct');
+function openAcct(){closeMenu();closeCart();acct.classList.add('open');acct.setAttribute('aria-hidden','false');scrim.classList.add('on');$('#acctEmail').focus()}
+function closeAcct(){if(!acct.classList.contains('open'))return;acct.classList.remove('open');acct.setAttribute('aria-hidden','true');if(!cart.classList.contains('open'))scrim.classList.remove('on')}
+function openCart(){closeAcct();cart.classList.add('open');cart.setAttribute('aria-hidden','false');scrim.classList.add('on');$('#cartClose').focus()}
 function closeCart(){cart.classList.remove('open');cart.setAttribute('aria-hidden','true');scrim.classList.remove('on')}
-$('#cartBtn').addEventListener('click',openCart);$('#cartClose').addEventListener('click',closeCart);scrim.addEventListener('click',closeCart);
+$('#cartBtn').addEventListener('click',openCart);$('#cartClose').addEventListener('click',closeCart);scrim.addEventListener('click',function(){closeCart();closeAcct()});
+$('#acctBtn').addEventListener('click',openAcct);$('#acctClose').addEventListener('click',closeAcct);
+formMsg($('#acctForm'),$('#acctEmail'),$('#acctMsg'));
 $$('[data-close-cart]').forEach(function(a){a.addEventListener('click',closeCart)});
-addEventListener('keydown',function(e){if(e.key==='Escape'){closeMenu();closeCart()}});
+addEventListener('keydown',function(e){if(e.key==='Escape'){closeMenu();closeCart();closeAcct()}});
 
 /* ---------- micro-interactions ---------- */
 var fine=matchMedia('(pointer:fine)').matches;
