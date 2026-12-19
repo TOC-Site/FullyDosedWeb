@@ -83,7 +83,8 @@ a{color:inherit}
 .banner{background:var(--n2);border:1px solid var(--volt);padding:14px 16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:0 0 20px}
 .banner p{margin:0;font-size:13px;color:var(--muted)}
 
-fieldset{border:0;margin:0;padding:0;display:grid;gap:16px}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:16px;min-width:0;grid-template-columns:minmax(0,1fr)}
+fieldset>*{min-width:0}
 legend{padding:0;margin:0 0 4px;font-family:var(--display);font-weight:700;font-size:18px;text-transform:uppercase;letter-spacing:.01em}
 .card{background:var(--n2);border:1px solid var(--n3);padding:20px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -127,6 +128,19 @@ legend{padding:0;margin:0 0 4px;font-family:var(--display);font-weight:700;font-
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(12px);opacity:0;background:var(--volt);color:var(--on-volt);padding:10px 18px;font-family:var(--display);font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:13px;transition:opacity .25s,transform .25s;pointer-events:none;z-index:50}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 
+.ad-side .grp{display:grid;gap:2px;margin-bottom:14px}
+.ad-side .grp-h{font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.1em;color:var(--s7);padding:6px 12px;display:flex;justify-content:space-between;border-left:0}
+.ad-side .grp-h::after{content:"\2013"}
+.ad-side .grp.closed .grp-h::after{content:"+"}
+.ad-side .grp-b{display:grid;gap:2px}
+.ad-side .grp.closed .grp-b{display:none}
+.ad-side .cnt{font-family:var(--mono);font-size:11px;color:var(--muted);margin-left:6px}
+@media (max-width:1100px){.ad-side .grp,.ad-side .grp-b{display:flex;gap:4px;margin:0;align-items:center}.ad-side .grp-h{display:none}.ad-side .grp.closed .grp-b{display:flex}}
+.issue{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--n3);font-size:14px}
+.issue:first-of-type{border-top:0}
+.chg{margin:0;padding-left:18px;display:grid;gap:6px;font-size:14px;color:var(--muted)}
+.range-row.rr{grid-template-columns:1fr 140px 2fr auto}
+@media (max-width:700px){.range-row.rr{grid-template-columns:1fr}}
 .range-row{display:grid;grid-template-columns:1fr 140px 2fr;gap:10px;align-items:end;padding:12px 0;border-top:1px solid var(--n3)}
 .range-row:first-of-type{border-top:0}
 @media (max-width:700px){.range-row{grid-template-columns:1fr}}
@@ -158,6 +172,7 @@ legend{padding:0;margin:0 0 4px;font-family:var(--display);font-weight:700;font-
     <button class="btn btn-ghost" id="resetBtn" type="button">Reset to published</button>
     <button class="btn btn-s" id="copyBtn" type="button">Copy JSON</button>
     <button class="btn btn-s" id="exportBtn" type="button">Export JSON ↓</button>
+    <button class="btn btn-ghost" id="logoutBtn" type="button">Log out</button>
     <button class="btn btn-p" id="publishBtn" type="button">Publish ↑</button>
   </header>
 
@@ -168,12 +183,34 @@ legend{padding:0;margin:0 0 4px;font-family:var(--display);font-weight:700;font-
 
   <div class="ad-shell">
     <nav class="ad-side" aria-label="Admin sections">
-      <button type="button" class="on" data-tab="site">Site status</button>
-      <button type="button" data-tab="iso-hydro">ISO Hydro</button>
-      <button type="button" data-tab="pure-whey">Pure Whey</button>
-      <button type="button" data-tab="range">Existing range</button>
-      <button type="button" data-tab="shop-sections">Shop sections</button>
-      <button type="button" data-tab="help">How this works</button>
+      <div class="grp" data-grp="products">
+        <button type="button" class="grp-h" aria-label="Products group">Products</button>
+        <div class="grp-b">
+          <button type="button" data-tab="iso-hydro">ISO Hydro</button>
+          <button type="button" data-tab="pure-whey">Pure Whey</button>
+          <button type="button" data-tab="essentials">Essentials<span class="cnt" id="cnt-essentials"></span></button>
+          <button type="button" data-tab="range">Existing range<span class="cnt" id="cnt-range"></span></button>
+        </div>
+      </div>
+      <div class="grp" data-grp="shop">
+        <button type="button" class="grp-h" aria-label="Shop page group">Shop page</button>
+        <div class="grp-b">
+          <button type="button" data-tab="shop-sections">Section layout</button>
+        </div>
+      </div>
+      <div class="grp" data-grp="site">
+        <button type="button" class="grp-h" aria-label="Site group">Site</button>
+        <div class="grp-b">
+          <button type="button" data-tab="site">Status &amp; currency</button>
+        </div>
+      </div>
+      <div class="grp" data-grp="publish">
+        <button type="button" class="grp-h" aria-label="Publish group">Publish</button>
+        <div class="grp-b">
+          <button type="button" data-tab="review">Review &amp; publish</button>
+          <button type="button" data-tab="help">How this works</button>
+        </div>
+      </div>
     </nav>
 
     <div class="ad-body">
@@ -217,13 +254,20 @@ legend{padding:0;margin:0 0 4px;font-family:var(--display);font-weight:700;font-
         <!-- SHOP SECTIONS -->
         <section class="tabpanel" data-panel="shop-sections" hidden></section>
 
+        <!-- ESSENTIALS PRODUCTS -->
+        <section class="tabpanel" data-panel="essentials" hidden></section>
+
+        <!-- REVIEW & PUBLISH -->
+        <section class="tabpanel" data-panel="review" hidden></section>
+
         <!-- HELP -->
         <section class="tabpanel" data-panel="help" hidden>
           <fieldset class="card">
             <legend class="d d-s">How this works</legend>
             <p class="hint" style="font-size:14px;color:var(--muted)">This admin panel edits a local draft of <code>data/products.json</code> right here in your browser — nothing you type here is visible on the live site until it's published.</p>
             <ol style="margin:0;padding-left:18px;color:var(--muted);font-size:14px;display:grid;gap:8px">
-              <li>Edit any field. Changes save to this browser automatically (see the status in the top bar) and update the live preview on the right.</li>
+              <li>Use the groups on the left: <b style="color:var(--ink)">Products</b> (ISO Hydro, Pure Whey, Essentials, Existing range), <b style="color:var(--ink)">Shop page</b> (section titles, visibility, Imported Internationals), <b style="color:var(--ink)">Site</b> (status, currency) and <b style="color:var(--ink)">Publish</b> (review and publish). Changes save to this browser automatically and update the live preview on the right.</li>
+              <li><b style="color:var(--ink)">Review &amp; publish</b> lists problems that block publishing (empty names, bad prices or links) and every change since the last publish.</li>
               <li>When you're happy with the changes, click <b style="color:var(--ink)">Publish ↑</b> to make them live immediately — it commits the change and the site updates within seconds, no one else involved.</li>
               <li>If Publish isn't set up yet (it needs a one-time server configuration — see the README), it'll tell you so. Fall back to <b style="color:var(--ink)">Export JSON</b> or <b style="color:var(--ink)">Copy JSON</b> and send that to whoever maintains the site's code instead.</li>
               <li><b style="color:var(--ink)">Reset to published</b> discards your local draft and reloads the currently-live data.</li>
@@ -247,8 +291,12 @@ var PW_HASH = "db8d17f263166f1293e8942d29a41a4bc159a633d9c52b4066f97fbdacf130c8"
 var DRAFT_KEY = "fd_admin_draft";
 var AUTH_KEY = "fd_admin_auth";
 var AUTH_PW_KEY = "fd_admin_pw";
+var TAB_KEY = "fd_admin_tab";
+var LASTPUB_KEY = "fd_admin_lastpub";
 
-var STATE = null, PUBLISHED = null, activeTab = "site", previewSize = "2lb";
+var STATE = null, PUBLISHED = null, activeTab = "iso-hydro", previewSize = "2lb";
+var HOLD_SAVE = false, HELD_EDITS = false, STORAGE_OK = true, SAVE_PENDING = false, PUBLISHING = false;
+try{ activeTab = sessionStorage.getItem(TAB_KEY) || activeTab; }catch(e){}
 
 /* ---------- gate ---------- */
 function sha256(text){
@@ -273,24 +321,64 @@ function unlock(){
 try{ if(sessionStorage.getItem(AUTH_KEY)==="1") unlock(); }catch(e){}
 
 /* ---------- data load ---------- */
+function normalize(d){
+  d = d || {};
+  if(typeof d.status!=="string") d.status = "coming-soon";
+  if(typeof d.currency!=="string") d.currency = "\u20B9";
+  d.products = d.products || {};
+  if(!Array.isArray(d.range)) d.range = [];
+  d.sections = d.sections || {};
+  ["importedInternationals","essentials"].forEach(function(k){
+    var sec = d.sections[k] = d.sections[k] || {};
+    if(typeof sec.title!=="string") sec.title = k==="essentials" ? "Essentials" : "Imported Internationals";
+    if(typeof sec.visible!=="boolean") sec.visible = true;
+    if(!Array.isArray(sec.items)) sec.items = [];
+  });
+  var seen = {};
+  d.sections.essentials.items.forEach(function(e,i){
+    if(!e.id || seen[e.id]) e.id = uniqueEssId()+i;
+    seen[e.id] = 1;
+    if(typeof e.visible!=="boolean") e.visible = true;
+  });
+  var rseen = {};
+  d.range.forEach(function(r,i){
+    if(!r.id || rseen[r.id]) r.id = "range-"+Date.now().toString(36)+i;
+    rseen[r.id] = 1;
+  });
+  return d;
+}
 function boot(){
-  fetch("data/products.json?v="+Date.now()).then(function(r){return r.json()}).then(function(published){
+  fetch("data/products.json?v="+Date.now()).then(function(r){
+    if(!r.ok) throw new Error("HTTP "+r.status);
+    return r.json();
+  }).then(function(published){
+    published = normalize(published);
+    var note = "";
+    try{
+      var lp = JSON.parse(localStorage.getItem(LASTPUB_KEY)||"null");
+      if(lp && lp.data){
+        var lpData = normalize(clone(lp.data));
+        if(JSON.stringify(lpData)===JSON.stringify(published)) localStorage.removeItem(LASTPUB_KEY);
+        else if(Date.now()-lp.at < 30*60*1000){ published = lpData; note = "Your last publish is still going live — showing it as the published version."; }
+      }
+    }catch(e){}
     PUBLISHED = published;
     var draft = null;
     try{ var raw = localStorage.getItem(DRAFT_KEY); draft = raw?JSON.parse(raw):null; }catch(e){}
-    if(draft && draft.data && JSON.stringify(draft.data)!==JSON.stringify(published)){
+    STATE = clone(published);
+    if(draft && draft.data && JSON.stringify(normalize(clone(draft.data)))!==JSON.stringify(published)){
+      HOLD_SAVE = true;
       document.getElementById("draftTime").textContent = new Date(draft.savedAt).toLocaleString();
       document.getElementById("draftBanner").hidden = false;
-      document.getElementById("restoreBtn").onclick = function(){ STATE = draft.data; document.getElementById("draftBanner").hidden = true; renderAll(); };
-      document.getElementById("discardBtn").onclick = function(){ try{localStorage.removeItem(DRAFT_KEY)}catch(e){} STATE = clone(published); document.getElementById("draftBanner").hidden = true; renderAll(); };
-      STATE = clone(published);
-    } else {
-      STATE = clone(published);
+      document.getElementById("restoreBtn").onclick = function(){ STATE = normalize(clone(draft.data)); HOLD_SAVE = false; HELD_EDITS = false; document.getElementById("draftBanner").hidden = true; renderAll(); saveNow(); };
+      document.getElementById("discardBtn").onclick = function(){ try{localStorage.removeItem(DRAFT_KEY)}catch(e){} STATE = clone(published); HOLD_SAVE = false; HELD_EDITS = false; document.getElementById("draftBanner").hidden = true; renderAll(); };
     }
     renderAll();
+    if(note) toast(note, true);
   }).catch(function(e){
     console.error(e);
-    document.getElementById("adMain").innerHTML = '<p class="hint">Could not load data/products.json — is it next to admin.html?</p>';
+    document.getElementById("adMain").innerHTML = '<fieldset class="card"><legend class="d d-s">Could not load data</legend><p class="hint">Could not load data/products.json ('+esc(e.message||e)+'). Check your connection.</p><div><button class="btn btn-p" type="button" id="retryBtn">Retry</button></div></fieldset>';
+    document.getElementById("retryBtn").onclick = boot;
   });
 }
 function clone(o){ return JSON.parse(JSON.stringify(o)); }
@@ -314,13 +402,21 @@ function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,function(c){retur
 function fmtPrice(size,cur){ return (size&&size.price!=null&&size.price!=="")?cur+Number(size.price).toLocaleString("en-IN"):"Price at launch"; }
 
 /* ---------- tabs ---------- */
+function setTab(name){
+  if(!document.querySelector('.ad-side button[data-tab="'+name+'"]')) name = "iso-hydro";
+  activeTab = name;
+  document.querySelectorAll(".ad-side button[data-tab]").forEach(function(x){x.classList.toggle("on",x.dataset.tab===name)});
+  document.querySelectorAll("section[data-panel]").forEach(function(p){p.hidden = p.dataset.panel!==name});
+  var g = document.querySelector('.ad-side button[data-tab="'+name+'"]').closest(".grp");
+  if(g) g.classList.remove("closed");
+  try{ sessionStorage.setItem(TAB_KEY,name); }catch(e){}
+  if(STATE){ if(name==="review") renderReview(); renderPreview(); }
+}
 document.querySelectorAll(".ad-side button[data-tab]").forEach(function(b){
-  b.addEventListener("click", function(){
-    activeTab = b.dataset.tab;
-    document.querySelectorAll(".ad-side button[data-tab]").forEach(function(x){x.classList.toggle("on",x===b)});
-    document.querySelectorAll("section[data-panel]").forEach(function(p){p.hidden = p.dataset.panel!==activeTab});
-    renderPreview();
-  });
+  b.addEventListener("click", function(){ setTab(b.dataset.tab); });
+});
+document.querySelectorAll(".ad-side .grp-h").forEach(function(h){
+  h.addEventListener("click", function(){ h.closest(".grp").classList.toggle("closed"); });
 });
 
 /* ---------- product form template ---------- */
@@ -411,13 +507,21 @@ function checkbox_(label,path,checked,size){
   var id = "cb-"+path.replace(/[^a-z0-9]/gi,"-");
   return '<div class="field-row"><input type="checkbox" id="'+id+'" data-path="'+path+'" data-type="checkbox"'+(checked?" checked":"")+' style="width:'+size+'px;height:'+size+'px"><label for="'+id+'" style="text-transform:none;font-size:14px;color:var(--ink)">'+esc(label)+'</label></div>';
 }
+function uniqueEssId(){ return "ess-"+Date.now().toString(36)+Math.random().toString(36).slice(2,5); }
+function newEssential(){ return {id:uniqueEssId(), name:"New product", category:"", price:null, url:"", visible:true, image:""}; }
+var ESS_OPEN = {}, ESS_FILTER = "";
+document.addEventListener("toggle", function(ev){
+  var d = ev.target;
+  if(d && d.dataset && d.dataset.essId) ESS_OPEN[d.dataset.essId] = d.open;
+}, true);
+
 function shopSectionsFormHTML(){
   var ii = STATE.sections.importedInternationals, es = STATE.sections.essentials;
   var included = ii.items||[];
   var candidates = eligibleImportedCandidates().filter(function(c){
     return !included.some(function(it){ return it.type===c.type && it.id===c.id; });
   });
-  var out = "";
+  var out = '<p class="hint" style="margin:0">On the shop page these sections appear in this order: <b style="color:var(--ink)">Imported Internationals</b>, then <b style="color:var(--ink)">Essentials</b>.</p>';
 
   out += '<fieldset class="card"><legend class="d d-s">Imported Internationals</legend>';
   out += '<div class="grid2">'+field_("Section title","sections.importedInternationals.title",ii.title)+
@@ -443,64 +547,187 @@ function shopSectionsFormHTML(){
     : '<p class="hint">Every existing product is already in this section.</p>';
   out += '</fieldset>';
 
-  var items = es.items||[];
+  var shown = (es.items||[]).filter(function(e){return e.visible!==false}).length;
   out += '<fieldset class="card"><legend class="d d-s">Essentials</legend>';
   out += '<div class="grid2">'+field_("Section title","sections.essentials.title",es.title)+
     '<div class="field"><label>&nbsp;</label>'+checkbox_("Show this section on the site","sections.essentials.visible",es.visible!==false)+'</div></div>';
-  out += '<p class="hint" style="margin:8px 0 0">A separate product list for items that aren’t ISO Hydro, Pure Whey or the existing range. Add entries below as that product data comes in.</p>';
-
-  out += '<div style="margin-top:16px;display:grid;gap:16px">'+items.map(function(e,i){
-    var thumb = e.image ? '<img src="'+img(e.image+"-card")+'" alt="" style="width:32px;height:40px;object-fit:contain;background:var(--n0)">' : '';
-    var P_ = "sections.essentials.items."+i+".";
-    var row = '<details class="size-card" data-ess-id="'+esc(e.id)+'"'+(ESS_OPEN[e.id]?" open":"")+'><summary style="cursor:pointer;display:flex;align-items:center;gap:10px;margin-bottom:8px">'+thumb+
-      '<span class="label" style="margin:0">'+(i+1)+'. '+esc(e.name||"Untitled")+(e.visible===false?" (hidden)":"")+'</span></summary>'+
-      '<div class="field-row" style="justify-content:flex-end;margin-bottom:8px"><div class="field-row">'+
-        '<button type="button" class="btn btn-ghost" data-action="essential-up" data-index="'+i+'"'+(i===0?" disabled":"")+' aria-label="Move up">↑</button>'+
-        '<button type="button" class="btn btn-ghost" data-action="essential-down" data-index="'+i+'"'+(i===items.length-1?" disabled":"")+' aria-label="Move down">↓</button>'+
-        '<button type="button" class="btn btn-s" data-action="essential-remove" data-index="'+i+'">Remove</button>'+
-      '</div></div>';
-    row += '<div class="grid2">'+
-      field_("Name",P_+"name",e.name)+
-      field_("Category / series",P_+"category",e.category)+
-      field_("Flavour",P_+"flavour",e.flavour||"")+
-      field_("Net weight (e.g. 1 kg)",P_+"netWeight",e.netWeight||"")+
-      field_("Servings",P_+"servings",e.servings==null?"":e.servings,"number")+
-      field_("Serving size (e.g. 1 scoop (33 g))",P_+"servingSize",e.servingSize||"")+
-      field_("Price (blank = ‘Price at launch’)",P_+"price",e.price==null?"":e.price,"number")+
-      field_("Buy link (blank = ‘Notify me’ on the product page)",P_+"url",e.url||"")+
-      field_("Photo file (img/NAME.webp, without extension)",P_+"image",e.image||"")+
-      field_("Highlight tags (comma separated)",P_+"highlights",(e.highlights||[]).join(", "),"tags")+
-      '</div>';
-    row += textarea_("Tagline (shown under the name)",P_+"tagline",e.tagline||"");
-    row += textarea_("About / description",P_+"description",e.description||"");
-    row += textarea_("Ingredients",P_+"ingredients",e.ingredients||"");
-    row += textarea_("How to use",P_+"usage",e.usage||"");
-    row += '<p class="label" style="margin-top:12px">Nutrition table</p>';
-    row += (e.nutrition||[]).map(function(r,j){
-      return '<div class="range-row" style="grid-template-columns:1fr 1fr auto;align-items:end">'+
-        field_("Label",P_+"nutrition."+j+".label",r.label)+field_("Amount",P_+"nutrition."+j+".value",r.value)+
-        '<button type="button" class="btn btn-s" data-action="essential-nut-remove" data-index="'+i+'" data-row="'+j+'">Remove</button></div>';
-    }).join("");
-    row += '<div style="margin:8px 0 12px"><button type="button" class="btn btn-s" data-action="essential-nut-add" data-index="'+i+'">+ Add nutrition row</button></div>';
-    row += checkbox_("Visible on the site",P_+"visible",e.visible!==false,16);
-    row += '</details>';
-    return row;
-  }).join("")+'</div>';
-  if(!items.length) out += '<p class="hint" style="margin-top:12px">No essentials added yet.</p>';
-  out += '<div style="margin-top:16px"><button type="button" class="btn btn-p" data-action="essential-add">+ Add essential product</button></div>';
+  out += '<p class="hint" style="margin:8px 0 12px">'+shown+' of '+(es.items||[]).length+' essentials products are visible. Add, edit and reorder them in Products → Essentials.</p>';
+  out += '<div><button type="button" class="btn btn-s" data-action="goto-tab" data-tab="essentials">Manage essentials products →</button></div>';
   out += '</fieldset>';
-
   return out;
 }
-var ESS_OPEN = {};
-document.addEventListener("toggle", function(ev){
-  var d = ev.target;
-  if(d && d.dataset && d.dataset.essId) ESS_OPEN[d.dataset.essId] = d.open;
-}, true);
+
+function essentialItemHTML(e,i,total){
+  var P_ = "sections.essentials.items."+i+".";
+  var thumb = e.image ? '<img src="'+img(e.image+"-card")+'" alt="" style="width:32px;height:40px;object-fit:contain;background:var(--n0)">' : '<span style="width:32px;height:40px;background:var(--n0);display:inline-block"></span>';
+  var row = '<details class="size-card" data-ess-id="'+esc(e.id)+'"'+(ESS_OPEN[e.id]?" open":"")+'><summary style="cursor:pointer;display:flex;align-items:center;gap:10px;margin-bottom:8px">'+thumb+
+    '<span class="label" style="margin:0"><span class="ess-num">'+(i+1)+'</span>. <span class="ess-title">'+esc(e.name||"Untitled")+'</span>'+(e.visible===false?" (hidden)":"")+(e.price==null?'':' · '+esc(STATE.currency)+esc(e.price))+'</span></summary>'+
+    '<div class="field-row" style="justify-content:flex-end;margin-bottom:8px"><div class="field-row">'+
+      '<button type="button" class="btn btn-ghost" data-action="essential-up" data-index="'+i+'"'+(i===0?" disabled":"")+' aria-label="Move up">↑</button>'+
+      '<button type="button" class="btn btn-ghost" data-action="essential-down" data-index="'+i+'"'+(i===total-1?" disabled":"")+' aria-label="Move down">↓</button>'+
+      '<button type="button" class="btn btn-s" data-action="essential-duplicate" data-index="'+i+'">Duplicate</button>'+
+      '<button type="button" class="btn btn-s" data-action="essential-remove" data-index="'+i+'">Remove</button>'+
+    '</div></div>';
+  row += '<div class="grid2">'+
+    field_("Name",P_+"name",e.name)+
+    field_("Category / series",P_+"category",e.category)+
+    field_("Flavour",P_+"flavour",e.flavour||"")+
+    field_("Net weight (e.g. 1 kg)",P_+"netWeight",e.netWeight||"")+
+    field_("Servings",P_+"servings",e.servings==null?"":e.servings,"number")+
+    field_("Serving size (e.g. 1 scoop (33 g))",P_+"servingSize",e.servingSize||"")+
+    field_("Price (blank = ‘Price at launch’)",P_+"price",e.price==null?"":e.price,"number")+
+    field_("Buy link (blank = ‘Notify me’ on the product page)",P_+"url",e.url||"")+
+    field_("Photo file (img/NAME.webp, without extension)",P_+"image",e.image||"")+
+    field_("Highlight tags (comma separated)",P_+"highlights",(e.highlights||[]).join(", "),"tags")+
+    '</div>';
+  row += textarea_("Tagline (shown under the name)",P_+"tagline",e.tagline||"");
+  row += textarea_("About / description",P_+"description",e.description||"");
+  row += textarea_("Ingredients",P_+"ingredients",e.ingredients||"");
+  row += textarea_("How to use",P_+"usage",e.usage||"");
+  row += '<p class="label" style="margin-top:12px">Nutrition table</p>';
+  row += (e.nutrition||[]).map(function(r,j){
+    return '<div class="range-row" style="grid-template-columns:1fr 1fr auto;align-items:end">'+
+      field_("Label",P_+"nutrition."+j+".label",r.label)+field_("Amount",P_+"nutrition."+j+".value",r.value)+
+      '<button type="button" class="btn btn-s" data-action="essential-nut-remove" data-index="'+i+'" data-row="'+j+'">Remove</button></div>';
+  }).join("");
+  row += '<div style="margin:8px 0 12px"><button type="button" class="btn btn-s" data-action="essential-nut-add" data-index="'+i+'">+ Add nutrition row</button></div>';
+  row += checkbox_("Visible on the site",P_+"visible",e.visible!==false,16);
+  row += '</details>';
+  return row;
+}
+function essentialsFormHTML(){
+  var items = STATE.sections.essentials.items||[];
+  var out = '<fieldset class="card"><legend class="d d-s">Essentials products</legend>';
+  out += '<div class="field-row" style="flex-wrap:wrap;align-items:flex-end;gap:10px">'+
+    '<div class="field" style="flex:1;min-width:200px"><label for="essSearch">Search</label><input type="text" id="essSearch" placeholder="Name, category or flavour" value="'+esc(ESS_FILTER)+'"></div>'+
+    '<div class="field-row" style="flex-wrap:wrap"><button type="button" class="btn btn-s" data-action="essential-expand">Expand all</button>'+
+    '<button type="button" class="btn btn-s" data-action="essential-collapse">Collapse all</button>'+
+    '<button type="button" class="btn btn-p" data-action="essential-add">+ Add product</button></div></div>';
+  out += '<p class="hint" id="essCount" style="margin:8px 0 0"></p>';
+  out += '<div style="margin-top:8px;display:grid;gap:16px">'+items.map(function(e,i){ return essentialItemHTML(e,i,items.length); }).join("")+'</div>';
+  if(!items.length) out += '<p class="hint" style="margin-top:12px">No essentials added yet.</p>';
+  out += '</fieldset>';
+  return out;
+}
+function applyEssFilter(){
+  var q = ESS_FILTER.trim().toLowerCase(), shown = 0, items = STATE.sections.essentials.items||[];
+  document.querySelectorAll("details[data-ess-id]").forEach(function(d){
+    var e = items.filter(function(x){return x.id===d.dataset.essId})[0] || {};
+    var ok = !q || [e.name,e.category,e.flavour].join(" ").toLowerCase().indexOf(q)>-1;
+    d.hidden = !ok; if(ok) shown++;
+  });
+  var c = document.getElementById("essCount");
+  if(c) c.textContent = q ? shown+" of "+items.length+" products match" : items.length+" products";
+}
+function updateCounts(){
+  var a = document.getElementById("cnt-essentials"), b = document.getElementById("cnt-range");
+  if(a) a.textContent = STATE.sections.essentials.items.length;
+  if(b) b.textContent = STATE.range.length;
+}
 function refreshShopSectionsPanel(){
   document.querySelector('section[data-panel="shop-sections"]').innerHTML = shopSectionsFormHTML();
+  document.querySelector('section[data-panel="essentials"]').innerHTML = essentialsFormHTML();
+  applyEssFilter();
+  updateCounts();
   renderPreview();
   scheduleSave();
+}
+
+/* ---------- validation, change summary, review tab ---------- */
+function validate(d){
+  var errs = [], warns = [];
+  if(!d.currency) errs.push("Currency symbol is empty (Site → Status & currency).");
+  Object.keys(d.products).forEach(function(k){
+    var p = d.products[k];
+    if(!p.name || !String(p.name).trim()) errs.push(k+": product name is empty.");
+    (p.sizes||[]).forEach(function(z){
+      if(z.price!=null && (isNaN(z.price) || z.price<0)) errs.push((p.name||k)+" "+z.label+": price is not a valid number.");
+      else if(z.price==null) warns.push((p.name||k)+" "+z.label+": no price (shows ‘Price at launch’).");
+    });
+  });
+  var ids = {}, noPrice = 0, noPhoto = 0;
+  d.sections.essentials.items.forEach(function(e,i){
+    var n = (e.name&&e.name.trim()) ? e.name : "Essentials item "+(i+1);
+    if(!e.name || !e.name.trim()) errs.push("Essentials item "+(i+1)+": name is empty.");
+    if(ids[e.id]) errs.push(n+": duplicate product id ‘"+e.id+"’."); ids[e.id] = 1;
+    if(e.price!=null && (isNaN(e.price) || e.price<0)) errs.push(n+": price is not a valid number.");
+    if(e.url && !/^https?:\/\//i.test(e.url)) errs.push(n+": buy link must start with http:// or https://.");
+    if(e.visible!==false){ if(e.price==null) noPrice++; if(!e.image) noPhoto++; }
+  });
+  if(noPrice) warns.push(noPrice+" visible essentials product"+(noPrice>1?"s have":" has")+" no price (shows ‘Price at launch’).");
+  if(noPhoto) warns.push(noPhoto+" visible essentials product"+(noPhoto>1?"s have":" has")+" no photo.");
+  d.range.forEach(function(r,i){
+    var n = r.name || "Existing range item "+(i+1);
+    if(!r.name || !r.name.trim()) errs.push("Existing range item "+(i+1)+": name is empty.");
+    if(!r.url || !/^https?:\/\//i.test(r.url)) errs.push(n+": URL must start with http:// or https://.");
+  });
+  (d.sections.importedInternationals.items||[]).forEach(function(ref){
+    var ok = ref.type==="product" ? !!d.products[ref.id] : d.range.some(function(r){return r.id===ref.id});
+    if(!ok) warns.push("Imported Internationals references a product that no longer exists (it is skipped on the site).");
+  });
+  ["importedInternationals","essentials"].forEach(function(k){
+    var sec = d.sections[k];
+    if(sec.visible!==false && !sec.title.trim()) errs.push("The ‘"+k+"’ section is shown but its title is empty.");
+  });
+  return {errs:errs, warns:warns};
+}
+function diffSummary(a,b){
+  var out = [], money = function(v){ return v==null?"no price":b.currency+Number(v).toLocaleString("en-IN"); };
+  if(a.status!==b.status) out.push("Launch status: "+a.status+" → "+b.status);
+  if(a.currency!==b.currency) out.push("Currency: "+a.currency+" → "+b.currency);
+  Object.keys(b.products).forEach(function(k){
+    var pa = a.products[k], pb = b.products[k];
+    if(!pa){ out.push("New product: "+pb.name); return; }
+    pb.sizes.forEach(function(z,i){
+      var za = pa.sizes[i];
+      if(za && za.price!==z.price) out.push(pb.name+" "+z.label+" price: "+money(za.price)+" → "+money(z.price));
+    });
+    var ca = clone(pa), cb = clone(pb);
+    ca.sizes.forEach(function(z){ delete z.price; }); cb.sizes.forEach(function(z){ delete z.price; });
+    if(JSON.stringify(ca)!==JSON.stringify(cb)) out.push(pb.name+": details edited");
+  });
+  var ea = a.sections.essentials.items, eb = b.sections.essentials.items;
+  var amap = {}; ea.forEach(function(e){ amap[e.id]=e; });
+  var bids = {}; eb.forEach(function(e){ bids[e.id]=1; });
+  eb.forEach(function(e){
+    var o = amap[e.id];
+    if(!o){ out.push("Essentials: added “"+(e.name||"unnamed")+"”"); return; }
+    if(o.price!==e.price) out.push("Essentials “"+e.name+"” price: "+money(o.price)+" → "+money(e.price));
+    var x = clone(o), y = clone(e); delete x.price; delete y.price;
+    if(JSON.stringify(x)!==JSON.stringify(y)) out.push("Essentials “"+e.name+"”: details edited");
+  });
+  ea.forEach(function(e){ if(!bids[e.id]) out.push("Essentials: removed “"+e.name+"”"); });
+  var sa = ea.filter(function(e){return bids[e.id]}).map(function(e){return e.id}).join();
+  var sb = eb.filter(function(e){return amap[e.id]}).map(function(e){return e.id}).join();
+  if(sa!==sb) out.push("Essentials: order changed");
+  ["importedInternationals","essentials"].forEach(function(k){
+    var x = a.sections[k], y = b.sections[k], nm = k==="essentials"?"Essentials":"Imported Internationals";
+    if(x.title!==y.title) out.push(nm+" title: “"+x.title+"” → “"+y.title+"”");
+    if((x.visible!==false)!==(y.visible!==false)) out.push(nm+" section: "+(y.visible!==false?"now shown":"now hidden"));
+  });
+  if(JSON.stringify(a.sections.importedInternationals.items)!==JSON.stringify(b.sections.importedInternationals.items)) out.push("Imported Internationals: products changed");
+  if(JSON.stringify(a.range)!==JSON.stringify(b.range)) out.push("Existing range: changed ("+a.range.length+" → "+b.range.length+" products)");
+  return out;
+}
+function renderReview(){
+  var panel = document.querySelector('section[data-panel="review"]');
+  var v = validate(STATE), ch = diffSummary(PUBLISHED, STATE);
+  var out = '<fieldset class="card"><legend class="d d-s">Checks before publishing</legend>';
+  if(!v.errs.length && !v.warns.length) out += '<p class="hint" style="font-size:14px;margin:0">No problems found.</p>';
+  v.errs.forEach(function(m){ out += '<div class="issue"><span class="tag tag-warn">Fix</span><span>'+esc(m)+'</span></div>'; });
+  v.warns.forEach(function(m){ out += '<div class="issue"><span class="tag tag-o">Note</span><span style="color:var(--muted)">'+esc(m)+'</span></div>'; });
+  out += '<p class="hint" style="margin:8px 0 0">Items marked “Fix” block publishing. Notes are allowed.</p></fieldset>';
+  out += '<fieldset class="card"><legend class="d d-s">Changes since last publish</legend>';
+  out += ch.length ? '<ul class="chg">'+ch.map(function(m){return '<li>'+esc(m)+'</li>'}).join("")+'</ul>' : '<p class="hint" style="font-size:14px;margin:0">No changes — the draft matches the published site.</p>';
+  out += '</fieldset>';
+  out += '<fieldset class="card"><legend class="d d-s">Publish &amp; backup</legend>'+
+    '<div style="display:flex;gap:10px;flex-wrap:wrap">'+
+    '<button type="button" class="btn btn-p" data-action="publish">Publish ↑</button>'+
+    '<button type="button" class="btn btn-s" data-action="export">Export JSON ↓</button>'+
+    '<button type="button" class="btn btn-s" data-action="import">Import JSON ↑</button>'+
+    '<input type="file" id="importFile" accept="application/json,.json" hidden></div>'+
+    '<p class="hint" style="margin:8px 0 0">Every publish is a commit in the GitHub repo, so any earlier version can be recovered from its history. Import loads a previously exported file into your draft (it is not live until you publish).</p></fieldset>';
+  panel.innerHTML = out;
 }
 
 /* ---------- render ---------- */
@@ -512,22 +739,26 @@ function renderAll(){
   });
   renderRange();
   document.querySelector('section[data-panel="shop-sections"]').innerHTML = shopSectionsFormHTML();
-  document.querySelectorAll("section[data-panel]").forEach(function(p){p.hidden = p.dataset.panel!==activeTab});
-  renderPreview();
+  document.querySelector('section[data-panel="essentials"]').innerHTML = essentialsFormHTML();
+  applyEssFilter();
+  updateCounts();
+  setTab(activeTab);
   updateSaveStatus();
 }
 function renderRange(){
-  document.getElementById("rangeRows").innerHTML = STATE.range.map(function(r,i){
-    return '<div class="range-row">'+
+  var rows = document.getElementById("rangeRows");
+  rows.innerHTML = (STATE.range.length ? "" : '<p class="hint">No existing-range products. Add one below.</p>') + STATE.range.map(function(r,i){
+    return '<div class="range-row rr">'+
       '<div class="field"><label>Name</label><input type="text" data-path="range.'+i+'.name" value="'+esc(r.name)+'"></div>'+
       '<div class="field"><label>Category</label><select data-path="range.'+i+'.cat"><option value="protein"'+(r.cat==='protein'?' selected':'')+'>Protein</option><option value="performance"'+(r.cat==='performance'?' selected':'')+'>Performance</option></select></div>'+
       '<div class="field"><label>URL</label><input type="text" data-path="range.'+i+'.url" value="'+esc(r.url)+'"></div>'+
+      '<button type="button" class="btn btn-s" data-action="range-remove" data-index="'+i+'">Remove</button>'+
       '</div>';
-  }).join("");
+  }).join("") + '<div style="margin-top:12px"><button type="button" class="btn btn-p" data-action="range-add">+ Add range product</button></div>';
 }
 function renderPreview(){
   var prev = document.getElementById("preview");
-  if(activeTab==="shop-sections"){
+  if(activeTab==="shop-sections" || activeTab==="essentials"){
     var ii = STATE.sections.importedInternationals, es = STATE.sections.essentials;
     function listOf(arr,resolver){
       return arr.length ? '<ul style="margin:0;padding-left:18px;display:grid;gap:4px;font-size:13px;color:var(--muted)">'+arr.map(function(it){return '<li>'+esc(resolver(it))+'</li>'}).join("")+'</ul>' : '<p class="hint">Nothing here yet.</p>';
@@ -591,21 +822,38 @@ document.getElementById("adMain").addEventListener("input", function(e){
     var hintEl = document.getElementById("priceSaved-"+pm[1]);
     if(hintEl){ hintEl.textContent = "Price saves to your draft as you type — click to confirm."; hintEl.style.color = ""; }
   }
+  var nm = /^sections\.essentials\.items\.(\d+)\.name$/.exec(path);
+  if(nm){
+    var sum = document.querySelectorAll("details[data-ess-id] .ess-title")[+nm[1]];
+    if(sum) sum.textContent = t.value || "Untitled";
+  }
   renderPreview();
   scheduleSave();
+});
+document.getElementById("adMain").addEventListener("input", function(e){
+  if(e.target.id==="essSearch"){ ESS_FILTER = e.target.value; applyEssFilter(); }
 });
 
 /* ---------- save / export ---------- */
 var saveTimer;
 function scheduleSave(){
   clearTimeout(saveTimer);
+  if(HOLD_SAVE){ HELD_EDITS = true; return; }
+  SAVE_PENDING = true;
   saveTimer = setTimeout(saveNow, 400);
 }
 function saveNow(){
   clearTimeout(saveTimer);
-  try{ localStorage.setItem(DRAFT_KEY, JSON.stringify({savedAt:new Date().toISOString(), data:STATE})); }catch(e){}
+  SAVE_PENDING = false;
+  if(HOLD_SAVE) return;
+  try{ localStorage.setItem(DRAFT_KEY, JSON.stringify({savedAt:new Date().toISOString(), data:STATE})); STORAGE_OK = true; }
+  catch(e){ STORAGE_OK = false; }
   updateSaveStatus();
 }
+window.addEventListener("beforeunload", function(e){
+  var dirty = PUBLISHED && STATE && JSON.stringify(STATE)!==JSON.stringify(PUBLISHED);
+  if(SAVE_PENDING || HELD_EDITS || (!STORAGE_OK && dirty)){ e.preventDefault(); e.returnValue = ""; }
+});
 document.getElementById("adMain").addEventListener("click", function(e){
   var btn = e.target.closest('[data-action="save-pricing"]');
   if(!btn) return;
@@ -617,7 +865,37 @@ document.getElementById("adMain").addEventListener("click", function(e){
 document.getElementById("adMain").addEventListener("click", function(e){
   var t = e.target;
   var b;
-  if((b = t.closest('[data-action="imported-add"]'))){
+  if((b = t.closest('[data-action="goto-tab"]'))){
+    setTab(b.dataset.tab);
+  } else if((b = t.closest('[data-action="publish"]'))){
+    startPublish();
+  } else if((b = t.closest('[data-action="export"]'))){
+    exportJSON();
+  } else if((b = t.closest('[data-action="import"]'))){
+    document.getElementById("importFile").click();
+  } else if((b = t.closest('[data-action="essential-expand"]'))){
+    STATE.sections.essentials.items.forEach(function(e){ ESS_OPEN[e.id] = true; });
+    document.querySelectorAll("details[data-ess-id]").forEach(function(d){ d.open = true; });
+  } else if((b = t.closest('[data-action="essential-collapse"]'))){
+    ESS_OPEN = {};
+    document.querySelectorAll("details[data-ess-id]").forEach(function(d){ d.open = false; });
+  } else if((b = t.closest('[data-action="essential-duplicate"]'))){
+    var src = STATE.sections.essentials.items[+b.dataset.index];
+    var cp = clone(src); cp.id = uniqueEssId(); cp.name = (src.name||"Product")+" (copy)";
+    STATE.sections.essentials.items.splice(+b.dataset.index+1, 0, cp);
+    ESS_OPEN[cp.id] = true;
+    refreshShopSectionsPanel();
+    var cel = document.querySelector('details[data-ess-id="'+cp.id+'"]'); if(cel) cel.scrollIntoView({block:"center"});
+  } else if((b = t.closest('[data-action="range-add"]'))){
+    STATE.range.push({id:"range-"+Date.now().toString(36), name:"New product", cat:"protein", url:""});
+    renderRange(); updateCounts(); renderPreview(); scheduleSave();
+  } else if((b = t.closest('[data-action="range-remove"]'))){
+    var rm = STATE.range[+b.dataset.index];
+    if(!confirm("Remove “"+(rm.name||"this product")+"” from the existing range?")) return;
+    STATE.range.splice(+b.dataset.index,1);
+    STATE.sections.importedInternationals.items = STATE.sections.importedInternationals.items.filter(function(it){ return !(it.type==="range" && it.id===rm.id); });
+    renderRange(); refreshShopSectionsPanel();
+  } else if((b = t.closest('[data-action="imported-add"]'))){
     STATE.sections.importedInternationals.items.push({type:b.dataset.refType, id:b.dataset.refId});
     refreshShopSectionsPanel();
   } else if((b = t.closest('[data-action="imported-remove"]'))){
@@ -630,8 +908,11 @@ document.getElementById("adMain").addEventListener("click", function(e){
     moveItem(STATE.sections.importedInternationals.items, +b.dataset.index, 1);
     refreshShopSectionsPanel();
   } else if((b = t.closest('[data-action="essential-add"]'))){
-    STATE.sections.essentials.items.push({id:"ess-"+Date.now().toString(36), name:"New product", category:"", price:null, url:"", visible:true});
+    var ne = newEssential();
+    STATE.sections.essentials.items.push(ne);
+    ESS_OPEN[ne.id] = true; ESS_FILTER = "";
     refreshShopSectionsPanel();
+    var nel = document.querySelector('details[data-ess-id="'+ne.id+'"]'); if(nel) nel.scrollIntoView({block:"center"});
   } else if((b = t.closest('[data-action="essential-nut-add"]'))){
     var it = STATE.sections.essentials.items[+b.dataset.index];
     (it.nutrition = it.nutrition||[]).push({label:"", value:""});
@@ -643,6 +924,8 @@ document.getElementById("adMain").addEventListener("click", function(e){
     ESS_OPEN[it2.id] = true;
     refreshShopSectionsPanel();
   } else if((b = t.closest('[data-action="essential-remove"]'))){
+    var rem = STATE.sections.essentials.items[+b.dataset.index];
+    if(!confirm("Remove “"+(rem.name||"this product")+"” from Essentials?")) return;
     STATE.sections.essentials.items.splice(+b.dataset.index,1);
     refreshShopSectionsPanel();
   } else if((b = t.closest('[data-action="essential-up"]'))){
@@ -657,18 +940,26 @@ function updateSaveStatus(){
   var el = document.getElementById("saveStatus");
   var dirty = PUBLISHED && JSON.stringify(STATE)!==JSON.stringify(PUBLISHED);
   var raw = null; try{ raw = localStorage.getItem(DRAFT_KEY); }catch(e){}
-  var savedAt = raw ? JSON.parse(raw).savedAt : null;
+  var savedAt = null; try{ savedAt = raw ? JSON.parse(raw).savedAt : null; }catch(e){}
+  var v = validate(STATE);
   el.innerHTML = (dirty ? '<span class="tag tag-warn">Unpublished changes</span>' : '<span class="tag tag-good">Matches published</span>')
-    + (savedAt ? ' Saved locally '+new Date(savedAt).toLocaleTimeString() : "");
+    + (v.errs.length ? ' <button type="button" class="tag tag-warn" data-goto-review style="border:0;cursor:pointer">'+v.errs.length+' to fix</button>' : '')
+    + (!STORAGE_OK ? ' <span class="tag tag-warn">Draft not saved — browser storage blocked</span>' : (HOLD_SAVE ? ' Draft saving paused until you restore or discard' : (savedAt ? ' Saved locally '+new Date(savedAt).toLocaleTimeString() : "")));
+  if(activeTab==="review") renderReview();
 }
+document.getElementById("saveStatus").addEventListener("click", function(e){
+  if(e.target.closest("[data-goto-review]")) setTab("review");
+});
 document.getElementById("resetBtn").addEventListener("click", function(){
   if(!confirm("Discard your local draft and reload the published data?")) return;
   try{ localStorage.removeItem(DRAFT_KEY); }catch(e){}
+  HOLD_SAVE = false; HELD_EDITS = false;
+  document.getElementById("draftBanner").hidden = true;
   STATE = clone(PUBLISHED);
   renderAll();
   toast("Reset to published data");
 });
-document.getElementById("exportBtn").addEventListener("click", function(){
+function exportJSON(){
   var blob = new Blob([JSON.stringify(STATE,null,2)], {type:"application/json"});
   var url = URL.createObjectURL(blob);
   var a = document.createElement("a");
@@ -676,49 +967,106 @@ document.getElementById("exportBtn").addEventListener("click", function(){
   document.body.appendChild(a); a.click(); a.remove();
   URL.revokeObjectURL(url);
   toast("Downloaded products.json");
-});
+}
+document.getElementById("exportBtn").addEventListener("click", exportJSON);
 document.getElementById("copyBtn").addEventListener("click", function(){
   var text = JSON.stringify(STATE,null,2);
   if(navigator.clipboard && navigator.clipboard.writeText){
     navigator.clipboard.writeText(text).then(function(){toast("Copied JSON to clipboard")}, function(){toast("Could not copy — try Export instead")});
   } else { toast("Clipboard unavailable — use Export instead"); }
 });
-document.getElementById("publishBtn").addEventListener("click", function(){
-  var btn = this;
+document.getElementById("logoutBtn").addEventListener("click", function(){
+  try{ sessionStorage.removeItem(AUTH_KEY); sessionStorage.removeItem(AUTH_PW_KEY); }catch(e){}
+  location.reload();
+});
+document.addEventListener("change", function(e){
+  if(e.target.id!=="importFile" || !e.target.files[0]) return;
+  var f = e.target.files[0], rd = new FileReader();
+  rd.onload = function(){
+    try{
+      var d = JSON.parse(rd.result);
+      if(!d || !d.products || !Array.isArray(d.range) || typeof d.status!=="string") throw new Error("shape");
+      if(!confirm("Replace your current draft with “"+f.name+"”? (It is not live until you publish.)")) return;
+      HOLD_SAVE = false; HELD_EDITS = false;
+      STATE = normalize(d);
+      renderAll(); saveNow();
+      toast("Imported "+f.name);
+    }catch(err){ toast("That file isn’t a valid products.json.", true); }
+  };
+  rd.readAsText(f);
+  e.target.value = "";
+});
+
+function startPublish(){
+  if(PUBLISHING) return;
+  var v = validate(STATE);
+  if(v.errs.length){
+    setTab("review");
+    toast("Fix "+v.errs.length+" problem"+(v.errs.length>1?"s":"")+" before publishing.", true);
+    return;
+  }
+  var ch = diffSummary(PUBLISHED, STATE);
+  var msg = ch.length
+    ? "Publish "+ch.length+" change"+(ch.length>1?"s":"")+" live now?\n\n• "+ch.slice(0,10).join("\n• ")+(ch.length>10?"\n• …and "+(ch.length-10)+" more (see Review & publish)":"")
+    : "There are no changes since the last publish. Publish anyway?";
+  if(!confirm(msg + "\n\nThis updates the site for every visitor.")) return;
+  doPublish();
+}
+function setPublishing(on){
+  PUBLISHING = on;
+  document.querySelectorAll("#publishBtn,[data-action=publish]").forEach(function(b){
+    if(!b.dataset.label) b.dataset.label = b.textContent;
+    b.disabled = on; b.textContent = on ? "Publishing…" : b.dataset.label;
+  });
+}
+function doPublish(){
   var pw = null; try{ pw = sessionStorage.getItem(AUTH_PW_KEY); }catch(e){}
-  if(!pw){ toast("Your session lost the password — reload and log in again."); return; }
-  if(!confirm("Publish these changes live now? This updates the site for every visitor.")) return;
-  btn.disabled = true; var prevLabel = btn.textContent; btn.textContent = "Publishing…";
+  if(!pw){ toast("Your session lost the password — reload and log in again.", true); return; }
+  setPublishing(true);
+  var ctl = typeof AbortController!=="undefined" ? new AbortController() : null;
+  var to = setTimeout(function(){ if(ctl) ctl.abort(); }, 30000);
+  var snapshot = clone(STATE);
   fetch("/api/publish", {
     method: "POST",
     headers: {"Content-Type":"application/json"},
-    body: JSON.stringify({password:pw, data:STATE})
-  }).then(function(r){ return r.json().then(function(j){ return {ok:r.ok, body:j}; }); })
+    body: JSON.stringify({password:pw, data:snapshot}),
+    signal: ctl ? ctl.signal : undefined
+  }).then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ return {ok:r.ok, status:r.status, body:j}; }); })
     .then(function(res){
-      btn.disabled = false; btn.textContent = prevLabel;
+      clearTimeout(to); setPublishing(false);
       if(res.ok && res.body.ok){
-        PUBLISHED = clone(STATE);
-        try{ localStorage.removeItem(DRAFT_KEY); }catch(e){}
+        PUBLISHED = clone(snapshot);
+        try{ localStorage.setItem(LASTPUB_KEY, JSON.stringify({at:Date.now(), data:snapshot})); }catch(e){}
+        if(JSON.stringify(STATE)===JSON.stringify(snapshot)){
+          try{ localStorage.removeItem(DRAFT_KEY); }catch(e){}
+          HELD_EDITS = false;
+        }
         document.getElementById("draftBanner").hidden = true;
         updateSaveStatus();
-        toast("Published — live in a few seconds.");
+        toast("Published — live in about a minute.", true);
+      } else if(res.status===401){
+        toast("Publish failed: the admin password no longer matches the server. Log out and back in.", true);
       } else {
-        toast("Publish failed: " + (res.body && res.body.error ? res.body.error : "unknown error"));
+        toast("Publish failed: " + (res.body && res.body.error ? res.body.error : "unknown error (HTTP "+res.status+")"), true);
       }
     })
-    .catch(function(){
-      btn.disabled = false; btn.textContent = prevLabel;
-      toast("Publish failed: network error");
+    .catch(function(err){
+      clearTimeout(to); setPublishing(false);
+      toast(err && err.name==="AbortError" ? "Publish timed out — check the site before trying again." : "Publish failed: network error. Your draft is safe.", true);
     });
-});
+}
+document.getElementById("publishBtn").addEventListener("click", startPublish);
 var toastTimer;
-function toast(msg){
+function toast(msg, long){
   var el = document.getElementById("toast");
   el.textContent = msg;
   el.classList.add("on");
+  el.style.pointerEvents = long ? "auto" : "none";
+  el.style.cursor = long ? "pointer" : "";
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(function(){ el.classList.remove("on"); }, 2200);
+  toastTimer = setTimeout(function(){ el.classList.remove("on"); }, long ? 14000 : 2200);
 }
+document.getElementById("toast").addEventListener("click", function(){ this.classList.remove("on"); });
 })();
 </script>
 </body>

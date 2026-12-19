@@ -59,6 +59,15 @@ Buy now across the site.
 
 ## Admin panel (`admin.html`)
 
+Tabs are grouped in the left sidebar:
+
+- **Products** — ISO Hydro, Pure Whey, **Essentials** (search, add, duplicate, reorder, full product-page fields) and **Existing range** (add/remove).
+- **Shop page** — **Section layout**: titles, visibility and the Imported Internationals picks.
+- **Site** — launch status and currency.
+- **Publish** — **Review & publish** (blocking problems, every change since the last publish, publish / export / import) and help.
+
+Reliability features: a saved draft is never overwritten until you choose Restore or Discard; Publish is blocked on empty names, invalid prices or non-http links; the confirm dialog lists what will change; a just-published version is shown as "published" while Vercel redeploys; leaving with unsaved edits warns you; Import JSON restores an exported backup; every publish is also a git commit.
+
 A password-gated page, styled in the same design language as the site
 itself, for populating price and everything else in `data/products.json`
 without touching code: launch status, currency, both products' copy
