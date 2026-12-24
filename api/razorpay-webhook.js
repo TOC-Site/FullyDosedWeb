@@ -23,6 +23,19 @@ module.exports = async function (req, res) {
     if (orderId && (evt.event === "payment.captured" || evt.event === "order.paid" || evt.event === "payment.failed")) {
       var rows = await lib.db("GET", "orders?select=id,status&razorpay_order_id=" + lib.eq(orderId));
       var order = rows && rows[0];
+      if (!order) {
+        // Dealer orders live in their own table.
+        var drows = await lib.db("GET", "dealer_orders?select=id,status&razorpay_order_id=" + lib.eq(orderId));
+        var dorder = drows && drows[0];
+        if (dorder) {
+          var C = require("./_commerce");
+          if (evt.event === "payment.failed") {
+            if (dorder.status === "pending") await C.rpc("fd_release_order", { p_order: dorder.id, p_status: "cancelled", p_payment_status: "failed" });
+          } else if (dorder.status === "pending") {
+            await C.rpc("fd_confirm_order", { p_order: dorder.id, p_payment_id: (pay && pay.id) || null });
+          }
+        }
+      }
       if (order) {
         var now = new Date().toISOString();
         if (evt.event === "payment.failed") {

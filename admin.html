@@ -159,6 +159,7 @@ legend{padding:0;margin:0 0 4px;font-family:var(--display);font-weight:700;font-
     </div>
     <form id="gateForm">
       <label class="sr" for="gatePw">Password</label>
+      <input id="gateStaff" type="email" placeholder="Staff email (leave empty if you're the owner)" autocomplete="username">
       <input id="gatePw" type="password" placeholder="Password" autocomplete="current-password" autofocus>
       <p id="gateErr" role="alert"></p>
       <button class="btn btn-p" type="submit" style="width:100%;justify-content:center">Enter <span aria-hidden="true">→</span></button>
@@ -304,6 +305,7 @@ legend{padding:0;margin:0 0 4px;font-family:var(--display);font-weight:700;font-
 
 <div class="toast" id="toast"></div>
 
+<script src="admin-dealer.js"></script>
 <script>
 (function(){
 "use strict";
@@ -327,7 +329,15 @@ function sha256(text){
 }
 document.getElementById("gateForm").addEventListener("submit", function(e){
   e.preventDefault();
-  var pw = document.getElementById("gatePw").value;
+  var pw = document.getElementById("gatePw").value, staff = document.getElementById("gateStaff").value.trim();
+  if(staff){
+    fetch("/api/dealer-admin",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"bootstrap",staff:staff,password:pw})})
+      .then(function(r){ return r.json().catch(function(){return {}}).then(function(j){ if(!r.ok) throw new Error(j.error||"Sign-in failed"); return j; }); })
+      .then(function(){ try{sessionStorage.setItem(AUTH_KEY,"1");sessionStorage.setItem(AUTH_PW_KEY,pw);sessionStorage.setItem("fd_admin_staff",staff);sessionStorage.setItem(TAB_KEY,"dc-dash")}catch(err){} unlock(); })
+      .catch(function(er){ document.getElementById("gateErr").textContent = er.message; });
+    return;
+  }
+  try{ sessionStorage.removeItem("fd_admin_staff"); }catch(err){}
   sha256(pw).then(function(h){
     if(h===PW_HASH){ try{sessionStorage.setItem(AUTH_KEY,"1");sessionStorage.setItem(AUTH_PW_KEY,pw)}catch(err){} unlock(); }
     else document.getElementById("gateErr").textContent = "Incorrect password.";
@@ -337,6 +347,7 @@ function unlock(){
   document.getElementById("gate").hidden = true;
   document.getElementById("app").hidden = false;
   boot();
+  if(window.DC) window.DC.applySession();
 }
 try{ if(sessionStorage.getItem(AUTH_KEY)==="1") unlock(); }catch(e){}
 
@@ -433,6 +444,7 @@ function setTab(name){
   var g = document.querySelector('.ad-side button[data-tab="'+name+'"]').closest(".grp");
   if(g) g.classList.remove("closed");
   try{ sessionStorage.setItem(TAB_KEY,name); }catch(e){}
+  if(window.DC && name.indexOf("dc-")===0) window.DC.load(name);
   if(STATE){ if(name==="review") renderReview(); if(name==="orders") loadOrders(); if(name==="customers") loadCustomers(); renderPreview(); }
 }
 document.querySelectorAll(".ad-side button[data-tab]").forEach(function(b){
@@ -1009,7 +1021,7 @@ document.getElementById("copyBtn").addEventListener("click", function(){
   } else { toast("Clipboard unavailable — use Export instead"); }
 });
 document.getElementById("logoutBtn").addEventListener("click", function(){
-  try{ sessionStorage.removeItem(AUTH_KEY); sessionStorage.removeItem(AUTH_PW_KEY); }catch(e){}
+  try{ sessionStorage.removeItem(AUTH_KEY); sessionStorage.removeItem(AUTH_PW_KEY); sessionStorage.removeItem("fd_admin_staff"); }catch(e){}
   location.reload();
 });
 document.addEventListener("change", function(e){
@@ -1170,6 +1182,7 @@ function toast(msg, long){
   toastTimer = setTimeout(function(){ el.classList.remove("on"); }, long ? 14000 : 2200);
 }
 document.getElementById("toast").addEventListener("click", function(){ this.classList.remove("on"); });
+window.__adminToast = toast;
 })();
 </script>
 </body>

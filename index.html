@@ -413,6 +413,8 @@ button{font:inherit;color:inherit}
 .cline .crow{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .qty{display:inline-flex;align-items:center;border:1px solid #707070}
 .qty button{width:32px;height:32px;background:none;border:0;color:#f2eee6;cursor:pointer;font-size:16px}
+.qtyin{width:72px;height:32px;background:none;border:1px solid #707070;color:#f2eee6;font-family:var(--mono);font-size:13px;padding:0 8px;border-radius:0}
+.qtyin:focus{outline:0;border-color:#fff100}
 .qty span{min-width:28px;text-align:center;font-family:var(--mono);font-size:13px}
 .tot{display:grid;gap:8px;font-family:var(--mono);font-size:13px;color:#a6a29a}
 .tot div{display:flex;justify-content:space-between}
@@ -1028,7 +1030,7 @@ function renderProduct(id){
    '<div class="pdp-grid"><div><div class="gallery" id="gal"><span class="gtag"><span class="tag tag-v">New drop · '+p.num+'</span></span><img id="galImg" alt="" width="720" height="849"></div>'+
    '<div class="thumbs" id="thumbs" aria-label="Pack size views"></div></div>'+
    '<div class="buy" id="buy"><div style="display:grid;gap:12px"><p class="meta">'+p.category+' · '+p.kicker+'</p><h1 class="d d-m" id="pd-name">'+p.name+'</h1><p class="lead" style="font-size:19px">'+esc(p.line)+'</p></div>'+
-   '<div class="row" style="justify-content:space-between"><span class="mono" style="font-size:20px" id="pdPrice"></span><span class="status"><span class="dot" style="width:8px;height:8px;background:currentColor;display:inline-block"></span>'+(STATUS==='available'?'In stock':'Coming soon')+'</span></div>'+
+   '<div class="row" style="justify-content:space-between"><span class="mono" style="font-size:20px" id="pdPrice"></span><span class="status"><span class="dot" style="width:8px;height:8px;background:currentColor;display:inline-block"></span>'+(STATUS==='available'?'In stock':'Coming soon')+'</span></div><div class="meta" id="dpNote" style="margin-top:6px;color:#a6a29a"></div>'+
    '<div><p class="opt-label">Flavour <b id="fname"></b></p><div class="sw" id="sw" role="group" aria-label="Flavour"></div></div>'+
    '<div><p class="opt-label">Size</p><div class="sizes" id="sizes" role="group" aria-label="Size"></div></div>'+
    '<div class="mini" id="mini"></div>'+
@@ -1069,7 +1071,7 @@ function updateP(anim){
   if(anim&&!reduce){g.style.opacity=0;g.style.transform='translateY(12px) rotate(-3deg)';setTimeout(set,240)}else set();
   $('#gal').style.setProperty('--tint',f.c);
   $('#fname').textContent=f.name;
-  $('#pdPrice').textContent=price(s);
+  $('#pdPrice').textContent=price(s);updateDealerPrice();
   $('#mini').innerHTML='<div><b>'+f.p+' g</b><span>Protein</span></div><div><b>'+f.b+' g</b><span>BCAAs*</span></div><div><b>'+s.servings+'</b><span>Servings</span></div>';
   $('#thumbs').innerHTML=p.sizes.map(function(z){return '<button type="button" aria-pressed="'+(z===s)+'" aria-label="'+z.label+' pack" data-s="'+z.id+'"><img src="'+img(f.img[z.id])+'" alt="" loading="lazy"></button>'}).join('');
   $$('#thumbs button').forEach(function(b){b.onclick=function(){var z=p.sizes.filter(function(q){return q.id===b.dataset.s})[0];sel.s=z;$$('#sizes button').forEach(function(x,i){x.setAttribute('aria-pressed',p.sizes[i]===z)});updateP(true)}});
@@ -1233,7 +1235,7 @@ function lineKey(l){return [l.k,l.id,l.f||'',l.s||''].join('|')}
 function saveCart(){lsSet(CART_KEY,lines);updateBadge()}
 function addToCart(l){
   var ex=lines.filter(function(x){return lineKey(x)===lineKey(l)})[0];
-  if(ex)ex.q=Math.min(10,ex.q+(l.q||1));else lines.push({k:l.k,id:l.id,f:l.f,s:l.s,q:Math.min(10,l.q||1)});
+  if(ex)ex.q=Math.min(qcap(),ex.q+(l.q||1));else lines.push({k:l.k,id:l.id,f:l.f,s:l.s,q:Math.min(qcap(),l.q||1)});
   saveCart();
 }
 function cartTotals(){
@@ -1271,6 +1273,7 @@ function sb(path,method,body,token){
   }).then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok)throw new Error(authErr(j));return j})});
 }
 function startSession(j){
+  if(!j||!j.access_token)throw new Error('Sign-in failed. Please try again.');
   var u=j.user||{},meta=u.user_metadata||{};
   saveSession({access_token:j.access_token,refresh_token:j.refresh_token,expires_at:Math.floor(Date.now()/1000)+(j.expires_in||3600),
     email:u.email||(session&&session.email)||'',name:meta.full_name||(session&&session.name)||''});
@@ -1282,7 +1285,7 @@ function getToken(){
 }
 function api(path,method,body){
   return getToken().then(function(t){
-    if(!t){var e=new Error('Please sign in.');e.code=401;throw e}
+    if(!t){saveSession(null);var e=new Error('Please sign in.');e.code=401;throw e}
     return fetch(path,{method:method,headers:{'Content-Type':'application/json',Authorization:'Bearer '+t},body:body?JSON.stringify(body):undefined});
   }).then(function(r){return r.json().catch(function(){return {}}).then(function(j){
     if(r.status===401){saveSession(null);var e=new Error('Your session expired. Please sign in again.');e.code=401;throw e}
@@ -1340,6 +1343,7 @@ function renderAcctHome(){
       '<div class="drow2">'+field('City','city','text',ad.city,'address-level2')+field('State','state','text',ad.state,'address-level1')+'</div>'+
       field('PIN code','pincode','text',ad.pincode,'postal-code',' inputmode="numeric" maxlength="6"')+
       '<p class="dmsg" id="acctMsg" role="status"></p><button class="btn btn-s" type="submit">Save details</button></form>'+
+      '<div id="dealerBox" style="display:grid;gap:10px;border-top:1px solid #262626;padding-top:14px"></div>'+
       '<h3 class="d d-h" style="font-size:22px;margin-top:8px">Orders</h3>';
     var os=d.orders||[];
     h+=os.length?os.map(function(o){
@@ -1348,14 +1352,14 @@ function renderAcctHome(){
         '<span>'+fmtDate(o.created_at)+' · '+money(o.total)+'</span><span>'+its+'</span>'+(o.tracking?'<span>Tracking: <b>'+esc(o.tracking)+'</b></span>':'')+'</div>';
     }).join(''):'<p class="body" style="color:#a6a29a">No orders yet.</p>';
     h+='<button class="btn btn-s" type="button" data-act="signout">Sign out</button>';
-    acctBody.innerHTML=h;
+    acctBody.innerHTML=h;renderDealerBox();
   }).catch(function(e){
     if(e.code===401){acctMode='signin';acctNote=e.message;renderAcct();return}
     acctBody.innerHTML='<p class="dmsg err">'+esc(e.message)+'</p><button class="lnk" type="button" data-act="retry">Try again</button>';
   });
 }
 function afterSignIn(){
-  acctMode='signin';acctNote='';acctData=null;
+  acctMode='signin';acctNote='';acctData=null;loadDealer().then(function(){if(cart.classList.contains('open'))renderCart()});
   if(afterAuth==='checkout'){afterAuth=null;closeAcct();openCart('checkout')}else renderAcct();
 }
 acctBody.addEventListener('click',function(e){
@@ -1363,7 +1367,7 @@ acctBody.addEventListener('click',function(e){
   if(m){acctMode=m.dataset.mode;acctNote='';renderAcct()}
   else if(a&&a.dataset.act==='retry')renderAcct();
   else if(a&&a.dataset.act==='signout'){
-    var t=session&&session.access_token;saveSession(null);acctData=null;acctMode='signin';
+    var t=session&&session.access_token;saveSession(null);acctData=null;acctMode='signin';resetDealer();
     if(t)sb('/auth/v1/logout','POST',null,t).catch(function(){});
     renderAcct();
   }
@@ -1428,10 +1432,12 @@ function totalsHTML(t){
 }
 function renderCart(){
   if(cartView==='done')return;
+  if(isDealer()&&cartView==='bulk')return renderBulk();
   if(!lines.length){
     $('#cartTitle').textContent='Your cart';
     cartBody.innerHTML='<p class="body" style="color:#a6a29a">Your cart is empty.</p><a class="btn btn-p" href="#shop" data-close-cart>Shop products <span class="ar" aria-hidden="true">→</span></a>';return;
   }
+  if(isDealer())return renderDealerCart();
   if(cartView==='checkout')return renderCheckout();
   $('#cartTitle').textContent='Your cart';
   var h=lines.map(function(l){var r=resolveLine(l),k=esc(lineKey(l));
@@ -1496,7 +1502,7 @@ cartBody.addEventListener('click',function(e){
   if(e.target.closest('[data-close-cart]')){closeCart();return}
   var b=e.target.closest('[data-act]');if(!b)return;
   var act=b.dataset.act,l=b.dataset.key?lines.filter(function(x){return lineKey(x)===b.dataset.key})[0]:null;
-  if(act==='inc'&&l){l.q=Math.min(10,l.q+1);saveCart();renderCart()}
+  if(act==='inc'&&l){l.q=Math.min(qcap(),l.q+1);saveCart();renderCart()}
   else if(act==='dec'&&l){l.q=Math.max(1,l.q-1);saveCart();renderCart()}
   else if(act==='rm'&&l){lines.splice(lines.indexOf(l),1);saveCart();renderCart()}
   else if(act==='checkout'){cartView='checkout';renderCart()}
@@ -1504,6 +1510,7 @@ cartBody.addEventListener('click',function(e){
   else if(act==='orders'){cartView='cart';openAcct('signin')}
 });
 cartBody.addEventListener('submit',function(e){
+  if(e.target.dataset&&e.target.dataset.dealer)return;
   e.preventDefault();if(paying)return;
   var f=e.target,v=function(n){return f.elements[n].value.trim()},m=$('#cartMsg');
   var addr={name:v('name'),phone:v('phone'),line1:v('line1'),line2:v('line2'),city:v('city'),state:v('state'),pincode:v('pincode')};
@@ -1520,6 +1527,233 @@ $('#acctClose').addEventListener('click',closeAcct);
 addEventListener('keydown',function(e){if(e.key==='Escape'){closeMenu();if(!paying)closeCart();closeAcct()}});
 addEventListener('storage',function(e){if(e.key===CART_KEY){lines=(lsGet(CART_KEY)||[]).filter(function(l){return resolveLine(l)&&l.q>0});updateBadge();if(cart.classList.contains('open')&&cartView==='cart')renderCart()}});
 
+/* ---------- dealer mode: wholesale prices, schemes, coupons, credit (all calculated by /api/dealer) ---------- */
+var dealer=null,dealerPrices=null,dq=null,dqSeq=0,dCoupon='',dMsg='',dMsgKind='',dBusy=false;
+var moneyD=function(n){n=Number(n)||0;return CUR+n.toLocaleString('en-IN',{minimumFractionDigits:Number.isInteger(n)?0:2,maximumFractionDigits:2})};
+function isDealer(){return !!(dealer&&dealer.status==='approved')}
+function qcap(){return isDealer()?5000:10}
+function toSku(l){return l.k==='p'?l.id+':'+l.f+':'+l.s:'ess:'+l.id}
+function fromSku(s){var p=String(s).split(':');return p[0]==='ess'?{k:'e',id:p.slice(1).join(':'),q:1}:{k:'p',id:p[0],f:p[1],s:p[2],q:1}}
+function dApi(body){return api('/api/dealer','POST',body)}
+function resetDealer(){dealer=null;dealerPrices=null;dq=null;dCoupon='';updateDealerPrice()}
+function loadDealer(){
+  if(!session)return Promise.resolve(null);
+  return dApi({action:'me'}).then(function(j){
+    dealer=j.dealer;
+    if(!isDealer()){dealerPrices=null;updateDealerPrice();return dealer}
+    return dApi({action:'catalogue'}).then(function(c){dealerPrices={};c.products.forEach(function(x){dealerPrices[x.sku]=x});updateDealerPrice();return dealer});
+  }).catch(function(){return null});
+}
+function updateDealerPrice(){
+  var el=$('#dpNote');if(!el)return;
+  var sku=sel&&sel.p&&sel.f&&sel.s?sel.p.id+':'+sel.f.id+':'+sel.s.id:null,x=sku&&dealerPrices&&dealerPrices[sku];
+  el.textContent=x?'Your dealer price: '+moneyD(x.price)+' + GST'+(x.price<x.mrp?' (MRP '+moneyD(x.mrp)+')':''):'';
+}
+function dQuote(){
+  var n=++dqSeq;
+  return dApi({action:'quote',items:lines.map(function(l){return {sku:toSku(l),qty:l.q}}),coupon:dCoupon||undefined}).then(function(q){if(n===dqSeq)dq=q;return q});
+}
+function lineBySku(sku){return lines.filter(function(l){return toSku(l)===sku})[0]}
+function dNote(){return dMsg?'<p class="dmsg'+(dMsgKind?' '+dMsgKind:'')+'" role="status">'+esc(dMsg)+'</p>':''}
+function dTotals(q){
+  var t=q.totals,row=function(a,b,c){return '<div'+(c?' class="grand"':'')+'><span>'+a+'</span><span>'+b+'</span></div>'};
+  return '<div class="tot">'+row('Standard price',moneyD(t.mrpTotal))+(t.dealerDiscount?row('Your dealer pricing','−'+moneyD(t.dealerDiscount)):'')+
+    (t.schemeDiscount?row('Schemes','−'+moneyD(t.schemeDiscount)):'')+(t.couponDiscount?row('Coupon '+esc(q.coupon.code),'−'+moneyD(t.couponDiscount)):'')+
+    row('Taxable value',moneyD(t.taxable))+
+    (t.gstSplit&&t.gstSplit.type==='CGST+SGST'?row('CGST',moneyD(t.gstSplit.cgst))+row('SGST',moneyD(t.gstSplit.sgst)):t.gstSplit?row('IGST',moneyD(t.gstSplit.igst)):row('GST',moneyD(t.gst)))+
+    row('Shipping',t.shipping?moneyD(t.shipping):'Free')+row('Total',moneyD(t.total),1)+'</div>';
+}
+function dealerOffers(q){
+  var h='';
+  (q.messages||[]).forEach(function(m){h+='<p class="dmsg ok">'+esc(m)+'</p>'});
+  (q.freeItems||[]).forEach(function(f){h+='<p class="dmsg ok">Free: '+esc(f.name)+' ('+esc(f.variant)+') × '+f.qty+'</p>'});
+  (q.hints||[]).forEach(function(m){h+='<p class="dmsg">'+esc(m)+'</p>'});
+  if(q.couponError)h+='<p class="dmsg err">'+esc(q.couponError)+'</p>';
+  (q.errors||[]).forEach(function(m){h+='<p class="dmsg err">'+esc(m)+'</p>'});
+  return h;
+}
+function renderDealerCart(){
+  if(cartView==='bulk')return renderBulk();
+  $('#cartTitle').textContent=cartView==='checkout'?'Checkout':'Your cart';
+  if(!dq)cartBody.innerHTML='<p class="body" style="color:#a6a29a">Pricing your cart…</p>';
+  dQuote().then(function(q){
+    if(!cart.classList.contains('open')&&cartView!=='checkout')return;
+    if(cartView==='checkout')return renderDealerCheckout(q);
+    var h='<p class="meta" style="color:#a6a29a;margin:0 0 4px">Dealer pricing · '+esc(dealer.business_name)+(dealer.category?' · '+esc(dealer.category):'')+'</p>';
+    h+=q.lines.map(function(x){
+      var l=lineBySku(x.sku),r=l&&resolveLine(l),k=l?esc(lineKey(l)):'';
+      return '<div class="cline">'+(r&&r.image?'<img src="'+r.image+'" alt="" loading="lazy">':'<span></span>')+'<div><h3>'+esc(x.name)+'</h3><p class="sub">'+esc(x.variant)+' · '+moneyD(x.unit)+(x.unit<x.mrpUnit?' <s style="opacity:.6">'+moneyD(x.mrpUnit)+'</s>':'')+'</p>'+
+        '<div class="crow"><input class="qtyin" type="number" min="1" max="5000" value="'+x.qty+'" data-key="'+k+'" aria-label="Quantity for '+esc(x.name)+'">'+
+        '<span style="display:flex;gap:12px;align-items:center"><b class="mono" style="font-weight:500">'+moneyD(x.lineNet)+'</b><button class="lnk" type="button" data-dact="rm" data-key="'+k+'">Remove</button></span></div></div></div>';
+    }).join('');
+    h+=dealerOffers(q);
+    h+='<form class="dform" data-dealer="coupon" style="grid-template-columns:1fr auto;align-items:end;gap:10px"><label>Coupon code<input name="coupon" type="text" value="'+esc(dCoupon)+'" autocomplete="off" style="text-transform:uppercase"></label><button class="btn btn-s" type="submit">Apply</button></form>';
+    h+=dTotals(q)+'<p class="dmsg">GST shown separately. Prices are calculated on our server.</p>'+dNote();
+    h+='<button class="btn btn-s" type="button" data-dact="bulk">Quick order / upload a list</button>';
+    h+=STATUS==='available'?'<button class="btn btn-p btn-lg" type="button" data-dact="checkout" style="justify-content:center"'+(q.ok&&!q.couponError?'':' disabled')+'>Checkout <span class="ar" aria-hidden="true">→</span></button>'
+      :'<p class="dmsg">Checkout opens at launch.</p>';
+    cartBody.innerHTML=h;
+  }).catch(function(e){
+    if(e.code===401){afterAuth='checkout';closeCart();openAcct('signin',e.message);return}
+    cartBody.innerHTML='<p class="dmsg err">'+esc(e.message)+'</p><button class="lnk" type="button" data-dact="retry">Try again</button>';
+  });
+}
+function renderDealerCheckout(q){
+  var a=dealer.shipping_address||{},cr=dealer.allow_credit;
+  var h='<form class="dform" data-dealer="checkout" novalidate><p class="meta" style="color:#a6a29a;margin:0">Ship to</p>'+
+    field('Name','name','text',a.name||dealer.business_name,'name')+field('Phone (10 digits)','phone','tel',a.phone||dealer.phone,'tel')+
+    field('Address line 1','line1','text',a.line1,'address-line1')+field('Address line 2','line2','text',a.line2,'address-line2')+
+    '<div class="drow2">'+field('City','city','text',a.city,'address-level2')+field('State','state','text',a.state,'address-level1')+'</div>'+
+    field('PIN code','pincode','text',a.pincode,'postal-code',' inputmode="numeric" maxlength="6"')+
+    '<p class="meta" style="color:#a6a29a;margin:8px 0 0">Payment</p>'+
+    '<label style="display:flex;gap:10px;align-items:center;text-transform:none;font-size:14px"><input type="radio" name="method" value="online" checked style="width:auto"> Pay online now (UPI / card / netbanking)</label>'+
+    (cr?'<label style="display:flex;gap:10px;align-items:center;text-transform:none;font-size:14px"><input type="radio" name="method" value="credit" style="width:auto"> On credit — '+moneyD(dealer.available_credit)+' available, '+dealer.credit_days+' days</label>':'')+
+    dealerOffers(q)+dTotals(q)+'<p class="dmsg'+(cartNoteKind?' '+cartNoteKind:'')+'" id="cartMsg" role="status">'+esc(cartNote)+'</p>'+
+    '<button class="btn btn-p btn-lg" type="submit" style="justify-content:center"'+(q.ok&&!q.couponError?'':' disabled')+'>Place order · '+moneyD(q.totals.total)+'</button></form><button class="lnk" type="button" data-dact="back">← Back to cart</button>';
+  cartNote='';cartNoteKind='';cartBody.innerHTML=h;
+}
+function renderBulk(){
+  $('#cartTitle').textContent='Quick order';
+  cartBody.innerHTML='<form class="dform" data-dealer="bulk" novalidate><p class="body" style="color:#a6a29a;margin:0">One product per line: <b style="color:#f2eee6">SKU,quantity</b>. Excel users: save the sheet as CSV and choose it below. Download the price list from your account to see every SKU.</p>'+
+    '<label>Choose a CSV file<input type="file" name="file" accept=".csv,.txt,text/csv,text/plain" style="border:0"></label>'+
+    '<label>Or paste your list<textarea name="text" rows="6" placeholder="iso-hydro:biscoff:2lb,10" style="background:none;border:1px solid #707070;color:#f2eee6;font:inherit;padding:10px;width:100%"></textarea></label>'+
+    dNote()+'<button class="btn btn-p btn-lg" type="submit" style="justify-content:center">Add to cart</button></form><button class="lnk" type="button" data-dact="back">← Back to cart</button>';
+  dMsg='';dMsgKind='';
+}
+function dealerPay(addr,method){
+  paying=true;var m=$('#cartMsg');msg(m,'Placing your order…');
+  var fail=function(t){paying=false;cartNote=t;cartNoteKind='err';dqSeq++;dq=null;renderDealerCart()};
+  var done=function(o,text){
+    paying=false;lines=[];saveCart();dq=null;dCoupon='';cartView='done';$('#cartTitle').textContent='Order placed';
+    cartBody.innerHTML='<p class="d d-s" style="font-size:40px">#'+esc(o.number)+'</p><p class="body" style="color:#a6a29a">'+esc(text)+' Total '+moneyD(o.total)+'.</p>'+
+      '<button class="btn btn-p btn-lg" type="button" data-dact="orders" style="justify-content:center">View my orders</button><a class="btn btn-s" href="#shop" data-close-cart>Keep shopping</a>';
+    loadDealer();
+  };
+  dApi({action:'checkout',method:method,items:lines.map(function(l){return {sku:toSku(l),qty:l.q}}),coupon:dCoupon||undefined,address:addr}).then(function(o){
+    if(o.order)return done(o.order,'Your order is confirmed on credit.');
+    return loadRzp().then(function(){
+      var rz=new Razorpay({key:o.keyId,amount:o.amount,currency:o.currency,name:'Fully Dosed',description:'Dealer order #'+o.number,order_id:o.razorpayOrderId,
+        prefill:{name:addr.name,email:session&&session.email,contact:addr.phone},theme:{color:'#fff100'},
+        modal:{ondismiss:function(){if(paying)fail('Payment cancelled. Your cart is saved.')}},
+        handler:function(resp){
+          msg($('#cartMsg'),'Confirming your payment…');
+          dApi({action:'verify',razorpay_order_id:resp.razorpay_order_id,razorpay_payment_id:resp.razorpay_payment_id,razorpay_signature:resp.razorpay_signature})
+            .then(function(v){done(v.order,'Payment received. Your order is confirmed.')})
+            .catch(function(er){fail('We couldn’t confirm your payment yet. If you were charged, your order will appear under your account within a few minutes. ('+er.message+')')});
+        }});
+      rz.on('payment.failed',function(r){fail((r&&r.error&&r.error.description)||'Payment failed. Please try again.')});
+      rz.open();
+    });
+  }).catch(function(e){
+    if(e.code===401){paying=false;afterAuth='checkout';closeCart();openAcct('signin',e.message);return}
+    fail(e.message);
+  });
+}
+cartBody.addEventListener('click',function(e){
+  var b=e.target.closest('[data-dact]');if(!b)return;
+  var a=b.dataset.dact,l=b.dataset.key?lines.filter(function(x){return lineKey(x)===b.dataset.key})[0]:null;
+  if(a==='rm'&&l){lines.splice(lines.indexOf(l),1);saveCart();dq=null;renderCart()}
+  else if(a==='checkout'){cartView='checkout';renderCart()}
+  else if(a==='back'){cartView='cart';cartNote='';dMsg='';renderCart()}
+  else if(a==='bulk'){cartView='bulk';renderCart()}
+  else if(a==='retry')renderCart();
+  else if(a==='orders'){cartView='cart';openAcct('signin')}
+});
+cartBody.addEventListener('change',function(e){
+  var i=e.target.closest('.qtyin');if(!i)return;
+  var l=lines.filter(function(x){return lineKey(x)===i.dataset.key})[0];if(!l)return;
+  l.q=Math.max(1,Math.min(5000,parseInt(i.value,10)||1));saveCart();renderCart();
+});
+cartBody.addEventListener('submit',function(e){
+  var f=e.target,kind=f.dataset&&f.dataset.dealer;if(!kind)return;
+  e.preventDefault();
+  if(kind==='coupon'){dCoupon=f.elements.coupon.value.trim().toUpperCase();dMsg='';renderCart();return}
+  if(kind==='checkout'){
+    if(paying)return;
+    var v=function(n){return f.elements[n].value.trim()},m=$('#cartMsg');
+    var addr={name:v('name'),phone:v('phone'),line1:v('line1'),line2:v('line2'),city:v('city'),state:v('state'),pincode:v('pincode')};
+    if(!addr.name||!addr.line1||!addr.city||!addr.state)return msg(m,'Fill in the name and full address.','err');
+    if(!/^(\+?91)?[\s-]*\d{10}$/.test(addr.phone.replace(/\s/g,'')))return msg(m,'Enter a 10-digit phone number.','err');
+    if(!/^\d{6}$/.test(addr.pincode))return msg(m,'Enter a 6-digit PIN code.','err');
+    dealerPay(addr,f.elements.method.value);
+    return;
+  }
+  if(kind==='bulk'){
+    var run=function(text){
+      dApi({action:'bulk',text:text}).then(function(r){
+        r.items.forEach(function(it){var base=fromSku(it.sku);if(!resolveLine(Object.assign({},base,{q:1})))return;
+          var ex=lines.filter(function(x){return lineKey(x)===lineKey(base)})[0];if(ex)ex.q=Math.min(5000,ex.q+it.qty);else{base.q=Math.min(5000,it.qty);lines.push(base)}});
+        saveCart();dq=null;
+        if(r.rejected.length){dMsg=r.items.length+' added. Skipped: '+r.rejected.map(function(x){return 'line '+x.row+' ('+x.reason+')'}).join('; ');dMsgKind='err';renderBulk()}
+        else{cartView='cart';renderCart()}
+      }).catch(function(er){dMsg=er.message;dMsgKind='err';renderBulkNote()});
+    };
+    var file=f.elements.file.files[0],text=f.elements.text.value;
+    if(file){var rd=new FileReader();rd.onload=function(){run(String(rd.result))};rd.readAsText(file)}else if(text.trim())run(text);else{dMsg='Choose a file or paste your list.';dMsgKind='err';renderBulkNote()}
+  }
+});
+function renderBulkNote(){var el=cartBody.querySelector('form[data-dealer=bulk] .dmsg');if(!el){var p=document.createElement('p');p.className='dmsg';cartBody.querySelector('form[data-dealer=bulk] button[type=submit]').before(p);el=p}el.className='dmsg'+(dMsgKind?' '+dMsgKind:'');el.textContent=dMsg}
+
+/* dealer box in the account drawer */
+function dealerBoxHTML(){
+  if(!dealer)return '<p class="body" style="color:#a6a29a;margin:0">Buy wholesale? Apply for a dealer account to see dealer prices, schemes and credit.</p><button class="btn btn-s" type="button" data-dact="dapply">Apply for a dealer account</button>';
+  if(dealer.status==='pending')return '<p class="body" style="color:#a6a29a;margin:0">Dealer application for <b style="color:#f2eee6">'+esc(dealer.business_name)+'</b> is under review. We\u2019ll email you when it\u2019s approved.</p>';
+  if(dealer.status!=='approved')return '<p class="body" style="color:#a6a29a;margin:0">Your dealer account isn\u2019t active. Please contact us.</p>';
+  return '<p class="body" style="color:#a6a29a;margin:0">Dealer <b style="color:#f2eee6">D'+dealer.code+'</b> · '+esc(dealer.business_name)+(dealer.category?' · '+esc(dealer.category):'')+'</p>'+
+    (dealer.allow_credit?'<p class="meta" style="color:#a6a29a;margin:0">Credit available '+moneyD(dealer.available_credit)+' of '+moneyD(dealer.credit_limit)+' · outstanding '+moneyD(dealer.outstanding)+'</p>':'')+
+    '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-s" type="button" data-dact="dquick">Quick order</button><button class="btn btn-s" type="button" data-dact="dprices">Download price list</button></div><div id="dealerOrders"></div>';
+}
+function renderDealerBox(){
+  var box=$('#dealerBox');if(!box)return;
+  box.innerHTML='<p class="body" style="color:#a6a29a;margin:0">Loading…</p>';
+  loadDealer().then(function(){
+    var b=$('#dealerBox');if(!b)return;b.innerHTML=dealerBoxHTML();
+    if(isDealer())dApi({action:'orders'}).then(function(r){
+      var el=$('#dealerOrders');if(!el)return;
+      el.innerHTML=r.orders.length?'<h3 class="d d-h" style="font-size:20px;margin:10px 0 0">Dealer orders</h3>'+r.orders.map(function(o){
+        return '<div class="ord"><div style="display:flex;justify-content:space-between;gap:8px"><b>#'+o.number+'</b><span class="tag tag-o">'+esc(o.status)+'</span></div><span>'+fmtDate(o.created_at)+' · '+moneyD(o.total)+' · '+esc(o.payment_method)+'/'+esc(o.payment_status)+'</span>'+
+          '<span>'+o.items.map(function(i){return esc(i.name)+' ('+esc(i.variant)+') × '+i.qty}).join('<br>')+'</span>'+(o.tracking?'<span>Tracking: <b>'+esc(o.tracking)+'</b></span>':'')+
+          '<span style="display:flex;gap:12px">'+(o.invoice_no?'<button class="lnk" type="button" data-dact="dinvoice" data-id="'+o.id+'">Invoice</button>':'')+'<button class="lnk" type="button" data-dact="dreorder" data-id="'+o.id+'">Reorder</button></span></div>';
+      }).join(''):'';
+    }).catch(function(){});
+  });
+}
+function dealerApplyForm(){
+  var ad=(acctData&&acctData.addresses&&acctData.addresses[0])||{};
+  return '<form class="dform" id="fDealerReg" novalidate><p class="meta" style="color:#a6a29a;margin:0">Dealer application</p>'+field('Business name','business_name','text','','organization')+field('Contact person','contact_name','text',session&&session.name||'','name')+
+    field('Phone (10 digits)','phone','tel','','tel')+field('GST number (if registered)','gst_number','text','','off',' maxlength="15" style="text-transform:uppercase"')+
+    '<p class="meta" style="color:#a6a29a;margin:6px 0 0">Billing & shipping address</p>'+field('Address line 1','line1','text',ad.line1,'address-line1')+field('Address line 2','line2','text',ad.line2,'address-line2')+
+    '<div class="drow2">'+field('City','city','text',ad.city,'address-level2')+field('State','state','text',ad.state,'address-level1')+'</div>'+field('PIN code','pincode','text',ad.pincode,'postal-code',' inputmode="numeric" maxlength="6"')+
+    '<p class="dmsg" id="acctMsg" role="status"></p><button class="btn btn-p btn-lg" type="submit">Submit application</button></form>';
+}
+acctBody.addEventListener('click',function(e){
+  var b=e.target.closest('[data-dact]');if(!b)return;var a=b.dataset.dact;
+  if(a==='dapply'){$('#dealerBox').innerHTML=dealerApplyForm()}
+  else if(a==='dquick'){closeAcct();openCart('bulk')}
+  else if(a==='dprices'){
+    dApi({action:'catalogue',format:'csv'}).then(function(r){var x=document.createElement('a');x.href=URL.createObjectURL(new Blob(['\ufeff'+r.csv],{type:'text/csv'}));x.download=r.filename;x.click()}).catch(function(er){alert(er.message)});
+  }
+  else if(a==='dinvoice'){
+    dApi({action:'invoice',id:b.dataset.id}).then(function(r){var w=window.open('','_blank');if(w){w.document.write(r.html);w.document.close()}}).catch(function(er){alert(er.message)});
+  }
+  else if(a==='dreorder'){
+    dApi({action:'reorder',id:b.dataset.id}).then(function(r){
+      r.items.forEach(function(it){var base=fromSku(it.sku);if(!resolveLine(Object.assign({},base,{q:1})))return;var ex=lines.filter(function(x){return lineKey(x)===lineKey(base)})[0];if(ex)ex.q=Math.min(5000,ex.q+it.qty);else{base.q=Math.min(5000,it.qty);lines.push(base)}});
+      saveCart();dq=null;closeAcct();openCart('cart');
+    }).catch(function(er){alert(er.message)});
+  }
+});
+acctBody.addEventListener('submit',function(e){
+  if(e.target.id!=='fDealerReg')return;
+  var f=e.target,btn=f.querySelector('button[type=submit]'),m=$('#acctMsg'),v=function(n){return f.elements[n].value.trim()};
+  var ad={name:v('business_name'),phone:v('phone'),line1:v('line1'),line2:v('line2'),city:v('city'),state:v('state'),pincode:v('pincode')};
+  if(!ad.name)return msg(m,'Enter your business name.','err');
+  busy(btn,true,'Submitting…');
+  dApi({action:'register',business_name:v('business_name'),contact_name:v('contact_name'),phone:v('phone'),gst_number:v('gst_number'),billing_address:ad}).then(function(){busy(btn,false);dealer=null;renderDealerBox()})
+    .catch(function(er){busy(btn,false);msg(m,er.message,'err')});
+});
+
+if(session)loadDealer();
 /* ---------- micro-interactions ---------- */
 var fine=matchMedia('(pointer:fine)').matches;
 if(fine&&!reduce){

@@ -199,11 +199,19 @@ function priceCart(catalog, input) {
 
 /* ---------- address / profile validation ---------- */
 function cleanStr(v, max) { return String(v == null ? "" : v).trim().slice(0, max); }
+// Strips spaces/dashes and a +91 / 91 country code, but only when it really is a country code
+// (12 digits). A plain 10-digit mobile that starts with 91 is left alone.
+function normPhone(v) {
+  var p = String(v == null ? "" : v).replace(/[\s-]/g, "");
+  if (/^\+91\d{10}$/.test(p)) return p.slice(3);
+  if (/^91\d{10}$/.test(p)) return p.slice(2);
+  return p;
+}
 function validateAddress(a) {
   a = a || {};
   var out = {
     name: cleanStr(a.name, 100),
-    phone: String(a.phone == null ? "" : a.phone).replace(/[\s-]/g, "").replace(/^\+?91/, ""),
+    phone: normPhone(a.phone),
     line1: cleanStr(a.line1, 150),
     line2: cleanStr(a.line2, 150),
     city: cleanStr(a.city, 80),
@@ -220,7 +228,7 @@ function validateAddress(a) {
 }
 function validateProfile(p) {
   p = p || {};
-  var phone = String(p.phone == null ? "" : p.phone).replace(/[\s-]/g, "").replace(/^\+?91/, "");
+  var phone = normPhone(p.phone);
   if (phone && !/^\d{10}$/.test(phone)) return { error: "Enter a 10-digit phone number." };
   return { value: { full_name: cleanStr(p.full_name, 100), phone: phone } };
 }
@@ -257,6 +265,6 @@ module.exports = {
   missingEnv: missingEnv, db: db, eq: eq, getUser: getUser, requireUser: requireUser, checkAdmin: checkAdmin,
   rupees: rupees, toPaise: toPaise, mapOrder: mapOrder,
   loadCatalog: loadCatalog, priceCart: priceCart,
-  validateAddress: validateAddress, validateProfile: validateProfile,
+  validateAddress: validateAddress, normPhone: normPhone, validateProfile: validateProfile,
   saveDefaultAddress: saveDefaultAddress, accountPayload: accountPayload
 };

@@ -180,3 +180,22 @@ Customer accounts, checkout and orders run on **Supabase** (database + login) an
 7. **Go live**: in the admin set **Launch status = Available now** and Publish. Until then checkout returns "Checkout isn't open yet."
 
 Notes: prices, shipping and availability are always read from `data/products.json` on the server, so a customer editing the page can't change what they pay. There is no inventory tracking, no cash-on-delivery, addresses are India-only, and prices are treated as tax-inclusive. Manage orders and customers from the admin panel.
+
+## Dealer commerce (B2B wholesale)
+
+Approved dealers sign in on the normal storefront and see dealer prices, schemes, coupons, quick order, credit and a downloadable price list. Everything is controlled from **Admin → Dealer commerce**. Existing customer accounts, orders and the consumer checkout are untouched.
+
+**Setup**
+
+1. Supabase → SQL Editor → run `supabase/dealer_schema.sql` (after `schema.sql`; safe to re-run). It creates the dealer tables and the transactional stock/credit/coupon functions.
+2. Optional environment variables in Vercel: `RESEND_API_KEY` + `NOTIFY_FROM` (email), `NOTIFY_WEBHOOK_URL` (a webhook that your SMS/WhatsApp provider receives; without it those channels are skipped).
+3. In **Admin → Dealer commerce → Settings** set company details (invoice header, seller GST state), GST rate and pricing options. The default GST rate of 18% is an assumption: confirm it with your accountant. Starter dealer categories ship with 0% discount; set the real discounts yourself.
+4. Run a Razorpay **test-mode** dealer order before going live.
+
+**How pricing works.** The server always recomputes prices; the browser's numbers are never trusted. Default priority: dealer price override, individual dealer discount, dealer category, product/category rule, default dealer discount, standard price (reorderable in Settings). Schemes (quantity slab, order-value slab, buy X get Y, combo, category, free product), coupons and stacking rules are configured in the admin. Each order stores an immutable pricing snapshot. Stock is reserved at checkout in a single database transaction, so it cannot oversell; cancel/return restores stock, coupon use and credit.
+
+**Staff roles.** The owner password has full access. Under Settings → Staff you can add Super Admin, Business Owner, Sales Manager, Dealer Manager, Accounts and Warehouse logins (email + password); each sees only their permitted areas.
+
+**Tests.** `node --test tests/*.test.js` (pricing engine, API flows, permissions; uses in-memory fakes, no network).
+
+**Known limits.** Bulk upload accepts CSV (save Excel as CSV); reports export as CSV and print-to-PDF; stock is a single pool (no per-warehouse stock); calculation order is configurable through basis and stacking switches, not fully reorderable; free goods carry no GST line; the dealer price note on product pages shows for ISO Hydro and Pure Whey only; Essentials items still have no prices, so they cannot be bought by anyone.
